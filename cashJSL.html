@@ -185,7 +185,7 @@ body.locked .lock{display:flex}
 <body class="locked">
 <div class="lock" id="lock">
   <div class="lock-card">
-    <div class="logo">JG</div>
+    <div class="logo">JSL</div>
     <h2>Control de <em>Efectivo</em></h2>
     <p>Acceso privado · ingresá tu PIN ✨</p>
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
@@ -201,7 +201,7 @@ body.locked .lock{display:flex}
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="logo">JG</div>
+      <div class="logo">JSL</div>
       <div>
         <h1>Control de <em>Efectivo</em><span id="demoPill" class="demo-pill" hidden>DEMO</span></h1>
         <small>Clínica JSL 📍Guanacaste</small>
@@ -303,7 +303,7 @@ const PIN = { salt: 'b6213b0335584d198a4261def43488f6', iter: 150000,
   hash: 'd28c53584d6cd6029c45fac068c9feb7d93d1812c0fb358dce5460fc50c5c384' };
 const AUTO_LOCK_MIN = 10; // se bloquea tras 10 min sin uso
 
-const LS = { mes: 'jgEf_mes' };
+const LS = { mes: 'JSLEf_mes' };
 const store = {
   get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -338,7 +338,7 @@ function sparkle(x, y) {
 /* ---------- API (JSONP para leer, POST para guardar firma) ---------- */
 function jsonp(params, timeout = 25000) {
   return new Promise((resolve, reject) => {
-    const cb = 'jgcb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const cb = 'JSLcb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
     const q = new URLSearchParams(Object.assign({ clave: S.key, callback: cb }, params));
     const sc = document.createElement('script');
     let done = false;
