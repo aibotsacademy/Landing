@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===== NO INDEXAR: uso interno ===== -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Inventario Interno · JG Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+:root{
+  --ivory:#FAF7F2; --cream:#F3EDE4; --sand:#E7DCCD; --line:#E4D9CA;
+  --gold:#B8966A; --gold-dark:#9A7A50; --gold-soft:#EADBC3;
+  --espresso:#3B2F2A; --taupe:#8A7A70; --muted:#A89A8E;
+  --ok:#6F8F72; --ok-bg:#E8EFE6; --warn:#B98A3E; --warn-bg:#F6ECD9; --bad:#B5605A; --bad-bg:#F5E2DF;
+  --shadow:0 10px 30px rgba(59,47,42,.08); --radius:18px;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Montserrat', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ivory);color:var(--espresso);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at top,#FFFDF9 0%,var(--ivory) 45%,var(--cream) 100%)}
+.login-card{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px 32px 32px;text-align:center;box-shadow:var(--shadow)}
+.monogram{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold-dark);letter-spacing:1px;position:relative}
+.monogram::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--gold-soft)}
+.brand-name{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.5px}
+.brand-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--taupe);margin-top:2px}
+.divider{width:44px;height:1px;background:var(--gold);margin:22px auto}
+.login-title{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.dots{display:flex;gap:16px;justify-content:center;margin:22px 0 10px}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold);transition:.15s}
+.dot.on{background:var(--gold)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.login-msg{min-height:20px;font-size:12px;color:var(--bad);margin-bottom:10px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.key{height:58px;border-radius:50%;width:58px;margin:0 auto;border:1px solid var(--line);background:var(--ivory);font-size:20px;font-weight:400;cursor:pointer;transition:.15s}
+.key:hover{background:var(--gold-soft);border-color:var(--gold)}
+.key:active{transform:scale(.94)}
+.key.txt{font-size:11px;letter-spacing:1px;text-transform:uppercase;border:none;background:transparent;color:var(--taupe)}
+.key:disabled{opacity:.4;cursor:wait}
+.login-foot{margin-top:24px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- APP ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.hbrand{display:flex;align-items:center;gap:12px}
+.hbrand .monogram{width:42px;height:42px;font-size:18px;margin:0}
+.hbrand .monogram::after{inset:3px}
+.hbrand b{font-family:var(--serif);font-size:22px;font-weight:500;display:block;line-height:1.1}
+.hbrand span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.hactions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.upd{font-size:11px;color:var(--muted)}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--gold-dark);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:500;letter-spacing:.5px;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--gold-soft)}
+.btn.solid{background:var(--gold);color:#fff}
+.btn.solid:hover{background:var(--gold-dark)}
+.btn.ghost{border-color:var(--line);color:var(--taupe)}
+.btn:disabled{opacity:.5;cursor:wait}
+nav.tabs{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:none;padding:12px 18px;cursor:pointer;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe);border-bottom:2px solid transparent;white-space:nowrap}
+.tab.active{color:var(--espresso);border-bottom-color:var(--gold)}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 60px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.sec-head p{color:var(--taupe);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.kpi small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.kpi b{display:block;font-family:var(--serif);font-size:36px;font-weight:500;line-height:1.15;margin-top:4px}
+.kpi em{font-style:normal;font-size:11px;color:var(--muted)}
+.kpi.accent{background:var(--espresso);border-color:var(--espresso);color:var(--ivory)}
+.kpi.accent small,.kpi.accent em{color:var(--gold-soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:#FFFDFA}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe)}
+.inp{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;outline:none;min-width:0}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.toolbar .grow{flex:1;min-width:180px}
+.toolbar .spacer{flex:1}
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe);font-weight:500;text-align:left;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--ivory);white-space:nowrap}
+td{padding:12px 18px;border-bottom:1px solid #F1EAE0;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FFFBF5}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.prod{font-weight:500}
+tr.click{cursor:pointer}
+tfoot td{background:var(--ivory);font-weight:600;border-top:1px solid var(--line)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.neg{color:var(--bad);font-weight:600}
+.pos{color:var(--ok)}
+.bar{height:6px;background:var(--cream);border-radius:6px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chip{background:var(--cream);border-radius:999px;padding:5px 12px;font-size:11px;color:var(--espresso)}
+.chip b{color:var(--gold-dark)}
+.foot-note{margin-top:14px;font-size:11px;color:var(--muted);text-align:right}
+
+/* ---------- MODAL ---------- */
+.overlay{position:fixed;inset:0;background:rgba(59,47,42,.35);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:24px;width:100%;max-width:520px;max-height:92vh;overflow:auto;box-shadow:0 30px 60px rgba(59,47,42,.2)}
+.modal.wide{max-width:820px}
+.mhead{padding:22px 26px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.mhead h3{font-family:var(--serif);font-size:26px;font-weight:500}
+.mclose{margin-left:auto;background:none;border:none;font-size:24px;color:var(--taupe);cursor:pointer;line-height:1}
+.mbody{padding:20px 26px;display:grid;gap:14px}
+.mbody .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mfoot{padding:14px 26px 22px;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.hint{font-size:12px;color:var(--taupe)}
+.hint b{color:var(--espresso)}
+.err{font-size:12px;color:var(--bad);margin-right:auto}
+
+/* ---------- LOADER / TOAST ---------- */
+.loader{position:fixed;inset:0;z-index:60;background:rgba(250,247,242,.7);display:flex;align-items:center;justify-content:center}
+.spin{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold-soft);border-top-color:var(--gold);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--espresso);color:var(--ivory);padding:12px 22px;border-radius:999px;font-size:13px;z-index:70;box-shadow:var(--shadow)}
+.toast.bad{background:var(--bad)}
+
+@media (max-width:700px){
+  .hwrap{padding:12px 16px}
+  .upd,.hbrand span{display:none}
+  main{padding:20px 14px 50px}
+  nav.tabs{padding:0 10px}
+  .sec-head h2{font-size:26px}
+  th,td{padding:10px 12px}
+  .mbody .row2{grid-template-columns:1fr}
+  .hactions .btn{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="login">
+  <div class="login-card">
+    <div class="monogram">JG</div>
+    <div class="brand-name">JG Clinic</div>
+    <div class="brand-sub">Dra. Jenireé Gutiérrez</div>
+    <div class="divider"></div>
+    <div class="login-title">Inventario de inyectables</div>
+    <div class="dots" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="login-msg" id="loginMsg"></div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key txt" data-k="clr">Borrar</button><button class="key" data-k="0">0</button><button class="key txt" data-k="del" style="font-size:20px" aria-label="Borrar último">⌫</button>
+    </div>
+    <div class="login-foot">Acceso restringido · Uso interno</div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hidden">
+  <header>
+    <div class="hwrap">
+      <div class="hbrand">
+        <div class="monogram">JG</div>
+        <div><b>JG Clinic</b><span>Inventario de inyectables</span></div>
+      </div>
+      <div class="hactions">
+        <span class="upd" id="upd"></span>
+        <button class="btn ghost" id="btnRefresh" title="Actualizar datos">↻ Actualizar</button>
+        <button class="btn" id="btnLogout">Salir</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="stock">Stock</button>
+      <button class="tab" data-tab="ingresos">Ingresos</button>
+      <button class="tab" data-tab="salidas">Salidas</button>
+      <button class="tab" data-tab="kardex">Kardex</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STOCK -->
+    <section id="tab-stock">
+      <div class="sec-head">
+        <div><h2>Stock actual</h2><p>Ingresos − salidas por producto, calculado en tiempo real desde la hoja.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" data-open="ingreso">+ Registrar ingreso</button>
+          <button class="btn solid" data-open="salida">− Registrar salida</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <div class="toolbar">
+          <input class="inp grow" id="stSearch" placeholder="Buscar producto…">
+          <select class="inp" id="stFilter">
+            <option value="">Todos los estados</option>
+            <option value="ok">Disponible</option>
+            <option value="warn">Stock bajo</option>
+            <option value="bad">Agotado / negativo</option>
+          </select>
+          <select class="inp" id="stSort">
+            <option value="name">Orden: producto A–Z</option>
+            <option value="stockAsc">Orden: menor stock</option>
+            <option value="stockDesc">Orden: mayor stock</option>
+            <option value="out">Orden: más salidas</option>
+          </select>
+          <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+            <label for="stMin" style="white-space:nowrap">Alerta ≤</label>
+            <input class="inp" id="stMin" type="number" min="0" step="1" style="width:76px">
+          </div>
+        </div>
+        <div class="twrap"><table>
+          <thead><tr><th>Producto</th><th class="num">Ingresos</th><th class="num">Salidas</th><th class="num">Stock</th><th>Nivel</th><th>Estado</th><th>Último movimiento</th></tr></thead>
+          <tbody id="stBody"></tbody>
+        </table></div>
+      </div>
+      <div class="foot-note">Toque un producto para ver su kardex.</div>
+    </section>
+
+    <!-- INGRESOS -->
+    <section id="tab-ingresos" class="hidden">
+      <div class="sec-head">
+        <div><h2>Ingresos</h2><p>Pestaña «Inyectable Ingreso».</p></div>
+        <button class="btn" data-open="ingreso">+ Registrar ingreso</button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input class="inp grow" id="inSearch" placeholder="Buscar producto…">
+          <select class="inp" id="inProd"><option value="">Todos los productos</option></select>
+          <div class="field"><label>Desde</label><input class="inp" type="date" id="inFrom"></div>
+          <div class="field"><label>Hasta</label><input class="inp" type="date" id="inTo"></div>
+          <button class="btn ghost" data-clear="in">Limpiar</button>
+        </div>
+        <div class="twrap"><table>
+          <thead><tr><th>Fecha</th><th>Producto</th><th class="num">Cantidad</th></tr></thead>
+          <tbody id="inBody"></tbody>
+          <tfoot id="inFoot"></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- SALIDAS -->
+    <section id="tab-salidas" class="hidden">
+      <div class="sec-head">
+        <div><h2>Salidas</h2><p>Pestaña «Inyectable Salida».</p></div>
+        <button class="btn solid" data-open="salida">− Registrar salida</button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input class="inp grow" id="outSearch" placeholder="Buscar paciente, producto, responsable o motivo…">
+          <select class="inp" id="outProd"><option value="">Todos los productos</option></select>
+          <select class="inp" id="outBy"><option value="">Todos los responsables</option></select>
+          <div class="field"><label>Desde</label><input class="inp" type="date" id="outFrom"></div>
+          <div class="field"><label>Hasta</label><input class="inp" type="date" id="outTo"></div>
+          <button class="btn ghost" data-clear="out">Limpiar</button>
+        </div>
+        <div class="chips" id="outChips"></div>
+        <div class="twrap"><table>
+          <thead><tr><th>Fecha</th><th>Paciente</th><th>Producto</th><th class="num">Cantidad</th><th>Realizado por</th><th>Motivo</th></tr></thead>
+          <tbody id="outBody"></tbody>
+          <tfoot id="outFoot"></tfoot>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- KARDEX -->
+    <section id="tab-kardex" class="hidden">
+      <div class="sec-head">
+        <div><h2>Kardex por producto</h2><p>Movimientos en orden cronológico con saldo acumulado.</p></div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <select class="inp grow" id="kxProd"><option value="">Seleccione un producto…</option></select>
+          <span class="hint" id="kxSum"></span>
+        </div>
+        <div class="twrap"><table>
+          <thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th class="num">Entrada</th><th class="num">Salida</th><th class="num">Saldo</th></tr></thead>
+          <tbody id="kxBody"><tr><td colspan="6" class="empty">Seleccione un producto para ver sus movimientos.</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===================== MODAL INGRESO ===================== -->
+<div class="overlay hidden" id="mIngreso">
+  <div class="modal">
+    <div class="mhead"><h3>Registrar ingreso</h3><button class="mclose" data-close>×</button></div>
+    <div class="mbody">
+      <div class="row2">
+        <div class="field"><label>Fecha</label><input class="inp" type="date" id="fiFecha"></div>
+        <div class="field"><label>Cantidad</label><input class="inp" type="number" min="0" step="any" id="fiCant"></div>
+      </div>
+      <div class="field"><label>Producto</label><input class="inp" id="fiProd" list="dlProd" maxlength="120" autocomplete="off"></div>
+      <div class="hint" id="fiHint"></div>
+    </div>
+    <div class="mfoot"><span class="err" id="fiErr"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn solid" id="fiSave">Guardar</button></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL SALIDA ===================== -->
+<div class="overlay hidden" id="mSalida">
+  <div class="modal">
+    <div class="mhead"><h3>Registrar salida</h3><button class="mclose" data-close>×</button></div>
+    <div class="mbody">
+      <div class="row2">
+        <div class="field"><label>Fecha</label><input class="inp" type="date" id="fsFecha"></div>
+        <div class="field"><label>Cantidad</label><input class="inp" type="number" min="0" step="any" id="fsCant"></div>
+      </div>
+      <div class="field"><label>Producto</label><input class="inp" id="fsProd" list="dlProd" maxlength="120" autocomplete="off"></div>
+      <div class="hint" id="fsHint"></div>
+      <div class="field"><label>Nombre del paciente</label><input class="inp" id="fsPac" maxlength="120" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label>Realizado por</label><input class="inp" id="fsBy" list="dlBy" maxlength="80" autocomplete="off"></div>
+        <div class="field"><label>Motivo</label><input class="inp" id="fsMot" list="dlMot" maxlength="160" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="mfoot"><span class="err" id="fsErr"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn solid" id="fsSave">Guardar</button></div>
+  </div>
+</div>
+
+<datalist id="dlProd"></datalist><datalist id="dlBy"></datalist><datalist id="dlMot"></datalist>
+<div class="loader hidden" id="loader"><div class="spin"></div></div>
+
+<script>
+/* =========================================================================
+   CONFIGURACIÓN — URL del Web App desplegado en Apps Script
+   (Implementar > Nueva implementación > Aplicación web > copiar URL /exec)
+   ========================================================================= */
+const GAS_URL = 'https://script.google.com/macros/s/PEGAR_ID_DE_IMPLEMENTACION/exec';
+const INACTIVIDAD_MIN = 20;          // cierre automático por inactividad
+const PIN_LEN = 4;
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const fmt = n => Number(n || 0).toLocaleString('es-CR', { maximumFractionDigits: 2 });
+const store = {
+  get(k, s){ try { return (s ? sessionStorage : localStorage).getItem(k); } catch(e){ return null; } },
+  set(k, v, s){ try { (s ? sessionStorage : localStorage).setItem(k, v); } catch(e){} },
+  del(k, s){ try { (s ? sessionStorage : localStorage).removeItem(k); } catch(e){} }
+};
+function hoyISO(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function isoFecha(s){
+  s = String(s || '').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + '-' + m[2].padStart(2,'0') + '-' + m[3].padStart(2,'0');
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+  if (m) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0'); }
+  return '';
+}
+function verFecha(iso){ if (!iso) return '—'; const [y,m,d] = iso.split('-'); return d + '/' + m + '/' + y; }
+function loader(on){ $('loader').classList.toggle('hidden', !on); }
+function toast(msg, bad){
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+
+/* ---------- JSONP hacia Apps Script ---------- */
+function api(params){
+  return new Promise((resolve, reject) => {
+    const cb = 'jgc_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const s = document.createElement('script');
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return; done = true;
+      window[cb] = function(){};            // se neutraliza (no se borra) para evitar errores si llega tarde
+      s.remove(); reject(new Error('Tiempo de espera agotado. Verifique su conexión.'));
+    }, 30000);
+    window[cb] = data => {
+      if (done) return; done = true; clearTimeout(timer);
+      window[cb] = function(){}; s.remove(); resolve(data);
+    };
+    s.onerror = () => {
+      if (done) return; done = true; clearTimeout(timer);
+      window[cb] = function(){}; s.remove(); reject(new Error('No se pudo conectar con el servidor.'));
+    };
+    const q = new URLSearchParams(Object.assign({}, params, { callback: cb, _: Date.now() }));
+    s.src = GAS_URL + '?' + q.toString();
+    document.body.appendChild(s);
+  });
+}
+async function apiAuth(params){
+  const token = store.get('jgc_inv_tok', true);
+  const r = await api(Object.assign({ token: token || '' }, params));
+  if (r && r.auth === false) { cerrarSesion(true); throw new Error('Sesión expirada'); }
+  return r;
+}
+
+/* ---------- PIN: el PIN nunca viaja ni se guarda en claro ---------- */
+async function sha256Hex(txt){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+let pin = '', enviando = false;
+function pintarDots(){ document.querySelectorAll('#dots .dot').forEach((d,i) => d.classList.toggle('on', i < pin.length)); }
+function teclaPin(k){
+  if (enviando) return;
+  if (k === 'del') pin = pin.slice(0, -1);
+  else if (k === 'clr') pin = '';
+  else if (/^\d$/.test(k) && pin.length < PIN_LEN) pin += k;
+  $('loginMsg').textContent = '';
+  pintarDots();
+  if (pin.length === PIN_LEN) enviarPin();
+}
+async function enviarPin(){
+  enviando = true;
+  document.querySelectorAll('#keypad .key').forEach(b => b.disabled = true);
+  const actual = pin; pin = '';
+  try {
+    const h = await sha256Hex('jgc-inv|' + actual);
+    const r = await api({ action: 'login', h });
+    if (r && r.ok && r.token) {
+      store.set('jgc_inv_tok', r.token, true);
+      pintarDots(); entrar();
+    } else {
+      $('dots').classList.remove('shake'); void $('dots').offsetWidth; $('dots').classList.add('shake');
+      let msg = (r && r.error) || 'PIN incorrecto';
+      if (r && typeof r.restantes === 'number' && r.restantes > 0) msg += ' · ' + r.restantes + ' intento(s) restante(s)';
+      $('loginMsg').textContent = msg; pintarDots();
+    }
+  } catch (e) {
+    $('loginMsg').textContent = e.message; pintarDots();
+  } finally {
+    enviando = false;
+    document.querySelectorAll('#keypad .key').forEach(b => b.disabled = false);
+  }
+}
+$('keypad').addEventListener('click', e => { const b = e.target.closest('.key'); if (b) teclaPin(b.dataset.k); });
+document.addEventListener('keydown', e => {
+  if ($('login').classList.contains('hidden')) return;
+  if (/^\d$/.test(e.key)) teclaPin(e.key);
+  else if (e.key === 'Backspace') teclaPin('del');
+  else if (e.key === 'Escape') teclaPin('clr');
+});
+
+/* ---------- sesión ---------- */
+let inactTimer;
+function resetInact(){
+  clearTimeout(inactTimer);
+  if (!$('app').classList.contains('hidden')) inactTimer = setTimeout(() => { cerrarSesion(); toast('Sesión cerrada por inactividad'); }, INACTIVIDAD_MIN * 60000);
+}
+['click','keydown','touchstart','scroll'].forEach(ev => document.addEventListener(ev, resetInact, { passive: true }));
+function entrar(){
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  resetInact(); cargar();
+}
+function cerrarSesion(silencioso){
+  const tok = store.get('jgc_inv_tok', true);
+  if (tok && !silencioso) api({ action: 'logout', token: tok }).catch(() => {});
+  store.del('jgc_inv_tok', true);
+  DB = { ingresos: [], salidas: [] };
+  ['stBody','inBody','outBody','kxBody','inFoot','outFoot','kpis','outChips'].forEach(id => $(id).innerHTML = '');
+  document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden'));
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden');
+  if (silencioso) $('loginMsg').textContent = 'Sesión expirada. Ingrese el PIN nuevamente.';
+  clearTimeout(inactTimer);
+}
+$('btnLogout').onclick = () => cerrarSesion();
+
+/* ---------- datos ---------- */
+let DB = { ingresos: [], salidas: [] };
+let STOCK = [];
+async function cargar(){
+  loader(true);
+  try {
+    const r = await apiAuth({ action: 'data' });
+    if (!r.ok) throw new Error(r.error || 'No se pudieron cargar los datos');
+    DB.ingresos = (r.data.ingresos || []).map(x => ({ f: isoFecha(x.f), p: String(x.p || '').trim(), c: Number(x.c) || 0 }));
+    DB.salidas  = (r.data.salidas  || []).map(x => ({ f: isoFecha(x.f), pac: x.pac || '', p: String(x.p || '').trim(), c: Number(x.c) || 0, por: x.por || '', mot: x.mot || '' }));
+    calcular(); poblarSelects(); renderTodo();
+    $('upd').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    if (e.message !== 'Sesión expirada') toast(e.message, true);
+  } finally { loader(false); }
+}
+$('btnRefresh').onclick = cargar;
+
+function calcular(){
+  const m = new Map();
+  const get = p => { const k = key(p); if (!m.has(k)) m.set(k, { k, nombre: p, inn: 0, out: 0, ult: '' }); return m.get(k); };
+  DB.ingresos.forEach(x => { if (!x.p) return; const o = get(x.p); o.inn += x.c; if (x.f > o.ult) o.ult = x.f; });
+  DB.salidas.forEach(x => { if (!x.p) return; const o = get(x.p); o.out += x.c; if (x.f > o.ult) o.ult = x.f; });
+  STOCK = Array.from(m.values()).map(o => Object.assign(o, { stock: Math.round((o.inn - o.out) * 100) / 100 }));
+}
+function umbral(){ const v = Number($('stMin').value); return isFinite(v) && v >= 0 ? v : 5; }
+function estado(s){ const u = umbral(); return s <= 0 ? 'bad' : (s <= u ? 'warn' : 'ok'); }
+const ESTADOS = { ok: ['Disponible','b-ok'], warn: ['Stock bajo','b-warn'], bad: ['Agotado','b-bad'] };
+
+function opciones(sel, valores, primera){
+  const actual = sel.value;
+  sel.innerHTML = '<option value="">' + esc(primera) + '</option>' + valores.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+  if (valores.includes(actual)) sel.value = actual;
+}
+function unicos(arr){ const m = new Map(); arr.forEach(v => { v = String(v || '').trim(); if (v && !m.has(key(v))) m.set(key(v), v); }); return Array.from(m.values()).sort((a,b) => a.localeCompare(b, 'es')); }
+function poblarSelects(){
+  const prods = STOCK.map(s => s.nombre).sort((a,b) => a.localeCompare(b, 'es'));
+  opciones($('inProd'), prods, 'Todos los productos');
+  opciones($('outProd'), prods, 'Todos los productos');
+  opciones($('kxProd'), prods, 'Seleccione un producto…');
+  opciones($('outBy'), unicos(DB.salidas.map(x => x.por)), 'Todos los responsables');
+  $('dlProd').innerHTML = prods.map(p => '<option value="' + esc(p) + '">').join('');
+  $('dlBy').innerHTML = unicos(DB.salidas.map(x => x.por)).map(p => '<option value="' + esc(p) + '">').join('');
+  $('dlMot').innerHTML = unicos(DB.salidas.map(x => x.mot)).map(p => '<option value="' + esc(p) + '">').join('');
+}
+function renderTodo(){ renderStock(); renderIngresos(); renderSalidas(); renderKardex(); }
+
+/* ---------- STOCK ---------- */
+function renderStock(){
+  const totIn = STOCK.reduce((a,s) => a + s.inn, 0), totOut = STOCK.reduce((a,s) => a + s.out, 0);
+  const alertas = STOCK.filter(s => estado(s.stock) !== 'ok').length;
+  const mes = hoyISO().slice(0,7);
+  const outMes = DB.salidas.filter(x => x.f.slice(0,7) === mes).reduce((a,x) => a + x.c, 0);
+  $('kpis').innerHTML =
+    '<div class="kpi accent"><small>Stock total</small><b>' + fmt(totIn - totOut) + '</b><em>unidades disponibles</em></div>' +
+    '<div class="kpi"><small>Productos</small><b>' + STOCK.length + '</b><em>registrados</em></div>' +
+    '<div class="kpi"><small>Ingresos</small><b>' + fmt(totIn) + '</b><em>' + DB.ingresos.length + ' registros</em></div>' +
+    '<div class="kpi"><small>Salidas</small><b>' + fmt(totOut) + '</b><em>' + fmt(outMes) + ' este mes</em></div>' +
+    '<div class="kpi"><small>Alertas</small><b style="color:' + (alertas ? 'var(--bad)' : 'var(--ok)') + '">' + alertas + '</b><em>bajo o agotado</em></div>';
+
+  const q = key($('stSearch').value), f = $('stFilter').value, o = $('stSort').value;
+  let rows = STOCK.filter(s => (!q || s.k.includes(q)) && (!f || estado(s.stock) === f));
+  const sorters = { name: (a,b) => a.nombre.localeCompare(b.nombre, 'es'), stockAsc: (a,b) => a.stock - b.stock, stockDesc: (a,b) => b.stock - a.stock, out: (a,b) => b.out - a.out };
+  rows.sort(sorters[o] || sorters.name);
+  if (!rows.length) { $('stBody').innerHTML = '<tr><td colspan="7" class="empty">Sin productos para mostrar.</td></tr>'; return; }
+  $('stBody').innerHTML = rows.map(s => {
+    const e = estado(s.stock), pct = s.inn > 0 ? Math.max(0, Math.min(100, s.stock / s.inn * 100)) : 0;
+    return '<tr class="click" data-prod="' + esc(s.nombre) + '">' +
+      '<td class="prod">' + esc(s.nombre) + '</td>' +
+      '<td class="num">' + fmt(s.inn) + '</td><td class="num">' + fmt(s.out) + '</td>' +
+      '<td class="num ' + (s.stock < 0 ? 'neg' : '') + '"><b>' + fmt(s.stock) + '</b></td>' +
+      '<td><div class="bar"><i style="width:' + pct.toFixed(0) + '%"></i></div></td>' +
+      '<td><span class="badge ' + ESTADOS[e][1] + '">' + (s.stock < 0 ? 'Negativo' : ESTADOS[e][0]) + '</span></td>' +
+      '<td>' + verFecha(s.ult) + '</td></tr>';
+  }).join('');
+}
+$('stBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-prod]'); if (tr) verKardex(tr.dataset.prod); });
+['stSearch','stFilter','stSort'].forEach(id => $(id).addEventListener('input', renderStock));
+$('stMin').value = store.get('jgc_inv_min') || 5;
+$('stMin').addEventListener('input', () => { store.set('jgc_inv_min', $('stMin').value); renderStock(); });
+
+/* ---------- INGRESOS ---------- */
+function renderIngresos(){
+  const q = key($('inSearch').value), p = key($('inProd').value), d1 = $('inFrom').value, d2 = $('inTo').value;
+  const rows = DB.ingresos.filter(x => (!q || key(x.p).includes(q)) && (!p || key(x.p) === p) && (!d1 || x.f >= d1) && (!d2 || x.f <= d2))
+    .sort((a,b) => b.f.localeCompare(a.f));
+  $('inBody').innerHTML = rows.length ? rows.map(x => '<tr><td>' + verFecha(x.f) + '</td><td class="prod">' + esc(x.p) + '</td><td class="num">' + fmt(x.c) + '</td></tr>').join('')
+    : '<tr><td colspan="3" class="empty">Sin ingresos para los filtros seleccionados.</td></tr>';
+  $('inFoot').innerHTML = rows.length ? '<tr><td colspan="2">' + rows.length + ' registro(s)</td><td class="num">' + fmt(rows.reduce((a,x) => a + x.c, 0)) + '</td></tr>' : '';
+}
+['inSearch','inProd','inFrom','inTo'].forEach(id => $(id).addEventListener('input', renderIngresos));
+
+/* ---------- SALIDAS ---------- */
+function renderSalidas(){
+  const q = key($('outSearch').value), p = key($('outProd').value), by = key($('outBy').value), d1 = $('outFrom').value, d2 = $('outTo').value;
+  const rows = DB.salidas.filter(x =>
+      (!q || [x.pac, x.p, x.por, x.mot].some(v => key(v).includes(q))) &&
+      (!p || key(x.p) === p) && (!by || key(x.por) === by) && (!d1 || x.f >= d1) && (!d2 || x.f <= d2))
+    .sort((a,b) => b.f.localeCompare(a.f));
+  $('outBody').innerHTML = rows.length ? rows.map(x =>
+      '<tr><td>' + verFecha(x.f) + '</td><td>' + esc(x.pac) + '</td><td class="prod">' + esc(x.p) + '</td><td class="num">' + fmt(x.c) + '</td><td>' + esc(x.por) + '</td><td>' + esc(x.mot) + '</td></tr>').join('')
+    : '<tr><td colspan="6" class="empty">Sin salidas para los filtros seleccionados.</td></tr>';
+  $('outFoot').innerHTML = rows.length ? '<tr><td colspan="3">' + rows.length + ' registro(s)</td><td class="num">' + fmt(rows.reduce((a,x) => a + x.c, 0)) + '</td><td colspan="2"></td></tr>' : '';
+  const porMot = new Map();
+  rows.forEach(x => { const m = String(x.mot || 'Sin motivo').trim() || 'Sin motivo'; porMot.set(m, (porMot.get(m) || 0) + x.c); });
+  $('outChips').innerHTML = porMot.size ? Array.from(porMot.entries()).sort((a,b) => b[1] - a[1]).slice(0, 8)
+    .map(([m,c]) => '<span class="chip">' + esc(m) + ': <b>' + fmt(c) + '</b></span>').join('') : '';
+  $('outChips').classList.toggle('hidden', !porMot.size);
+}
+['outSearch','outProd','outBy','outFrom','outTo'].forEach(id => $(id).addEventListener('input', renderSalidas));
+document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => {
+  const p = b.dataset.clear;
+  document.querySelectorAll('#tab-' + (p === 'in' ? 'ingresos' : 'salidas') + ' .toolbar .inp').forEach(i => i.value = '');
+  p === 'in' ? renderIngresos() : renderSalidas();
+});
+
+/* ---------- KARDEX ---------- */
+function renderKardex(){
+  const k = key($('kxProd').value);
+  if (!k) { $('kxBody').innerHTML = '<tr><td colspan="6" class="empty">Seleccione un producto para ver sus movimientos.</td></tr>'; $('kxSum').textContent = ''; return; }
+  const movs = DB.ingresos.filter(x => key(x.p) === k).map(x => ({ f: x.f, t: 'in', c: x.c, d: 'Ingreso de inventario' }))
+    .concat(DB.salidas.filter(x => key(x.p) === k).map(x => ({ f: x.f, t: 'out', c: x.c, d: [x.pac, x.por, x.mot].filter(Boolean).join(' · ') })))
+    .sort((a,b) => a.f.localeCompare(b.f) || (a.t === 'in' ? -1 : 1));
+  let saldo = 0;
+  const html = movs.map(m => {
+    saldo = Math.round((saldo + (m.t === 'in' ? m.c : -m.c)) * 100) / 100;
+    return '<tr><td>' + verFecha(m.f) + '</td><td><span class="badge ' + (m.t === 'in' ? 'b-ok">Ingreso' : 'b-warn">Salida') + '</span></td><td>' + esc(m.d) + '</td>' +
+      '<td class="num pos">' + (m.t === 'in' ? fmt(m.c) : '') + '</td><td class="num">' + (m.t === 'out' ? fmt(m.c) : '') + '</td>' +
+      '<td class="num ' + (saldo < 0 ? 'neg' : '') + '"><b>' + fmt(saldo) + '</b></td></tr>';
+  });
+  $('kxBody').innerHTML = html.length ? html.reverse().join('') : '<tr><td colspan="6" class="empty">Sin movimientos.</td></tr>';
+  $('kxSum').innerHTML = movs.length + ' movimiento(s) · Saldo actual: <b>' + fmt(saldo) + '</b>';
+}
+$('kxProd').addEventListener('input', renderKardex);
+function verKardex(prod){ $('kxProd').value = prod; renderKardex(); irTab('kardex'); }
+
+/* ---------- tabs ---------- */
+function irTab(t){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['stock','ingresos','salidas','kardex'].forEach(x => $('tab-' + x).classList.toggle('hidden', x !== t));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => irTab(b.dataset.tab));
+
+/* ---------- formularios ---------- */
+function stockDe(p){ const s = STOCK.find(x => x.k === key(p)); return s ? s.stock : null; }
+function abrir(tipo){
+  if (tipo === 'ingreso') {
+    $('fiFecha').value = hoyISO(); $('fiCant').value = ''; $('fiProd').value = ''; $('fiErr').textContent = ''; $('fiHint').textContent = '';
+    $('mIngreso').classList.remove('hidden'); setTimeout(() => $('fiProd').focus(), 50);
+  } else {
+    $('fsFecha').value = hoyISO(); ['fsCant','fsProd','fsPac','fsMot'].forEach(i => $(i).value = ''); $('fsErr').textContent = ''; $('fsHint').textContent = '';
+    $('mSalida').classList.remove('hidden'); setTimeout(() => $('fsProd').focus(), 50);
+  }
+}
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => abrir(b.dataset.open));
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.classList.add('hidden'); }));
+$('fiProd').addEventListener('input', () => {
+  const s = stockDe($('fiProd').value);
+  $('fiHint').innerHTML = $('fiProd').value.trim() ? (s === null ? 'Producto nuevo: se creará en el inventario.' : 'Stock actual: <b>' + fmt(s) + '</b>') : '';
+});
+$('fsProd').addEventListener('input', () => {
+  const s = stockDe($('fsProd').value);
+  $('fsHint').innerHTML = $('fsProd').value.trim() ? (s === null ? 'Producto no registrado en ingresos.' : 'Disponible: <b>' + fmt(s) + '</b>') : '';
+});
+
+async function guardar(btn, errEl, params, validar){
+  const err = validar(); if (err) { errEl.textContent = err; return; }
+  errEl.textContent = ''; btn.disabled = true;
+  try {
+    const r = await apiAuth(params);
+    if (!r.ok) throw new Error(r.error || 'No se pudo guardar');
+    btn.closest('.overlay').classList.add('hidden');
+    toast('Registro guardado'); await cargar();
+  } catch (e) { if (e.message !== 'Sesión expirada') errEl.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+$('fiSave').onclick = () => guardar($('fiSave'), $('fiErr'),
+  { action: 'addIngreso', fecha: $('fiFecha').value, producto: $('fiProd').value.trim(), cantidad: $('fiCant').value },
+  () => !$('fiFecha').value ? 'Indique la fecha' : !$('fiProd').value.trim() ? 'Indique el producto' : !(Number($('fiCant').value) > 0) ? 'La cantidad debe ser mayor a 0' : '');
+$('fsSave').onclick = () => guardar($('fsSave'), $('fsErr'),
+  { action: 'addSalida', fecha: $('fsFecha').value, paciente: $('fsPac').value.trim(), producto: $('fsProd').value.trim(), cantidad: $('fsCant').value, por: $('fsBy').value.trim(), motivo: $('fsMot').value.trim() },
+  () => {
+    if (!$('fsFecha').value) return 'Indique la fecha';
+    if (!$('fsProd').value.trim()) return 'Indique el producto';
+    const c = Number($('fsCant').value); if (!(c > 0)) return 'La cantidad debe ser mayor a 0';
+    const s = stockDe($('fsProd').value); if (s === null || c > s) return 'Stock insuficiente (disponible: ' + fmt(s || 0) + ')';
+    if (!$('fsPac').value.trim()) return 'Indique el paciente';
+    if (!$('fsBy').value.trim()) return 'Indique quién lo realizó';
+    return '';
+  });
+
+/* ---------- inicio ---------- */
+if (store.get('jgc_inv_tok', true)) entrar();
+</script>
+
+</body>
+</html>
