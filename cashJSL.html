@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acceso privado</title>
+<!-- Privado: no indexar, no archivar, no usar para IA -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, nocache, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="google-extended" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="GPTBot" content="noindex, nofollow">
+<meta name="ChatGPT-User" content="noindex, nofollow">
+<meta name="OAI-SearchBot" content="noindex, nofollow">
+<meta name="ClaudeBot" content="noindex, nofollow">
+<meta name="anthropic-ai" content="noindex, nofollow">
+<meta name="PerplexityBot" content="noindex, nofollow">
+<meta name="CCBot" content="noindex, nofollow">
+<meta name="Bytespider" content="noindex, nofollow">
+<meta name="Applebot-Extended" content="noindex, nofollow">
+<meta name="tdm-reservation" content="1">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#C97088">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A96E; --gold-soft:#E8D7B5; --rose:#C97088; --rose-deep:#B0566F;
+  --blush:#FBEFF2; --blush-2:#F6E1E7; --petal:#FFF8F9; --ink:#3D2A31; --muted:#8A6F78;
+  --ok:#5E9C83; --ok-bg:#E7F3EE; --line:#EED6DD; --white:#fff;
+  --shadow:0 8px 24px rgba(201,112,136,.14); --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--petal)}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(circle at 10% -10%,#F9DCE4 0,transparent 45%),
+             radial-gradient(circle at 110% 10%,#F3E6CF 0,transparent 40%),var(--petal);
+  padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--rose),var(--gold));color:#fff;
+  font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;box-shadow:var(--shadow)}
+.brand h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:27px;line-height:1;color:var(--rose-deep)}
+.brand h1 em{color:var(--gold);font-style:italic}
+.brand small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:18px;box-shadow:0 2px 8px rgba(201,112,136,.1)}
+.icon-btn:hover{border-color:var(--rose)}
+.demo-pill{font-size:11px;background:var(--gold-soft);color:#7A5B25;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle;font-family:'Jost';letter-spacing:.05em}
+
+/* Months */
+.months{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--muted);transition:.2s}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(201,112,136,.35)}
+
+/* Summary */
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card .v{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.card .v2{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card.total{background:linear-gradient(135deg,var(--rose) 0%,#D98AA0 100%);border:0;color:#fff}
+.card.total .lbl,.card.total .v2{color:rgba(255,255,255,.88)}
+.card.rec .v{color:var(--ok)}
+.card.pen .v{color:var(--rose-deep)}
+.card::after{content:'✿';position:absolute;right:12px;top:8px;font-size:20px;opacity:.18}
+.bar{height:6px;border-radius:99px;background:var(--blush-2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--rose));border-radius:99px;transition:width .5s}
+
+/* Toolbar */
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button{padding:7px 14px;border-radius:99px;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--blush-2);color:var(--rose-deep);font-weight:500}
+.seg b{font-weight:500;font-size:12px;margin-left:4px;opacity:.8}
+.search{flex:1;min-width:180px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border-radius:99px;border:1px solid var(--line);background:#fff;outline:none}
+.search input:focus{border-color:var(--rose)}
+.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+
+/* List */
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;transition:.2s}
+.item:hover{box-shadow:var(--shadow)}
+.item.done{background:linear-gradient(90deg,var(--ok-bg),#fff 60%);border-color:#CFE6DC}
+.who{font-weight:500;font-size:16px}
+.meta{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.meta .dot{margin:0 6px;opacity:.5}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--blush);color:var(--rose-deep);margin-top:6px;margin-right:4px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.amt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt small{display:block;font-family:'Jost';font-size:12px;color:var(--muted);font-weight:400}
+.btn{padding:9px 16px;border-radius:99px;font-weight:500;font-size:14px;transition:.2s;white-space:nowrap}
+.btn.pri{background:linear-gradient(135deg,var(--rose),#D88CA1);color:#fff;box-shadow:0 6px 14px rgba(201,112,136,.35)}
+.btn.pri:hover{transform:translateY(-1px)}
+.btn.pri:disabled{opacity:.5;transform:none;cursor:default}
+.btn.gh{background:#fff;border:1px solid var(--line);color:var(--rose-deep)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #CFE6DC}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .big{font-size:40px;margin-bottom:8px}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+.spin{width:28px;height:28px;border:3px solid var(--blush-2);border-top-color:var(--rose);border-radius:50%;animation:sp 0.8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(61,42,49,.35);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.ov.show{display:flex}
+.modal{background:var(--petal);width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 20px 24px;animation:up .25s ease;border-top:4px solid var(--gold)}
+@media(min-width:640px){.ov{align-items:center;padding:20px}.modal{border-radius:26px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--rose-deep);margin-bottom:4px}
+.modal .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.recap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+label.f{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.in{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none}
+.in:focus{border-color:var(--rose)}
+textarea.in{resize:vertical;min-height:54px}
+.sig-box{position:relative;background:#fff;border:1.5px dashed var(--rose);border-radius:16px;overflow:hidden;touch-action:none}
+.sig-box canvas{display:block;width:100%;height:190px;cursor:crosshair}
+.sig-ph{position:absolute;inset:0;display:grid;place-items:center;color:#D9AEBB;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;pointer-events:none}
+.sig-line{position:absolute;left:24px;right:24px;bottom:36px;border-bottom:1px solid var(--gold-soft);pointer-events:none}
+.row-end{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.link{color:var(--rose-deep);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts .btn{flex:1;padding:12px}
+.sig-img{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;min-height:140px;display:grid;place-items:center}
+.sig-img img{max-width:100%;max-height:220px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:12px 0}
+.kv dt{color:var(--muted)}
+.steps{font-size:14px;line-height:1.6;padding-left:20px;color:var(--ink)}
+.steps li{margin-bottom:4px}
+.code{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;max-height:150px;overflow:auto;white-space:pre;color:#6b5560;margin-top:8px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;transition:.3s;z-index:80;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--rose-deep)}
+
+/* Lock (PIN) */
+body.locked .wrap{display:none}
+.lock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 20% 10%,#F9DCE4 0,transparent 50%),radial-gradient(circle at 90% 90%,#F3E6CF 0,transparent 45%),var(--petal)}
+body.locked .lock{display:flex}
+.lock-card{width:100%;max-width:340px;text-align:center}
+.lock .logo{width:72px;height:72px;font-size:30px;margin:0 auto 14px}
+.lock h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--rose-deep);line-height:1.1}
+.lock h2 em{color:var(--gold)}
+.lock p{font-size:13px;color:var(--muted);margin:6px 0 22px}
+.dots{display:flex;gap:16px;justify-content:center;margin-bottom:10px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--rose);transition:.15s}
+.dots i.on{background:var(--rose);transform:scale(1.1)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lock-msg{min-height:20px;font-size:13px;color:var(--rose-deep);margin-bottom:12px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:64px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:24px;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--ink);box-shadow:0 3px 10px rgba(201,112,136,.1);transition:.12s;width:64px;margin:0 auto}
+.pad button:active{background:var(--blush-2);transform:scale(.94)}
+.pad button.ghost{background:none;border:0;box-shadow:none;font-family:'Jost';font-size:15px;color:var(--muted)}
+.pad button:disabled{opacity:.4}
+
+/* Sparkles */
+.spark{position:fixed;pointer-events:none;z-index:90;font-size:18px;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(160deg);opacity:0}}
+
+@media(max-width:640px){
+  .sum{grid-template-columns:1fr 1fr}
+  .card.total{grid-column:1/-1}
+  .brand h1{font-size:23px}
+  .item{grid-template-columns:1fr}
+  .right{flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
+}
+</style>
+</head>
+<body class="locked">
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <div class="logo">JG</div>
+    <h2>Control de <em>Efectivo</em></h2>
+    <p>Acceso privado · ingresá tu PIN ✨</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="lock-msg" id="lockMsg"></div>
+    <div class="pad" id="pad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="ghost" data-k="clr">Borrar</button><button>0</button><button class="ghost" data-k="del">⌫</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">JG</div>
+      <div>
+        <h1>Control de <em>Efectivo</em><span id="demoPill" class="demo-pill" hidden>DEMO</span></h1>
+        <small>Clínica Dra. Jenireé Gutiérrez</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="btnReload" title="Recargar">↻</button>
+      <button class="icon-btn" id="btnLock" title="Bloquear">🔒</button>
+    </div>
+  </header>
+
+  <nav class="months" id="months"></nav>
+
+  <section class="sum">
+    <div class="card total">
+      <div class="lbl">Efectivo del mes</div>
+      <div class="v" id="sTotUsd">$0</div>
+      <div class="v2" id="sTotCrc">₡0</div>
+      <div class="bar" style="background:rgba(255,255,255,.3)"><i id="sBar" style="width:0;background:#fff"></i></div>
+    </div>
+    <div class="card rec">
+      <div class="lbl">Recibido 💖</div>
+      <div class="v" id="sRecUsd">$0</div>
+      <div class="v2" id="sRecCrc">₡0</div>
+    </div>
+    <div class="card pen">
+      <div class="lbl">Pendiente</div>
+      <div class="v" id="sPenUsd">$0</div>
+      <div class="v2" id="sPenCrc">₡0</div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="seg" id="seg">
+      <button data-f="Pendiente" class="on">Pendientes<b id="cPen">0</b></button>
+      <button data-f="Recibido">Recibidos<b id="cRec">0</b></button>
+      <button data-f="Todos">Todos<b id="cAll">0</b></button>
+    </div>
+    <div class="search"><span>🔍</span><input id="q" placeholder="Buscar cliente, tratamiento, doctora…"></div>
+  </div>
+
+  <section class="list" id="list"></section>
+</div>
+
+<!-- Modal: recibir -->
+<div class="ov" id="ovRec">
+  <div class="modal">
+    <h2>Recibir efectivo ✨</h2>
+    <div class="sub">Quien recibe firma abajo. Se guarda la fecha y hora exacta.</div>
+    <div class="recap" id="recRecap"></div>
+    <label class="f" for="recWho">¿Quién recibe?</label>
+    <input class="in" id="recWho" list="dlWho" placeholder="Nombre completo" autocomplete="off">
+    <datalist id="dlWho"></datalist>
+    <label class="f" for="recNotes">Notas (opcional)</label>
+    <textarea class="in" id="recNotes" placeholder="Ej: billetes de ₡10.000, entregado en caja Liberia…"></textarea>
+    <label class="f">Firma</label>
+    <div class="sig-box" id="sigBox">
+      <canvas id="sig"></canvas>
+      <div class="sig-line"></div>
+      <div class="sig-ph" id="sigPh">firme aquí</div>
+    </div>
+    <div class="row-end"><span style="font-size:12px;color:var(--muted)" id="recTs"></span><button class="link" id="sigClear">Borrar firma</button></div>
+    <div class="acts">
+      <button class="btn gh" data-close>Cancelar</button>
+      <button class="btn pri" id="recSave">Confirmar recibido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: detalle -->
+<div class="ov" id="ovDet">
+  <div class="modal">
+    <h2>Efectivo recibido 💖</h2>
+    <div class="recap" id="detRecap"></div>
+    <dl class="kv" id="detKv"></dl>
+    <div class="sig-img" id="detSig"><div class="spin"></div></div>
+    <div id="anulBox" hidden>
+      <label class="f" for="anulWhy">Motivo para anular</label>
+      <input class="in" id="anulWhy" placeholder="Ej: se marcó por error">
+    </div>
+    <div class="acts">
+      <button class="btn gh" id="detAnul">Anular</button>
+      <button class="btn pri" data-close>Listo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+/* ===== CONFIGURACIÓN (única para todos los usuarios) ===== */
+// Pegá aquí la URL /exec del Apps Script publicado como App web:
+const API_URL = 'PEGAR_AQUI_URL_DEL_APPS_SCRIPT/exec';
+// PIN guardado solo como hash PBKDF2-SHA256 (el PIN no aparece en el código)
+const PIN = { salt: 'b6213b0335584d198a4261def43488f6', iter: 150000,
+  hash: 'd28c53584d6cd6029c45fac068c9feb7d93d1812c0fb358dce5460fc50c5c384' };
+const AUTO_LOCK_MIN = 10; // se bloquea tras 10 min sin uso
+
+const LS = { mes: 'jgEf_mes' };
+const store = {
+  get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+const S = { url: /^https:\/\/script\.google(usercontent)?\.com\/.+\/exec/.test(API_URL) ? API_URL : '', key: '', demo: false,
+  meses: [], mes: '', items: [], receptores: [], filtro: 'Pendiente', q: '', current: null };
+
+/* ---------- Formato ---------- */
+const fUsd = n => '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fCrc = n => '₡' + Math.round(Number(n) || 0).toLocaleString('es-CR').replace(/\s/g, '.');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const amtHtml = it => [it.usd > 0 ? fUsd(it.usd) : '', it.crc > 0 ? fCrc(it.crc) : ''].filter(Boolean).join('<br>');
+const nowTs = () => { const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+
+function toast(msg, err) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.className = 'toast', 3200);
+}
+function sparkle(x, y) {
+  const em = ['✨', '💖', '🌸', '✨', '💕', '🌷'];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div'); s.className = 'spark'; s.textContent = em[i % em.length];
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90;
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--dx', Math.cos(a) * d + 'px'); s.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+
+/* ---------- API (JSONP para leer, POST para guardar firma) ---------- */
+function jsonp(params, timeout = 25000) {
+  return new Promise((resolve, reject) => {
+    const cb = 'jgcb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const q = new URLSearchParams(Object.assign({ clave: S.key, callback: cb }, params));
+    const sc = document.createElement('script');
+    let done = false;
+    const timer = setTimeout(() => { if (done) return; done = true; window[cb] = () => {}; sc.remove(); reject(new Error('Tiempo de espera agotado')); }, timeout);
+    window[cb] = data => { if (done) return; done = true; clearTimeout(timer); sc.remove(); window[cb] = () => {}; resolve(data); };
+    sc.onerror = () => { if (done) return; done = true; clearTimeout(timer); window[cb] = () => {}; sc.remove(); reject(new Error('No se pudo conectar con el Apps Script')); };
+    sc.src = S.url + (S.url.includes('?') ? '&' : '?') + q.toString();
+    document.head.appendChild(sc);
+  });
+}
+async function post(body) {
+  const res = await fetch(S.url, { method: 'POST', body: JSON.stringify(Object.assign({ clave: S.key }, body)) });
+  return res.json();
+}
+
+const api = {
+  async meses() { if (S.demo) return { ok: true, meses: DEMO.meses }; return jsonp({ action: 'meses' }); },
+  async datos(mes) { if (S.demo) return DEMO.datos(mes); return jsonp({ action: 'datos', mes }); },
+  async firma(id) { if (S.demo) return { ok: true, data: DEMO.firmas[id] || '' }; return jsonp({ action: 'firma', id }); },
+  async recibir(b) {
+    if (S.demo) return DEMO.recibir(b);
+    try { return await post(Object.assign({ action: 'recibir' }, b)); }
+    catch (e) {
+      // Si el navegador no pudo leer la respuesta, verificamos en la hoja si quedó guardado
+      const r = await jsonp({ action: 'datos', mes: b.mes });
+      const it = r.ok && r.items.find(x => x.key === b.key);
+      if (it && it.estado === 'Recibido') return Object.assign({ ok: true }, it);
+      throw e;
+    }
+  },
+  async anular(key, motivo) { if (S.demo) return DEMO.anular(key, motivo); return jsonp({ action: 'anular', key, motivo }); }
+};
+
+/* ---------- Carga ---------- */
+/* ---------- PIN ---------- */
+const lockUI = (() => {
+  let pin = '', busy = false, fails = 0, waitUntil = 0;
+  const dots = () => document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i < pin.length));
+  const msg = t => $('#lockMsg').textContent = t || '';
+  const hex = buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  async function hashPin(p) {
+    const salt = new Uint8Array(PIN.salt.match(/../g).map(h => parseInt(h, 16)));
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PIN.iter }, key, 256));
+  }
+  function bad(text) {
+    pin = ''; dots(); msg(text);
+    $('#dots').classList.remove('shake'); void $('#dots').offsetWidth; $('#dots').classList.add('shake');
+  }
+  async function submit() {
+    if (Date.now() < waitUntil) { bad('Demasiados intentos. Esperá un momento.'); return; }
+    busy = true; msg('Verificando…');
+    try {
+      if (!window.crypto || !crypto.subtle) throw new Error('Abrí el enlace con https');
+      if (await hashPin(pin) !== PIN.hash) {
+        fails++; if (fails >= 5) { waitUntil = Date.now() + 30000; fails = 0; }
+        bad('PIN incorrecto'); return;
+      }
+      S.key = pin;
+      if (S.url) {
+        const r = await jsonp({ action: 'ping' });
+        if (!r.ok) { S.key = ''; bad(r.error); return; }
+      } else { S.demo = true; $('#demoPill').hidden = false; }
+      pin = ''; dots(); msg('');
+      document.body.classList.remove('locked'); touch();
+      await loadMeses();
+      if (S.demo) toast('Modo demo: falta pegar la URL del Apps Script en el HTML');
+    } catch (e) { S.key = ''; bad(e.message || 'No se pudo verificar'); }
+    finally { busy = false; }
+  }
+  $('#pad').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || busy) return;
+    if (b.dataset.k === 'del') pin = pin.slice(0, -1);
+    else if (b.dataset.k === 'clr') pin = '';
+    else if (pin.length < 4) pin += b.textContent.trim();
+    dots(); if (pin.length === 4) submit();
+  });
+  document.addEventListener('keydown', e => {
+    if (!document.body.classList.contains('locked') || busy) return;
+    if (/^\d$/.test(e.key) && pin.length < 4) { pin += e.key; dots(); if (pin.length === 4) submit(); }
+    else if (e.key === 'Backspace') { pin = pin.slice(0, -1); dots(); }
+  });
+  return { reset: () => { pin = ''; dots(); msg(''); } };
+})();
+
+let idleT;
+function touch() { clearTimeout(idleT); idleT = setTimeout(lock, AUTO_LOCK_MIN * 60000); }
+function lock() {
+  S.key = ''; S.items = []; S.current = null; clearTimeout(idleT);
+  document.querySelectorAll('.ov.show').forEach(close);
+  $('#list').innerHTML = ''; lockUI.reset(); document.body.classList.add('locked');
+}
+['click', 'keydown', 'pointerdown', 'scroll'].forEach(ev => document.addEventListener(ev, () => { if (S.key) touch(); }, { passive: true }));
+
+function boot() { document.body.classList.add('locked'); }
+
+async function loadMeses() {
+  setLoading();
+  try {
+    const r = await api.meses();
+    if (!r.ok) throw new Error(r.error);
+    S.meses = r.meses;
+    if (!S.meses.length) { $('#list').innerHTML = empty('📅', 'No encontré pestañas tipo "Diciembre 2026".'); renderMonths(); return; }
+    const saved = store.get(LS.mes);
+    S.mes = S.meses.includes(saved) ? saved : S.meses[0];
+    renderMonths(); await loadMes();
+  } catch (e) { $('#list').innerHTML = empty('🥀', esc(e.message)); }
+}
+async function loadMes() {
+  setLoading(); store.set(LS.mes, S.mes);
+  try {
+    const r = await api.datos(S.mes);
+    if (!r.ok) throw new Error(r.error);
+    S.items = r.items; S.receptores = r.receptores || [];
+    render();
+  } catch (e) { $('#list').innerHTML = empty('🥀', esc(e.message)); }
+}
+const setLoading = () => $('#list').innerHTML = '<div class="loading"><div class="spin"></div>Cargando…</div>';
+const empty = (ic, t) => `<div class="empty"><div class="big">${ic}</div>${t}</div>`;
+
+/* ---------- Render ---------- */
+function renderMonths() {
+  $('#months').innerHTML = S.meses.map(m => `<button class="chip${m === S.mes ? ' on' : ''}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
+}
+function render() {
+  const sum = (arr, k) => arr.reduce((a, b) => a + (Number(b[k]) || 0), 0);
+  const rec = S.items.filter(i => i.estado === 'Recibido'), pen = S.items.filter(i => i.estado !== 'Recibido');
+  $('#sTotUsd').textContent = fUsd(sum(S.items, 'usd')); $('#sTotCrc').textContent = fCrc(sum(S.items, 'crc'));
+  $('#sRecUsd').textContent = fUsd(sum(rec, 'usd'));    $('#sRecCrc').textContent = fCrc(sum(rec, 'crc'));
+  $('#sPenUsd').textContent = fUsd(sum(pen, 'usd'));    $('#sPenCrc').textContent = fCrc(sum(pen, 'crc'));
+  $('#sBar').style.width = (S.items.length ? rec.length / S.items.length * 100 : 0) + '%';
+  $('#cPen').textContent = pen.length; $('#cRec').textContent = rec.length; $('#cAll').textContent = S.items.length;
+  $('#dlWho').innerHTML = S.receptores.map(r => `<option value="${esc(r)}">`).join('');
+
+  const q = S.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  let list = S.items.filter(i => S.filtro === 'Todos' || (S.filtro === 'Recibido' ? i.estado === 'Recibido' : i.estado !== 'Recibido'));
+  if (q) list = list.filter(i => [i.nombre, i.tratamiento, i.producto, i.realizadoPor, i.fecha, i.recibidoPor, i.identificacion]
+    .join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q));
+
+  if (!list.length) {
+    $('#list').innerHTML = S.filtro === 'Pendiente' && !q && S.items.length
+      ? empty('🌸', 'Todo el efectivo de este mes está recibido. ¡Divino!')
+      : empty('🌷', q ? 'Sin resultados para esa búsqueda.' : 'No hay cobros en efectivo en este mes.');
+    return;
+  }
+  $('#list').innerHTML = list.map(i => {
+    const done = i.estado === 'Recibido';
+    const what = [i.tratamiento, i.producto].filter(Boolean).join(' · ') || 'Sin detalle';
+    return `<article class="item${done ? ' done' : ''}">
+      <div>
+        <div class="who">${esc(i.nombre || 'Sin nombre')}</div>
+        <div class="meta">${esc(i.fecha)}<span class="dot">•</span>${esc(what)}${i.realizadoPor ? `<span class="dot">•</span>${esc(i.realizadoPor)}` : ''}</div>
+        ${done ? `<span class="tag ok">✓ ${esc(i.recibidoPor)} · ${esc(i.timestamp)}</span>` : `<span class="tag">Fila ${i.fila}</span>`}
+        ${i.comentario ? `<div class="meta" style="font-style:italic">“${esc(i.comentario)}”</div>` : ''}
+      </div>
+      <div class="right">
+        <div class="amt">${amtHtml(i)}<small>efectivo</small></div>
+        ${done ? `<button class="btn ok" data-det="${esc(i.key)}">Ver firma</button>`
+               : `<button class="btn pri" data-rec="${esc(i.key)}">Marcar recibido</button>`}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- Modales ---------- */
+const open = id => { $(id).classList.add('show'); document.body.style.overflow = 'hidden'; };
+const close = el => { el.classList.remove('show'); document.body.style.overflow = ''; };
+document.querySelectorAll('.ov').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) close(ov); });
+});
+const recap = i => `<div><div class="who">${esc(i.nombre)}</div><div class="meta">${esc(i.fecha)} · ${esc([i.tratamiento, i.producto].filter(Boolean).join(' · '))}</div></div><div class="amt">${amtHtml(i)}</div>`;
+
+function openRec(item) {
+  S.current = item;
+  $('#recRecap').innerHTML = recap(item);
+  $('#recWho').value = ''; $('#recNotes').value = '';
+  open('#ovRec'); sig.resize(); sig.clear();
+  $('#recTs').textContent = 'Hora: ' + nowTs();
+  clearInterval(openRec._t); openRec._t = setInterval(() => $('#recTs').textContent = 'Hora: ' + nowTs(), 1000);
+  setTimeout(() => $('#recWho').focus(), 250);
+}
+$('#recSave').onclick = async e => {
+  const it = S.current, who = $('#recWho').value.trim();
+  if (!who) { toast('Escribí el nombre de quien recibe', 1); $('#recWho').focus(); return; }
+  if (sig.isEmpty()) { toast('Falta la firma ✍️', 1); return; }
+  const btn = e.currentTarget, x = e.clientX, y = e.clientY;
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  try {
+    const r = await api.recibir({ mes: S.mes, key: it.key, receptor: who, notas: $('#recNotes').value.trim(), firma: sig.toDataURL() });
+    if (!r.ok) throw new Error(r.error);
+    Object.assign(it, { estado: 'Recibido', recibidoPor: r.recibidoPor, timestamp: r.timestamp, firmaId: r.firmaId, notas: r.notas });
+    if (!S.receptores.includes(who)) S.receptores.push(who);
+    clearInterval(openRec._t); close($('#ovRec')); render();
+    sparkle(x || innerWidth / 2, y || innerHeight / 2); toast('Efectivo recibido y firmado 💖');
+  } catch (err) { toast(err.message || 'No se pudo guardar', 1); }
+  finally { btn.disabled = false; btn.textContent = 'Confirmar recibido'; }
+};
+
+async function openDet(item) {
+  S.current = item;
+  $('#detRecap').innerHTML = recap(item);
+  $('#detKv').innerHTML = `<dt>Recibió</dt><dd>${esc(item.recibidoPor)}</dd><dt>Fecha y hora</dt><dd>${esc(item.timestamp)}</dd>` +
+    (item.notas ? `<dt>Notas</dt><dd>${esc(item.notas)}</dd>` : '') + `<dt>Hoja</dt><dd>${esc(S.mes)} · fila ${item.fila}</dd>`;
+  $('#anulBox').hidden = true; $('#anulWhy').value = ''; $('#detAnul').textContent = 'Anular';
+  $('#detSig').innerHTML = '<div class="spin"></div>';
+  open('#ovDet');
+  try {
+    const r = await api.firma(item.firmaId);
+    $('#detSig').innerHTML = r.ok && r.data ? `<img src="${r.data}" alt="Firma de ${esc(item.recibidoPor)}">` : '<span class="meta">Firma no disponible</span>';
+  } catch (e) { $('#detSig').innerHTML = '<span class="meta">No se pudo cargar la firma</span>'; }
+}
+$('#detAnul').onclick = async () => {
+  if ($('#anulBox').hidden) { $('#anulBox').hidden = false; $('#detAnul').textContent = 'Confirmar anulación'; $('#anulWhy').focus(); return; }
+  const why = $('#anulWhy').value.trim();
+  if (!why) { toast('Escribí el motivo', 1); return; }
+  try {
+    const r = await api.anular(S.current.key, why);
+    if (!r.ok) throw new Error(r.error);
+    Object.assign(S.current, { estado: 'Pendiente', recibidoPor: '', timestamp: '', firmaId: '', notas: '' });
+    close($('#ovDet')); render(); toast('Anulado. Queda en el historial.');
+  } catch (e) { toast(e.message, 1); }
+};
+
+/* ---------- Eventos ---------- */
+$('#btnLock').onclick = lock;
+$('#btnReload').onclick = () => S.mes ? loadMes() : loadMeses();
+$('#months').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; S.mes = b.dataset.m; renderMonths(); loadMes(); };
+$('#seg').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return;
+  S.filtro = b.dataset.f; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+$('#q').oninput = e => { S.q = e.target.value; render(); };
+$('#list').onclick = e => {
+  const r = e.target.closest('[data-rec]'), d = e.target.closest('[data-det]');
+  const find = k => S.items.find(i => i.key === k);
+  if (r) openRec(find(r.dataset.rec)); else if (d) openDet(find(d.dataset.det));
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.ov.show').forEach(close); });
+
+/* ---------- Firma ---------- */
+const sig = (() => {
+  const cv = $('#sig'), ctx = cv.getContext('2d'); let drawing = false, empty = true, last = null;
+  function resize() {
+    const r = cv.getBoundingClientRect(), dpr = Math.max(1, window.devicePixelRatio || 1);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#3D2A31';
+  }
+  function clear() { ctx.clearRect(0, 0, cv.width, cv.height); empty = true; $('#sigPh').style.display = ''; }
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure || .5 }; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pt(e);
+    if (empty) { empty = false; $('#sigPh').style.display = 'none'; }
+    ctx.beginPath(); ctx.arc(last.x, last.y, 1.2, 0, Math.PI * 2); ctx.fillStyle = '#3D2A31'; ctx.fill(); });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = pt(e);
+    ctx.lineWidth = 1.6 + (e.pointerType === 'pen' ? p.p * 2 : 1.2);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => drawing = false));
+  // Exporta en blanco, recortado y reducido (archivo liviano)
+  function toDataURL() {
+    const w = cv.width, h = cv.height, data = ctx.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (data[(y * w + x) * 4 + 3] > 10) {
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const pad = 16; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w, x1 + pad); y1 = Math.min(h, y1 + pad);
+    const sw = x1 - x0, sh = y1 - y0, sc = Math.min(1, 600 / sw);
+    const out = document.createElement('canvas'); out.width = Math.round(sw * sc); out.height = Math.round(sh * sc);
+    const o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, out.width, out.height);
+    o.drawImage(cv, x0, y0, sw, sh, 0, 0, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+  window.addEventListener('resize', () => { if ($('#ovRec').classList.contains('show') && empty) resize(); });
+  $('#sigClear').onclick = clear;
+  return { resize, clear, toDataURL, isEmpty: () => empty };
+})();
+
+/* ---------- Demo (datos ficticios) ---------- */
+const DEMO = (() => {
+  const mk = (fila, fecha, nombre, trat, prod, por, usd, crc, extra) => Object.assign({
+    key: 'demo|' + fila, fila, fecha, nombre, identificacion: '', telefono: '', canton: 'Liberia', tratamiento: trat, producto: prod,
+    realizadoPor: por, usd, crc, comentario: '', estado: 'Pendiente', recibidoPor: '', timestamp: '', firmaId: '', notas: '' }, extra || {});
+  const data = {
+    'Diciembre 2026': [
+      mk(20, '12/3/2026', 'María Fernanda Rojas', 'Relleno de labios, toxina', '', 'Dra. Jenireé Gutiérrez', 250, 0, { comentario: 'Complementa combo en efectivo' }),
+      mk(25, '12/3/2026', 'Daniela Solís Mora', 'Eliminación tatuaje', '', 'Dra. Daniela Martínez', 0, 40000),
+      mk(32, '12/4/2026', 'Valentina Araya Pérez', 'Labios', '', 'Dra. Jenireé Gutiérrez', 390, 0,
+        { estado: 'Recibido', recibidoPor: 'Valeria Vargas', timestamp: '04/12/2026 16:42:10', firmaId: 'f1' }),
+      mk(62, '12/5/2026', 'Sofía Jiménez Castro', 'Radiesse', '', 'Dra. Daniela Martínez', 0, 120000, { comentario: 'TC 449' }),
+      mk(70, '12/6/2026', 'Camila Vargas Ulate', '', 'Rilastil Xerolact stick', 'Ana Yancy García', 0, 4500)
+    ],
+    'Noviembre 2026': [
+      mk(14, '11/20/2026', 'Lucía Méndez Brenes', 'Toxina full face', '', 'Dra. Jenireé Gutiérrez', 375, 0,
+        { estado: 'Recibido', recibidoPor: 'Ana Yancy García', timestamp: '20/11/2026 11:05:44', firmaId: 'f1' })
+    ]
+  };
+  const firmas = { f1: (() => { const c = document.createElement('canvas'); c.width = 360; c.height = 120; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 360, 120); x.strokeStyle = '#3D2A31'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(30, 80);
+    for (let i = 0; i <= 300; i += 6) x.lineTo(30 + i, 70 + Math.sin(i / 14) * 22 * Math.cos(i / 50)); x.stroke(); return c.toDataURL(); })() };
+  return {
+    meses: Object.keys(data), firmas,
+    datos: mes => ({ ok: true, mes, items: JSON.parse(JSON.stringify(data[mes] || [])), receptores: ['Valeria Vargas', 'Ana Yancy García'] }),
+    recibir: b => { const id = 'f' + Date.now(); firmas[id] = b.firma; const it = (data[b.mes] || []).find(i => i.key === b.key);
+      const r = { ok: true, key: b.key, estado: 'Recibido', recibidoPor: b.receptor, timestamp: nowTs(), firmaId: id, notas: b.notas };
+      if (it) Object.assign(it, r); return new Promise(res => setTimeout(() => res(r), 500)); },
+    anular: key => { Object.values(data).flat().forEach(i => { if (i.key === key) Object.assign(i, { estado: 'Pendiente', recibidoPor: '', timestamp: '', firmaId: '' }); });
+      return { ok: true }; }
+  };
+})();
+
+boot();
+})();
+</script>
+</body>
+</html>
