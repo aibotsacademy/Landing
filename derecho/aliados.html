@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1F19">
+<title>Programa de Aliados | Ley Concursal 9957 | Lic. Rocío Córdoba</title>
+<meta name="description" content="Únase a la red de aliados de la plataforma de Ley Concursal. Comisiones recurrentes de hasta 35%, bonos de arranque y de equipo, y pagos quincenales.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E1F19; --night-2:#16302A; --night-3:#1F3D35;
+  --paper:#F1F3EF; --paper-2:#E3E9E3; --white:#FBFCFA;
+  --toga:#0F3D2E; --toga-2:#185A44; --toga-soft:#E3ECE6;
+  --ink:#15201B; --muted:#4F5E56; --muted-d:#A9BBB1; --line:#CCD6CE; --line-d:rgba(255,255,255,.12);
+  --gold:#C9A227; --gold-2:#E2C25A; --gold-soft:#F5EDCF;
+  --stamp:#B3261E; --stamp-soft:#F6E3E1;
+  --serif:"Young Serif", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:24px; --pad:20px; --bar-h:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:var(--bar-h)}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,6vw,3rem);max-width:22ch}
+h3{font-size:1.25rem}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.dark{background:var(--night);color:#fff}
+.dark .lead{color:var(--muted-d)}
+section{padding:64px 0;scroll-margin-top:64px}
+.sec-head{display:grid;gap:14px;margin-bottom:36px}
+.hint{font-size:.88rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap>*,.grid2>*{min-width:0}
+@media(min-width:760px){:root{--pad:32px}body{font-size:17px}section{padding:96px 0}.sec-head{grid-template-columns:1fr 1fr;align-items:end;gap:32px;margin-bottom:52px}}
+@media(max-width:400px){:root{--pad:16px}}
+
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:600;font-size:1rem;line-height:1.2;min-height:50px;padding:12px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;text-align:center;transition:background .2s,color .2s,box-shadow .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.btn:active{transform:scale(.96);box-shadow:none;transition-duration:.08s}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-primary{background:var(--toga);color:#fff}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-wa{background:#1F8F4E;color:#fff}
+.btn-gold::before,.btn-primary::before,.btn-wa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s ease}
+.btn-gold:hover::before,.btn-primary:hover::before,.btn-wa:hover::before{transform:translateX(130%)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* Barra */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,31,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d);color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.seal{width:40px;height:40px;flex:none;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-family:var(--serif);font-size:.98rem}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.02rem;display:block;line-height:1.15;white-space:nowrap}
+.brand small{color:var(--muted-d);font-size:.76rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:none}
+.top-cta{min-height:42px;padding:8px 16px;font-size:.88rem}
+@media(min-width:960px){.nav{display:flex;gap:24px;align-items:center}.nav a{text-decoration:none;font-weight:500;font-size:.93rem;color:#DCE6E0}.nav a:hover{color:var(--gold-2)}}
+@media(max-width:420px){.top-cta{display:none}}
+
+/* Hero */
+.hero{background:var(--night);color:#fff;padding:44px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-30vw;bottom:-40vw;width:90vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.18),transparent 62%);pointer-events:none}
+.hero .wrap{display:grid;gap:40px;position:relative}
+.tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,162,39,.45);color:var(--gold-2);border-radius:999px;padding:6px 14px 6px 6px;font-size:.85rem;font-weight:600;margin-bottom:22px;flex-wrap:wrap}
+.tag span{background:var(--gold);color:var(--night);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hero h1{font-size:clamp(2.1rem,8.5vw,4.3rem);max-width:15ch;margin-bottom:20px}
+.hero .lead{color:#C9D6CE;margin-bottom:28px}
+.hero-ctas{display:grid;gap:10px}
+.hero-ctas .btn-ghost{color:#fff}
+.money-card{background:var(--night-2);border:1px solid rgba(201,162,39,.35);border-radius:var(--r-lg);padding:24px;display:grid;gap:14px;align-self:center}
+.money-card .t{color:var(--muted-d);font-size:.9rem}
+.money-card .big{font-family:var(--serif);font-size:clamp(2.6rem,12vw,4.2rem);color:var(--gold-2);line-height:1}
+.money-card .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-d);font-size:.94rem;color:#DCE6E0}
+.money-card .row b{color:#fff;white-space:nowrap}
+.money-card .hint{color:var(--muted-d)}
+@media(min-width:560px){.hero-ctas{display:flex;flex-wrap:wrap}}
+@media(min-width:980px){.hero{padding:80px 0 110px}.hero .wrap{grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}}
+
+/* Pasos */
+.steps{list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:grid;gap:6px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem}
+.steps p{color:var(--muted);font-size:.95rem}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* Comisiones */
+.tiers{display:grid;gap:12px}
+.tier{border-radius:var(--r-md);padding:20px;border:1px solid var(--line-d);background:var(--night-2);display:grid;gap:6px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tier:hover{transform:translateY(-5px)}
+.tier .lvl{font-weight:700;font-size:.82rem;color:var(--muted-d)}
+.tier .pct{font-family:var(--serif);font-size:3rem;line-height:1;color:#fff}
+.tier .per{color:var(--gold-2);font-weight:600}
+.tier .req{font-size:.88rem;color:var(--muted-d)}
+.tier.t4{background:linear-gradient(160deg,#3A3216,#1F3D35);border-color:var(--gold)}
+.tier.t4 .pct{color:var(--gold-2)}
+.tier .bar{height:6px;border-radius:6px;background:var(--line-d);margin-top:6px;overflow:hidden}
+.tier .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.tier.in .bar i{width:var(--w)}
+@media(min-width:640px){.tiers{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.tiers{grid-template-columns:repeat(4,1fr)}}
+.bonus{display:grid;gap:12px;margin-top:28px}
+.bonus div{background:var(--white);color:var(--ink);border-radius:var(--r-md);padding:18px;display:grid;gap:4px}
+.bonus b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--toga)}
+.bonus span{font-weight:700}
+.bonus p{color:var(--muted);font-size:.92rem}
+@media(min-width:640px){.bonus{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.bonus{grid-template-columns:repeat(3,1fr)}}
+.terms{margin-top:22px;font-size:.88rem;color:var(--muted-d);max-width:90ch}
+
+/* Calculadora */
+.calc{display:grid;gap:22px}
+.calc-in{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:grid;gap:18px;align-content:start}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;color:var(--muted);margin-bottom:6px}
+.sl label b{color:var(--ink);white-space:nowrap}
+.sl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--toga) var(--p,0%),var(--paper-2) var(--p,0%));min-height:8px}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.sl input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.calc-out{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:grid;gap:16px}
+.c-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.c-kpis div{background:var(--paper);border-radius:var(--r-md);padding:12px;display:grid;gap:2px}
+.c-kpis span{font-size:.76rem;color:var(--muted);line-height:1.3}
+.c-kpis b{font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,4.6vw,1.5rem);overflow-wrap:anywhere}
+.c-kpis div.hl{background:var(--night);color:#fff}
+.c-kpis div.hl span{color:var(--muted-d)}
+.c-kpis div.hl b{color:var(--gold-2)}
+.chart h4{font-size:1.05rem}
+.chart .sub{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.bars{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:200px;border-bottom:1px solid var(--line);padding-top:16px}
+.bars .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--paper-2);font-size:.7rem;color:var(--muted)}
+.bars .gl span{position:absolute;right:0;top:-16px;background:var(--white);padding-left:4px}
+.bars .b{position:relative;background:var(--toga-2);border-radius:4px 4px 0 0;min-height:2px;height:0;transition:height .6s cubic-bezier(.2,.7,.2,1);cursor:default}
+.bars .b:hover,.bars .b:focus{background:var(--toga);outline:none}
+.bars .b.last{background:var(--gold)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:.7rem;color:var(--muted);text-align:center;margin-top:4px}
+.tip{position:fixed;z-index:95;pointer-events:none;background:var(--ink);color:#fff;font-size:.84rem;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .15s;max-width:240px}
+.tip.show{opacity:1}
+.table-view{font-size:.86rem}
+.table-view summary{cursor:pointer;color:var(--toga-2);font-weight:600;padding:6px 0}
+.table-view table{width:100%;border-collapse:collapse}
+.table-view td,.table-view th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}
+.table-view td:first-child,.table-view th:first-child{text-align:left}
+@media(min-width:960px){.calc{grid-template-columns:.85fr 1.15fr;gap:32px}}
+
+/* Perfiles */
+.profiles{display:grid;gap:12px}
+.profile{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;display:grid;gap:6px}
+.profile p{color:var(--muted);font-size:.94rem}
+@media(min-width:760px){.profiles{grid-template-columns:repeat(3,1fr)}}
+.support{display:grid;gap:10px;margin-top:28px}
+.support div{display:flex;gap:12px;align-items:flex-start;background:var(--paper-2);border-radius:var(--r-md);padding:14px 16px}
+.support svg{flex:none;width:22px;height:22px;color:var(--toga-2);margin-top:2px}
+@media(min-width:760px){.support{grid-template-columns:1fr 1fr}}
+
+/* Registro */
+.reg{display:grid;gap:28px}
+.rules{list-style:none;display:grid;gap:12px;margin-top:20px}
+.rules li{display:flex;gap:12px;color:var(--muted-d)}
+.rules svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+@media(min-width:960px){.reg{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}}
+
+/* FAQ */
+.faq-list{max-width:860px;border-top:1px solid var(--line)}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--sans);font-size:1.6rem;line-height:1;color:var(--toga);transition:transform .2s;flex:none}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:-4px 0 18px;color:var(--muted);max-width:70ch}
+
+footer{background:var(--night);color:var(--muted-d);padding:44px 0 36px;font-size:.9rem}
+footer .wrap{display:grid;gap:18px}
+footer a{color:#DCE6E0}
+.legal{border-top:1px solid var(--line-d);padding-top:16px;font-size:.82rem}
+
+/* Barra móvil */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.4fr;gap:6px;background:var(--night);border-top:1px solid var(--line-d);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;color:#DCE6E0;font-size:.85rem;font-weight:600;text-decoration:none;border-radius:12px;position:relative;overflow:hidden}
+.mbar .main{background:var(--gold);color:var(--night)}
+.mbar svg{width:20px;height:20px}
+@media(max-width:959px){:root{--bar-h:66px}}
+@media(min-width:960px){.mbar{display:none}}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 20px);transform:translate(-50%,30px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;z-index:96;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .25s,visibility .25s;font-size:.95rem;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.js [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .hero h1,.js .hero .lead,.js .hero-ctas,.js .tag,.js .money-card{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .lead{animation-delay:.12s}.js .hero-ctas{animation-delay:.22s}.js .money-card{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1!important;transform:none!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.ripple,.btn::before{display:none}}
+
+/* =========================================================
+   AGENTE IA (agenda / aliados)
+   ========================================================= */
+.agent{background:var(--white);color:var(--ink);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;height:min(640px,calc(100dvh - 150px));min-height:480px;box-shadow:0 30px 70px -30px rgba(0,0,0,.55);border:1px solid var(--line)}
+.ag-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--toga);color:#fff}
+.ag-av{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none;position:relative}
+.ag-av::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#5BD08A;border:2px solid var(--toga)}
+.ag-head b{display:block;line-height:1.2}
+.ag-head small{color:#CFE0D6;font-size:.78rem}
+.ag-head .grow{flex:1;min-width:0}
+.ag-reset{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-height:40px;padding:8px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
+.ag-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper);overscroll-behavior:contain}
+.ag-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.5;animation:agIn .3s cubic-bezier(.2,.7,.2,1) both;overflow-wrap:anywhere}
+.ag-msg p+p{margin-top:6px}
+.agent .ag-msg p,.agent .ag-note{color:inherit}
+.agent .ag-note{color:var(--muted)}
+.ag-msg.bot{color:var(--ink);background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.ag-msg.user{background:var(--toga);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;animation-name:agInR}
+.ag-msg.card{max-width:100%;width:100%;padding:16px}
+@keyframes agIn{from{opacity:0;transform:translate(-8px,6px)}}
+@keyframes agInR{from{opacity:0;transform:translate(8px,6px)}}
+.ag-typing{display:inline-flex;gap:4px;padding:6px 2px}
+.ag-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.ag-typing i:nth-child(2){animation-delay:.2s}.ag-typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ag-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--paper);border-top:1px solid var(--line);max-height:168px;overflow-y:auto}
+.ag-chips:empty{display:none}
+.ag-chip{border:1.5px solid var(--toga);color:var(--toga);background:#fff;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:42px;animation:chipIn .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*45ms);transition:background .15s,color .15s,transform .2s}
+.ag-chip:hover{background:var(--toga-soft)}
+.ag-chip:active{transform:scale(.95)}
+.ag-chip.on{background:var(--toga);color:#fff}
+.ag-chip.done{background:var(--gold);border-color:var(--gold);color:var(--night)}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px) scale(.92)}}
+.ag-input{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);align-items:flex-end}
+.ag-input[hidden]{display:none}
+.ag-input textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:22px;padding:12px 16px;font-size:16px;line-height:1.35;min-height:48px;max-height:110px;background:var(--paper);font-family:inherit}
+.ag-input textarea:focus{outline:none;border-color:var(--toga);background:#fff}
+.ag-input button{width:48px;height:48px;border-radius:50%;border:0;background:var(--toga);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ag-input button:active{transform:scale(.9)}
+.ag-input button:disabled{opacity:.45}
+.ag-input svg{width:22px;height:22px}
+.ag-sum{display:grid;gap:4px;font-size:.9rem;margin:8px 0 12px}
+.ag-sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.ag-sum span{color:var(--muted);flex:none;max-width:45%}
+.ag-sum b{text-align:right}
+.ag-acts{display:grid;gap:8px}
+.ag-acts .btn{width:100%;min-height:46px;font-size:.95rem}
+.ag-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media(max-width:560px){.agent{height:calc(100dvh - 140px);min-height:440px;border-radius:var(--r-md)}.ag-msg{max-width:92%}}
+
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><span class="seal" data-cfg="initials">RC</span><span style="min-width:0"><b>Red de Aliados</b><small>Ley Concursal 9957 · <span data-cfg="name">Lic. Rocío Córdoba</span></small></span></a>
+    <nav class="nav" aria-label="Principal"><a href="#comisiones">Comisiones</a><a href="#calculadora">Calculadora</a><a href="#perfiles">Perfiles</a><a href="#preguntas">Preguntas</a><a href="#" data-cfg-href="concursalUrl">Plataforma</a></nav>
+    <a href="#registro" class="btn btn-gold top-cta">Quiero ser aliado</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span>Programa de aliados</span>Cupos abiertos en todo el país</span>
+      <h1>Gane ingresos cada mes ayudando a personas a salir de sus deudas.</h1>
+      <p class="lead">Recomiende la plataforma de Ley Concursal de la Lic. Rocío Córdoba y gane hasta <b style="color:#fff">35% de comisión recurrente</b> por cada cliente activo, más pagos fijos por evaluación y bonos por crecimiento. Usted conecta; el equipo legal atiende.</p>
+      <div class="hero-ctas">
+        <a href="#registro" class="btn btn-gold">Registrarme con el asistente IA</a>
+        <a href="#calculadora" class="btn btn-ghost">Calcular cuánto puedo ganar</a>
+      </div>
+    </div>
+    <div class="money-card" aria-label="Ejemplo de ingresos">
+      <span class="t">Ejemplo: 2 clientes nuevos por semana</span>
+      <div class="big" id="heroBig">₡0</div>
+      <span class="hint">ingreso estimado en el mes 12</span>
+      <div class="row"><span>Por cada evaluación pagada</span><b data-k="evalFee"></b></div>
+      <div class="row"><span>Por cada cliente activo al mes</span><b>hasta <span data-k="topPer"></span></b></div>
+      <div class="row"><span>Bono por sus 3 primeros clientes</span><b data-k="startBonus"></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head"><h2>Así de simple funciona</h2><p class="lead">No necesita conocimientos legales ni oficina. Solo una red de personas y ganas de ayudar.</p></div>
+    <ol class="steps">
+      <li><h3>Regístrese con el asistente</h3><p>En 3 minutos el asistente de IA toma sus datos y le entrega su código y su enlace personal.</p></li>
+      <li><h3>Comparta su enlace</h3><p>Las personas hacen el test financiero gratuito. Cada prospecto queda registrado a su nombre.</p></li>
+      <li><h3>Cobre cada quincena</h3><p>Gana por cada evaluación pagada y cada mes que su cliente siga en acompañamiento. Pagos por SINPE.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="dark" id="comisiones">
+  <div class="wrap">
+    <div class="sec-head"><h2>Un esquema de comisiones que crece con usted</h2><p class="lead">Su porcentaje sube según la cantidad de clientes activos que tenga en acompañamiento. Y cobra por cada uno, todos los meses, mientras esté activo.</p></div>
+    <div class="tiers" id="tiers"></div>
+    <div class="bonus" id="bonus"></div>
+    <p class="terms" id="terms"></p>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="wrap">
+    <div class="sec-head"><h2>Calcule cuánto puede ganar</h2><p class="lead">Mueva los controles según su red. El cálculo aplica su nivel cada mes y supone que el cliente promedio se mantiene en acompañamiento varios meses.</p></div>
+    <div class="calc">
+      <div class="calc-in">
+        <div class="sl"><label for="cEv">Evaluaciones pagadas al mes <b id="cEvV"></b></label><input type="range" id="cEv" min="0" max="60" value="8"></div>
+        <div class="sl"><label for="cNew">Clientes nuevos de acompañamiento al mes <b id="cNewV"></b></label><input type="range" id="cNew" min="0" max="30" value="4"></div>
+        <div class="sl"><label for="cStay">Meses promedio que se mantiene un cliente <b id="cStayV"></b></label><input type="range" id="cStay" min="3" max="12" value="8"></div>
+        <div class="sl"><label for="cTeam">Aliados en su equipo <b id="cTeamV"></b></label><input type="range" id="cTeam" min="0" max="40" value="3"></div>
+        <p class="hint">Bono de equipo calculado con una comisión promedio de <span id="teamAvg"></span> al mes por aliado invitado.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="c-kpis"><div><span>Mes 1</span><b id="k1"></b></div><div><span>Mes 6</span><b id="k6"></b></div><div class="hl"><span>Mes 12</span><b id="k12"></b></div></div>
+        <div class="chart"><h4>Su ingreso estimado mes a mes</h4><p class="sub">Total del primer año: <b id="kYear"></b> · Nivel alcanzado: <b id="kTier"></b></p>
+          <div class="bars" id="bars" role="img" aria-label="Ingreso estimado por mes durante 12 meses"></div>
+          <div class="months" aria-hidden="true">${months}</div>
+          <details class="table-view"><summary>Ver como tabla</summary><table id="cTable"></table></details>
+        </div>
+        <p class="hint">Estimación referencial, no garantizada. Las comisiones se pagan sobre honorarios efectivamente cobrados y según el contrato de aliado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perfiles" style="background:var(--white);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Hay un lugar para usted</h2><p class="lead">Todos los perfiles acceden a los mismos niveles de comisión. Lo que cambia es cómo trabaja.</p></div>
+    <div class="profiles" id="profiles"></div>
+    <div class="support">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span><b>Enlace y código personal</b><br>Cada test hecho con su enlace queda registrado a su nombre.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span><b>Reporte de sus prospectos</b><br>Sepa en qué etapa está cada persona que refirió.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-3v10l-5-3M3 6h12v12H3z"/></svg><span><b>Material para redes</b><br>Videos y mensajes aprobados para compartir sin riesgo.</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15l4-4 3 3 6-7"/></svg><span><b>Capacitación inicial</b><br>Aprenda a explicar la Ley Concursal con honestidad.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="registro">
+  <div class="wrap reg">
+    <div>
+      <h2>Regístrese con nuestro asistente de IA</h2>
+      <p class="lead" style="margin-top:14px">El asistente le hace unas preguntas, valida sus datos y le entrega su código y su enlace de aliado al terminar.</p>
+      <ul class="rules">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Como aliado no brinda asesoría legal: la atención la da el equipo de la Licenciada.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Nunca se promete que el proceso borra deudas ni resultados garantizados.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Las condiciones finales se firman en un contrato de aliado.</span></li>
+      </ul>
+    </div>
+    <div class="agent" id="allyAgent" aria-label="Asistente de registro de aliados">
+      <div class="ag-head"><span class="ag-av">IA</span><div class="grow"><b>Asistente de aliados</b><small>Registro en unos 3 minutos</small></div><button type="button" class="ag-reset" data-ag-reset>Reiniciar</button></div>
+      <div class="ag-body" aria-live="polite"></div>
+      <div class="ag-chips"></div>
+      <form class="ag-input"><label class="sr" for="agText">Escriba su respuesta</label><textarea id="agText" rows="1" maxlength="600"></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.6 21 12 3.4 3.4 3.3 10l12.4 2-12.4 2z"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="background:var(--white)">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Preguntas de futuros aliados</h2>
+    <div class="faq-list" id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff" data-cfg="name">Lic. Rocío Córdoba</b> · Especialista en procesos concursales (Ley N.º 9957). <a href="#" data-cfg-href="concursalUrl">Ir a la plataforma de Ley Concursal</a></p>
+    <p class="legal">Programa sujeto a contrato de aliado y a la normativa aplicable, incluidas las normas deontológicas del Colegio de Abogados y Abogadas de Costa Rica. Los montos son referenciales y no constituyen una promesa de ingresos. Las comisiones se calculan sobre honorarios efectivamente cobrados.</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Accesos rápidos">
+  <a href="#calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calcular</a>
+  <a href="#registro" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Quiero ser aliado</a>
+</nav>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — edite aquí (montos referenciales: validar)
+   ========================================================= */
+const CONFIG = {
+  name: "Lic. Rocío Córdoba",
+  initials: "RC",
+  whatsapp: "50685263636",
+  concursalUrl: "ley-concursal.html",
+  apiEndpoint: "",                  // misma URL de Apps Script que ley-concursal.html
+  precioEvaluacion: 35000,
+  precioAcompanamiento: 99000,
+  comisiones: {
+    porEvaluacion: 10000,           // fijo por cada evaluación pagada
+    mesesMaximos: 12,               // meses de comisión recurrente por cliente
+    niveles: [                      // % recurrente sobre la mensualidad, según clientes activos
+      {id:"Bronce",   min:0,  pct:.20},
+      {id:"Plata",    min:5,  pct:.25},
+      {id:"Oro",      min:15, pct:.30},
+      {id:"Diamante", min:30, pct:.35}
+    ],
+    presupuestos: .15,              // % del honorario cobrado en presupuestos cerrados y empresas
+    bonoArranque: 50000,            // al cerrar 3 clientes de acompañamiento en sus primeros 60 días
+    bonoEquipo: .05,                // % de las comisiones de los aliados que usted invite (un nivel)
+    promedioEquipo: 150000,         // supuesto para la calculadora
+    premiosTrimestrales: [300000,200000,100000]
+  }
+};
+const C=CONFIG.comisiones;
+
+/* Utilidades */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>"₡"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink=m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600);}
+function postApi(p){if(!CONFIG.apiEndpoint)return Promise.resolve(null);return fetch(CONFIG.apiEndpoint,{method:"POST",body:JSON.stringify(p)}).then(r=>r.json()).catch(()=>null);}
+const REF=(()=>{try{return new URLSearchParams(location.search).get("ref")||"";}catch(e){return "";}})();
+$$("[data-cfg]").forEach(el=>{if(CONFIG[el.dataset.cfg])el.textContent=CONFIG[el.dataset.cfg];});
+$$("[data-cfg-href]").forEach(el=>el.href=CONFIG[el.dataset.cfgHref]);
+const perClient=p=>CONFIG.precioAcompanamiento*p;
+const TOP=C.niveles[C.niveles.length-1];
+const K={evalFee:fmt(C.porEvaluacion),topPer:fmt(perClient(TOP.pct)),startBonus:fmt(C.bonoArranque)};
+$$("[data-k]").forEach(el=>el.textContent=K[el.dataset.k]);
+
+/* Niveles y bonos */
+$("#tiers").innerHTML=C.niveles.map((n,i)=>{const nx=C.niveles[i+1];return `<article class="tier t${i+1}"><span class="lvl">Nivel ${n.id}</span><span class="pct">${Math.round(n.pct*100)}%</span><span class="per">${fmt(perClient(n.pct))} al mes por cliente</span><span class="req">${nx?`De ${n.min||1} a ${nx.min-1} clientes activos`:`${n.min} clientes activos o más`}</span><div class="bar"><i style="--w:${(n.pct/TOP.pct)*100}%"></i></div></article>`;}).join("");
+$("#bonus").innerHTML=[
+  [fmt(C.porEvaluacion),"Por cada evaluación pagada",`Gana un monto fijo por cada persona que reserve su evaluación de ${fmt(CONFIG.precioEvaluacion)} con su código.`],
+  [fmt(C.bonoArranque),"Bono de arranque","Al cerrar sus primeros 3 clientes de acompañamiento dentro de sus primeros 60 días."],
+  [Math.round(C.bonoEquipo*100)+"%","Bono de equipo","Sobre las comisiones de los aliados que usted invite al programa, mientras sigan activos."],
+  [Math.round(C.presupuestos*100)+"%","Presupuestos y empresas","Del honorario cobrado en casos con presupuesto cerrado y clientes empresariales."],
+  [fmt(C.premiosTrimestrales[0]),"Premio trimestral",`Para el aliado con más clientes del trimestre. Segundo lugar ${fmt(C.premiosTrimestrales[1])}, tercero ${fmt(C.premiosTrimestrales[2])}.`],
+  ["Quincenal","Pagos por SINPE","Liquidación cada quincena de las comisiones de honorarios ya cobrados, contra factura electrónica."]
+].map(([b,s,p])=>`<div><b>${b}</b><span>${s}</span><p>${p}</p></div>`).join("");
+$("#terms").textContent=`La comisión recurrente se paga por cada mensualidad de ${fmt(CONFIG.precioAcompanamiento)} efectivamente cobrada, hasta ${C.mesesMaximos} meses por cliente. El nivel se recalcula cada mes según sus clientes activos. Montos referenciales sujetos al contrato de aliado.`;
+
+/* Perfiles */
+$("#profiles").innerHTML=[
+  ["Referidor","Recomienda a personas de su círculo y comparte su enlace en redes o WhatsApp. Sin metas ni horarios."],
+  ["Asesor comercial independiente","Da seguimiento a prospectos, explica los planes y acompaña hasta la contratación. Ideal para vendedores con experiencia."],
+  ["Aliado estratégico","Contadores, asesores financieros, cooperativas, cámaras y organizaciones con un flujo constante de casos."]
+].map(([t,d])=>`<article class="profile"><h3>${t}</h3><p>${d}</p></article>`).join("");
+
+/* FAQ */
+const FAQ=[
+  ["¿Necesito saber de derecho?","No. Usted conecta a las personas con la plataforma. El análisis y la atención legal los hace el equipo de la Licenciada. Le damos una capacitación corta para explicar el programa con honestidad."],
+  ["¿Cómo se registra que un cliente es mío?","Cada persona que entra con su enlace o menciona su código queda asociada a usted en el sistema desde el test financiero."],
+  ["¿Cuándo y cómo cobro?","Cada quincena, por SINPE o transferencia, sobre los honorarios ya cobrados. Necesita emitir factura electrónica por sus comisiones."],
+  ["¿Cuánto tiempo cobro por un cliente?",`Mientras el cliente siga en acompañamiento y pague su mensualidad, hasta ${C.mesesMaximos} meses por cliente.`],
+  ["¿Hay costo por ser aliado?","No. El registro y la capacitación no tienen costo."],
+  ["¿Qué no puedo hacer?","Dar asesoría legal, prometer que el proceso borra deudas o garantizar resultados, ni usar la imagen de la Licenciada fuera del material aprobado."]
+];
+$("#faq").innerHTML=FAQ.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* =========================================================
+   CALCULADORA
+   ========================================================= */
+const tierFor=a=>[...C.niveles].reverse().find(n=>a>=n.min);
+function simulate(ev,nw,stay,team){
+  const out=[];let cohorts=[],startPaid=false;
+  for(let m=1;m<=12;m++){
+    cohorts.push({n:nw,start:m});
+    const active=cohorts.filter(c=>m-c.start<Math.min(stay,C.mesesMaximos)).reduce((s,c)=>s+c.n,0);
+    const t=tierFor(active);
+    let inc=ev*C.porEvaluacion+active*perClient(t.pct)+team*C.promedioEquipo*C.bonoEquipo;
+    if(!startPaid&&nw*Math.min(m,2)>=3){inc+=C.bonoArranque;startPaid=true;}
+    out.push({m,active,tier:t.id,inc});
+  }
+  return out;
+}
+const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+$(".months").innerHTML=MESES.map((_,i)=>`<span>${i+1}</span>`).join("");
+const tip=$("#tip");
+function calc(){
+  const ev=+$("#cEv").value,nw=+$("#cNew").value,st=+$("#cStay").value,tm=+$("#cTeam").value;
+  $("#cEvV").textContent=ev;$("#cNewV").textContent=nw;$("#cStayV").textContent=st+" meses";$("#cTeamV").textContent=tm;
+  $$(".sl input").forEach(r=>r.style.setProperty("--p",(r.value-r.min)/(r.max-r.min)*100+"%"));
+  const S=simulate(ev,nw,st,tm),max=Math.max(...S.map(x=>x.inc),1);
+  $("#k1").textContent=fmt(S[0].inc);$("#k6").textContent=fmt(S[5].inc);$("#k12").textContent=fmt(S[11].inc);
+  $("#kYear").textContent=fmt(S.reduce((s,x)=>s+x.inc,0));$("#kTier").textContent=S[11].tier;
+  const step=niceStep(max);
+  const grid=[1,2,3].map(i=>i*step).filter(v=>v<=max*1.05).map(v=>`<div class="gl" style="bottom:${v/max*184}px"><span>${short(v)}</span></div>`).join("");
+  $("#bars").innerHTML=grid+S.map((x,i)=>`<div class="b${i===11?" last":""}" tabindex="0" data-tip="Mes ${x.m}: ${fmt(x.inc)} · ${x.active} clientes activos · nivel ${x.tier}" style="height:${x.inc/max*184}px"></div>`).join("");
+  $("#cTable").innerHTML=`<tr><th>Mes</th><th>Clientes activos</th><th>Nivel</th><th>Ingreso</th></tr>`+S.map(x=>`<tr><td>${x.m}</td><td>${x.active}</td><td>${x.tier}</td><td>${fmt(x.inc)}</td></tr>`).join("");
+  $$("#bars .b").forEach(el=>{const show=e=>{tip.textContent=el.dataset.tip;tip.classList.add("show");const r=el.getBoundingClientRect();tip.style.left=clamp(r.left+r.width/2-tip.offsetWidth/2,8,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(r.top-tip.offsetHeight-8)+"px";};el.onpointerenter=show;el.onpointerdown=show;el.onfocus=show;el.onpointerleave=el.onblur=()=>tip.classList.remove("show");});
+}
+function niceStep(max){const raw=max/3,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3.5?2.5:n<7.5?5:10)*p;}
+function short(v){return v>=1e6?"₡"+(v/1e6).toFixed(v%1e6?1:0).replace(".",",")+" M":"₡"+Math.round(v/1e3)+" mil";}
+$$(".sl input").forEach(r=>r.addEventListener("input",calc));
+$("#teamAvg").textContent=fmt(C.promedioEquipo);
+calc();
+addEventListener("scroll",()=>tip.classList.remove("show"),{passive:true});
+$("#heroBig").textContent=fmt(simulate(0,8,8,0)[11].inc);
+
+/* =========================================================
+   MOTOR DEL AGENTE IA CONVERSACIONAL
+   Guía la conversación paso a paso, valida cada dato y
+   responde preguntas libres (Gemini vía Apps Script si hay
+   apiEndpoint; si no, con su base de conocimiento local).
+   ========================================================= */
+function Agent(root,opt){
+  const body=root.querySelector(".ag-body"),chips=root.querySelector(".ag-chips"),form=root.querySelector(".ag-input"),input=form.querySelector("textarea"),send=form.querySelector("button");
+  const S={i:-1,data:Object.assign({},opt.data||{}),multi:[],history:[],busy:false,started:false};
+  const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n").map(l=>l.trim()?`<p>${l}</p>`:"").join("");
+  function scroll(){body.scrollTo({top:body.scrollHeight,behavior:REDUCE?"auto":"smooth"});}
+  function msg(who,html,raw){const d=document.createElement("div");d.className="ag-msg "+who;d.innerHTML=raw?html:md(html);body.appendChild(d);scroll();return d;}
+  function typing(){const d=document.createElement("div");d.className="ag-msg bot";d.innerHTML='<span class="ag-typing"><i></i><i></i><i></i></span>';body.appendChild(d);scroll();return d;}
+  const wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+  async function say(t,raw){const ty=typing();await wait(Math.min(450+t.length*6,1100));ty.remove();msg("bot",t,raw);S.history.push({role:"model",text:raw?"":t});}
+  function setChips(list,multi){
+    chips.innerHTML=(list||[]).map(([v,l],i)=>`<button type="button" class="ag-chip${multi&&S.multi.includes(v)?" on":""}" data-v="${esc(v)}" style="--i:${i}">${esc(l)}</button>`).join("")+(multi?`<button type="button" class="ag-chip done" data-done="1">Listo</button>`:"");
+  }
+  const cur=()=>opt.steps[S.i];
+  async function next(){
+    S.i++;
+    while(S.i<opt.steps.length&&opt.steps[S.i].skip&&opt.steps[S.i].skip(S.data))S.i++;
+    const st=cur();if(!st)return;
+    S.multi=[];
+    const q=typeof st.q==="function"?st.q(S.data):st.q;
+    if(st.type==="final"){chips.innerHTML="";form.hidden=true;await say(q);const box=msg("bot",st.render(S.data),true);box.classList.add("card");opt.onDone&&opt.onDone(S.data,box);return;}
+    await say(q);
+    const c=typeof st.chips==="function"?st.chips(S.data):st.chips;
+    setChips(c,st.multi);
+    input.placeholder=st.ph||(c&&c.length?"Elija una opción o escriba…":"Escriba su respuesta…");
+    input.inputMode=st.inputmode||"text";
+    if(matchMedia("(min-width:1000px)").matches&&S.started)input.focus({preventScroll:true});
+  }
+  const isQuestion=t=>/\?$|^¿|^(qu[eé]|c[oó]mo|cu[aá]nto|cu[aá]l|d[oó]nde|por qu[eé]|puedo|es posible)\b/i.test(t.trim());
+  async function answer(t){
+    let r=null;
+    if(CONFIG.apiEndpoint){const ty=typing();const res=await postApi({action:"chat",agent:opt.name,sessionId:SID,messages:S.history.slice(-10)});ty.remove();if(res&&res.reply)r=res.reply;}
+    if(!r){const k=(opt.kb||[]).map(e=>({e,s:e.k.reduce((n,w)=>n+(t.toLowerCase().includes(w)?w.length:0),0)})).sort((a,b)=>b.s-a.s)[0];r=k&&k.s?k.e.a:opt.fallback;await say(r);}
+    else{msg("bot",r);}
+    S.history.push({role:"model",text:r});
+    const st=cur();if(st&&st.type!=="final"){await say(st.back||"Sigamos. "+(typeof st.q==="function"?st.q(S.data):st.q));}
+  }
+  async function handle(raw,label){
+    if(S.busy)return;const st=cur();if(!st||st.type==="final")return;
+    const text=String(raw).trim();if(!text)return;
+    S.busy=true;send.disabled=true;
+    msg("user",label||text);S.history.push({role:"user",text:label||text});
+    chips.innerHTML="";
+    if(!label&&isQuestion(text)&&!st.free){await answer(text);setChips(typeof st.chips==="function"?st.chips(S.data):st.chips,st.multi);S.busy=false;send.disabled=false;return;}
+    let v=text;
+    if(st.parse)v=st.parse(text,S.data);
+    const err=st.validate?st.validate(v,S.data):null;
+    if(err){await say(err);setChips(typeof st.chips==="function"?st.chips(S.data):st.chips,st.multi);S.busy=false;send.disabled=false;return;}
+    S.data[st.id]=v;if(label)S.data[st.id+"Label"]=label;
+    if(st.after)await st.after(v,S.data,say);
+    S.busy=false;send.disabled=false;
+    await next();
+  }
+  chips.addEventListener("click",e=>{
+    const b=e.target.closest(".ag-chip");if(!b||S.busy)return;const st=cur();
+    if(st.multi){
+      if(b.dataset.done){if(!S.multi.length){toast("Elija al menos una opción");return;}const c=(typeof st.chips==="function"?st.chips(S.data):st.chips);handle(S.multi.join(","),S.multi.map(v=>(c.find(x=>x[0]===v)||[,v])[1]).join(", "));return;}
+      const v=b.dataset.v;S.multi=S.multi.includes(v)?S.multi.filter(x=>x!==v):[...S.multi,v];b.classList.toggle("on");return;
+    }
+    handle(b.dataset.v,b.textContent);
+  });
+  form.addEventListener("submit",e=>{e.preventDefault();const v=input.value;input.value="";input.style.height="";handle(v);});
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+  input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,110)+"px";});
+  return {
+    start(extra){if(extra)Object.assign(S.data,extra);if(S.started&&!extra)return;body.innerHTML="";form.hidden=false;S.i=-1;S.history=[];S.started=true;(async()=>{await say(typeof opt.greet==="function"?opt.greet(S.data):opt.greet);await next();})();},
+    restart(extra){S.started=false;S.data=Object.assign({},opt.data||{},extra||{});this.start();},
+    get data(){return S.data;}
+  };
+}
+const SID=Math.random().toString(36).slice(2);
+function nextBusinessDays(n){const out=[],d=new Date();while(out.length<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)out.push(new Date(d));}return out;}
+const fmtDay=d=>d.toLocaleDateString("es-CR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
+
+
+/* =========================================================
+   AGENTE DE REGISTRO DE ALIADOS
+   ========================================================= */
+const CANTONES={"San José":["San José","Escazú","Desamparados","Puriscal","Tarrazú","Aserrí","Mora","Goicoechea","Santa Ana","Alajuelita","Vázquez de Coronado","Acosta","Tibás","Moravia","Montes de Oca","Turrubares","Dota","Curridabat","Pérez Zeledón","León Cortés Castro"],"Alajuela":["Alajuela","San Ramón","Grecia","San Mateo","Atenas","Naranjo","Palmares","Poás","Orotina","San Carlos","Zarcero","Sarchí","Upala","Los Chiles","Guatuso","Río Cuarto"],"Cartago":["Cartago","Paraíso","La Unión","Jiménez","Turrialba","Alvarado","Oreamuno","El Guarco"],"Heredia":["Heredia","Barva","Santo Domingo","Santa Bárbara","San Rafael","San Isidro","Belén","Flores","San Pablo","Sarapiquí"],"Guanacaste":["Liberia","Nicoya","Santa Cruz","Bagaces","Carrillo","Cañas","Abangares","Tilarán","Nandayure","La Cruz","Hojancha"],"Puntarenas":["Puntarenas","Esparza","Buenos Aires","Montes de Oro","Osa","Quepos","Golfito","Coto Brus","Parrita","Corredores","Garabito","Monteverde","Puerto Jiménez"],"Limón":["Limón","Pococí","Siquirres","Talamanca","Matina","Guácimo"]};
+const ALLY_KB=[
+  {k:["comisi","gano","ganar","pagan","cuánto","porcentaje","%"],a:`Gana **${fmt(C.porEvaluacion)}** por cada evaluación pagada y entre **${Math.round(C.niveles[0].pct*100)}% y ${Math.round(TOP.pct*100)}%** de cada mensualidad de acompañamiento (hasta ${fmt(perClient(TOP.pct))} al mes por cliente), durante hasta ${C.mesesMaximos} meses. Además hay bono de arranque de ${fmt(C.bonoArranque)} y ${Math.round(C.bonoEquipo*100)}% de bono de equipo.`},
+  {k:["cuándo","pago","quincen","sinpe","factura"],a:"Los pagos son **quincenales** por SINPE o transferencia, sobre honorarios ya cobrados y contra factura electrónica."},
+  {k:["costo","pagar por","inversión","gratis"],a:"Ser aliado **no tiene costo**: ni el registro ni la capacitación."},
+  {k:["abogad","legal","asesor","derecho"],a:"No necesita conocimientos legales. Usted conecta personas con la plataforma; el equipo de la Licenciada hace el análisis y la atención legal."},
+  {k:["contrato","condiciones","firma"],a:"Al aprobar su solicitud le enviamos el **contrato de aliado** con todas las condiciones para que lo revise y firme."},
+  {k:["prometer","borra","garantiz"],a:"Una regla clave: **nunca** se promete que el proceso borra deudas ni resultados garantizados. Eso protege a las personas y a usted."}
+];
+function makeCode(n){return (n.split(" ")[0].normalize("NFD").replace(/[^A-Za-z]/g,"").toUpperCase().slice(0,6)||"ALIADO")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();}
+const allyAgent=Agent($("#allyAgent"),{
+  name:"aliados",kb:ALLY_KB,
+  fallback:"Buena pregunta. El equipo se la responde al aprobar su solicitud, o puede escribirnos por WhatsApp.",
+  greet:`¡Hola! Soy el asistente del programa de aliados. Le hago unas preguntas rápidas para registrarlo y al final le entrego su **código y enlace personal**. Puede preguntarme lo que quiera en cualquier momento.`,
+  steps:[
+    {id:"nombre",q:"¿Cuál es su nombre completo?",validate:v=>v.length<3?"¿Me escribe su nombre completo, por favor?":null,ph:"Su nombre"},
+    {id:"tel",q:d=>`Mucho gusto, ${d.nombre.split(" ")[0]}. ¿Cuál es su número de WhatsApp?`,inputmode:"tel",ph:"Ej.: 8888 8888",validate:v=>v.replace(/\D/g,"").length<8?"Ese número parece incompleto. Escríbalo con al menos 8 dígitos.":null},
+    {id:"correo",q:"¿A qué correo le enviamos el contrato y su reporte de prospectos?",inputmode:"email",ph:"nombre@correo.com",validate:v=>/^\S+@\S+\.\S+$/.test(v)?null:"Ese correo no parece válido. Revíselo, por favor."},
+    {id:"provincia",q:"¿En qué provincia vive?",chips:Object.keys(CANTONES).map(p=>[p,p]),validate:v=>CANTONES[v]?null:"Elija una provincia de la lista, por favor."},
+    {id:"canton",q:"¿Y en qué cantón?",chips:d=>CANTONES[d.provincia].map(c=>[c,c])},
+    {id:"actividad",q:"¿A qué se dedica actualmente?",chips:[["contador","Contador o asesor financiero"],["ventas","Ventas o comercio"],["contenido","Creador de contenido"],["bienes","Bienes raíces o seguros"],["empleado","Empleado"],["independiente","Independiente"],["otro","Otra actividad"]]},
+    {id:"tipo",q:"¿Cómo le gustaría participar?",chips:[["referidor","Referidor: comparto mi enlace"],["asesor","Asesor comercial: doy seguimiento"],["estrategico","Aliado estratégico: tengo un flujo de casos"]]},
+    {id:"experiencia",q:"¿Tiene experiencia en ventas o atención de clientes?",chips:[["no","No, empiezo ahora"],["1-2","Sí, 1 a 2 años"],["3+","Sí, 3 años o más"]]},
+    {id:"alcance",q:"¿A cuántas personas puede llegar, entre contactos y seguidores?",chips:[["<500","Menos de 500"],["500-5k","500 a 5.000"],["5k-50k","5.000 a 50.000"],["50k+","Más de 50.000"]]},
+    {id:"canales",q:"¿Por qué medios piensa compartir? Marque los que use y toque **Listo**.",multi:true,chips:[["whatsapp","WhatsApp"],["redes","Redes sociales"],["presencial","En persona"],["clientes","Mis propios clientes"],["eventos","Charlas o eventos"]]},
+    {id:"horas",q:"¿Cuántas horas por semana le podría dedicar?",chips:[["<5","Menos de 5"],["5-15","5 a 15"],["15-30","15 a 30"],["30+","Más de 30"]]},
+    {id:"meta",q:"¿Cuántos clientes al mes se pone como meta?",chips:[["1-3","1 a 3"],["4-10","4 a 10"],["11-20","11 a 20"],["20+","Más de 20"]],after:async(v,d,say)=>{const n={"1-3":2,"4-10":6,"11-20":15,"20+":24}[v];const s=simulate(0,n,8,0);await say(`Con unos ${n} clientes nuevos al mes, su ingreso recurrente podría llegar a **${fmt(s[11].inc)}** en el mes 12, en nivel **${s[11].tier}**. Es una estimación, no una promesa.`);}},
+    {id:"invito",q:"¿Alguien lo invitó al programa? Si tiene su código, escríbalo.",skip:()=>!!REF,chips:[["no","No tengo código"]],parse:t=>t.toLowerCase().startsWith("no")?"":t.toUpperCase().replace(/\s/g,"")},
+    {id:"acepta",q:"Último paso. ¿Acepta las reglas del programa? No brindar asesoría legal, no prometer que el proceso borra deudas ni garantizar resultados, y firmar el contrato de aliado.",chips:[["si","Sí, acepto"],["dudas","Tengo una duda"]],validate:v=>v==="si"?null:"Claro, escríbame su duda y se la respondo. Cuando esté listo, toque **Sí, acepto**."},
+    {type:"final",q:d=>`¡Listo, ${d.nombre.split(" ")[0]}! Esta es su solicitud de aliado:`,render:d=>{
+      d.codigo=d.codigo||makeCode(d.nombre);
+      const base=new URL(CONFIG.concursalUrl,location.href).href.split("#")[0];
+      d.link=base+(base.includes("?")?"&":"?")+"ref="+d.codigo;
+      const rows=[["Nombre",d.nombre],["WhatsApp",d.tel],["Correo",d.correo],["Ubicación",`${d.canton}, ${d.provincia}`],["Actividad",d.actividadLabel],["Participación",d.tipoLabel],["Alcance",d.alcanceLabel],["Canales",d.canalesLabel],["Meta",d.metaLabel+" clientes al mes"],["Su código",d.codigo]];
+      return `<div class="ag-sum">${rows.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
+      <p class="ag-note" style="margin:0 0 6px">Su enlace provisional:</p><code style="display:block;font-size:.82rem;background:var(--paper);padding:10px;border-radius:8px;word-break:break-all;margin-bottom:10px">${esc(d.link)}</code>
+      <div class="ag-acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hola, me registré como aliado de la plataforma de Ley Concursal.\n`+rows.map(([k,v])=>`${k}: ${v}`).join("\n")+(d.invito||REF?`\nInvitado por: ${d.invito||REF}`:""))}">Enviar mi solicitud por WhatsApp</a>
+      <button type="button" class="btn btn-gold" data-copy="${esc(d.link)}">Copiar mi enlace</button>
+      <a class="btn btn-ghost" style="color:var(--toga)" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("¿Sus deudas ya no le dejan respirar? Haga este test financiero gratuito sobre la Ley Concursal y conozca sus opciones: "+d.link)}">Compartir mi enlace</a></div>
+      <p class="ag-note">Su enlace se activa cuando el equipo apruebe su solicitud y firme el contrato de aliado.</p>`;}}
+  ],
+  onDone:async d=>{const r=await postApi({action:"aliado",nombre:d.nombre,whatsapp:d.tel,correo:d.correo,provincia:d.provincia,canton:d.canton,actividad:d.actividadLabel,tipo:d.tipoLabel,experiencia:d.experienciaLabel,alcance:d.alcanceLabel,canales:d.canalesLabel,horas:d.horasLabel,meta:d.metaLabel,referidoPor:d.invito||REF,codigo:d.codigo});if(r&&r.codigo&&r.codigo!==d.codigo)toast("Código confirmado: "+r.codigo);}
+});
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy);toast("Enlace copiado");}
+  if(e.target.closest("[data-ag-reset]"))allyAgent.restart();
+});
+const agObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){allyAgent.start();agObs.disconnect();}},{threshold:.3});agObs.observe($("#allyAgent"));
+
+/* Movimiento */
+const revealSel=".sec-head h2,.sec-head .lead,.steps li,.tier,.bonus>div,.profile,.support>div,.calc-in,.calc-out,.faq-list details,.rules li";
+const cnt=new Map();
+$$(revealSel).forEach(el=>{const p=el.parentElement,i=cnt.get(p)||0;cnt.set(p,i+1);el.setAttribute("data-reveal","");el.style.setProperty("--d",Math.min(i,6)*.08+"s");});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.removeAttribute("data-reveal");t.style.removeProperty("--d");},1500);}),{rootMargin:"0px 0px -8% 0px",threshold:.1});
+$$("[data-reveal]").forEach(el=>io.observe(el));
+const bar=$(".scroll-progress");let tick=false;
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;});},{passive:true});
+document.addEventListener("pointerdown",e=>{if(REDUCE)return;const el=e.target.closest(".btn,.mbar a");if(!el)return;const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),700);});
+</script>
+</body>
+</html>

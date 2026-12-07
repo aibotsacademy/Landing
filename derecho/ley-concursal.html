@@ -325,7 +325,8 @@ section{padding:64px 0;scroll-margin-top:64px}
 .plan.star .price{color:var(--gold-2)}
 .plan.star li svg{color:var(--gold)}
 .plan.star .ribbon{background:var(--gold);color:var(--night)}
-@media(min-width:1000px){.plans{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){.plans{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.plans{grid-template-columns:repeat(3,1fr)}}
 .pay-strip{margin-top:28px;display:grid;gap:12px}
 .pay-item{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
 .pay-item svg{flex:none;width:26px;height:26px;color:var(--toga-2)}
@@ -460,6 +461,120 @@ body.panel-mode{padding-bottom:0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .ripple,.btn::before{display:none}
 }
+
+/* ===== Ajustes móviles ===== */
+.law-tag span{white-space:nowrap}
+@media(max-width:400px){.law-tag{flex-wrap:wrap;border-radius:16px;row-gap:4px}.measure .top{flex-wrap:wrap}.measure .top .fit{order:-1}}
+.agenda-layout>*,.eval-layout>*,.ally-tools>*,.law .grid>*,.hero .wrap>*{min-width:0}
+.mode{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+@media(min-width:980px) and (max-width:1199px){.meter-card{right:-10px}}
+.opts.cols{grid-template-columns:1fr}
+@media(min-width:520px){.opts.cols{grid-template-columns:1fr 1fr}}
+.btn-cta-wa svg{width:22px;height:22px}
+.cta-note{font-size:.86rem;color:var(--muted-d)}
+.cta-box .cta-actions .btn{width:100%}
+.wz-nav .btn{flex:1 1 auto;max-width:260px}
+.diag-head h3,.q-title{overflow-wrap:anywhere}
+.kpi .v{font-size:clamp(1.15rem,5vw,1.45rem);overflow-wrap:anywhere}
+.p-top b{font-size:1rem}
+.mini-legend{font-size:.7rem}
+@media(max-width:400px){
+  :root{--pad:16px}
+  .wizard{padding:18px 16px}
+  .q-title{font-size:1.25rem}
+  .kpis{gap:8px}
+  .kpi{padding:12px}
+  .stepper button{width:52px;height:52px}
+  .stepper output{font-size:2.5rem}
+  .chart-card{padding:14px}
+  .cta-box{padding:20px 16px}
+  .meter-card{width:min(70%,250px);padding:12px}
+  .photo-card figcaption{left:10px;bottom:10px;padding:7px 11px}
+  .photo-card figcaption b{font-size:.95rem}
+  .photo-card figcaption span{font-size:.72rem}
+  .hero h1{font-size:2rem}
+  .law-tag{font-size:.78rem}
+  .trust{font-size:.84rem}
+}
+@media(max-width:979px){
+  .hero-visual{max-width:420px;margin-bottom:36px}
+  .photo-card{max-width:86%}
+  .meter-card{right:0}
+}
+@media(max-width:559px){
+  .hero-ctas .btn,.form-card .btn,.earn .btn{width:100%}
+  details.faq summary{font-size:1.02rem}
+  .myth .q{font-size:1.05rem}
+  .p-top .wrap{justify-content:flex-start}
+  .p-top .btn{margin-left:auto}
+}
+
+/* =========================================================
+   AGENTE IA (agenda / aliados)
+   ========================================================= */
+.agent{background:var(--white);color:var(--ink);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;height:min(640px,calc(100dvh - 150px));min-height:480px;box-shadow:0 30px 70px -30px rgba(0,0,0,.55);border:1px solid var(--line)}
+.ag-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--toga);color:#fff}
+.ag-av{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none;position:relative}
+.ag-av::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#5BD08A;border:2px solid var(--toga)}
+.ag-head b{display:block;line-height:1.2}
+.ag-head small{color:#CFE0D6;font-size:.78rem}
+.ag-head .grow{flex:1;min-width:0}
+.ag-reset{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-height:40px;padding:8px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
+.ag-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper);overscroll-behavior:contain}
+.ag-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.5;animation:agIn .3s cubic-bezier(.2,.7,.2,1) both;overflow-wrap:anywhere}
+.ag-msg p+p{margin-top:6px}
+.agent .ag-msg p,.agent .ag-note{color:inherit}
+.agent .ag-note{color:var(--muted)}
+.ag-msg.bot{color:var(--ink);background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.ag-msg.user{background:var(--toga);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;animation-name:agInR}
+.ag-msg.card{max-width:100%;width:100%;padding:16px}
+@keyframes agIn{from{opacity:0;transform:translate(-8px,6px)}}
+@keyframes agInR{from{opacity:0;transform:translate(8px,6px)}}
+.ag-typing{display:inline-flex;gap:4px;padding:6px 2px}
+.ag-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.ag-typing i:nth-child(2){animation-delay:.2s}.ag-typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ag-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--paper);border-top:1px solid var(--line);max-height:168px;overflow-y:auto}
+.ag-chips:empty{display:none}
+.ag-chip{border:1.5px solid var(--toga);color:var(--toga);background:#fff;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:42px;animation:chipIn .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*45ms);transition:background .15s,color .15s,transform .2s}
+.ag-chip:hover{background:var(--toga-soft)}
+.ag-chip:active{transform:scale(.95)}
+.ag-chip.on{background:var(--toga);color:#fff}
+.ag-chip.done{background:var(--gold);border-color:var(--gold);color:var(--night)}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px) scale(.92)}}
+.ag-input{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);align-items:flex-end}
+.ag-input[hidden]{display:none}
+.ag-input textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:22px;padding:12px 16px;font-size:16px;line-height:1.35;min-height:48px;max-height:110px;background:var(--paper);font-family:inherit}
+.ag-input textarea:focus{outline:none;border-color:var(--toga);background:#fff}
+.ag-input button{width:48px;height:48px;border-radius:50%;border:0;background:var(--toga);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ag-input button:active{transform:scale(.9)}
+.ag-input button:disabled{opacity:.45}
+.ag-input svg{width:22px;height:22px}
+.ag-sum{display:grid;gap:4px;font-size:.9rem;margin:8px 0 12px}
+.ag-sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.ag-sum span{color:var(--muted);flex:none;max-width:45%}
+.ag-sum b{text-align:right}
+.ag-acts{display:grid;gap:8px}
+.ag-acts .btn{width:100%;min-height:46px;font-size:.95rem}
+.ag-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media(max-width:560px){.agent{height:calc(100dvh - 140px);min-height:440px;border-radius:var(--r-md)}.ag-msg{max-width:92%}}
+
+/* Deslizador de montos */
+.range-wrap{margin-top:14px}
+.range-wrap input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--toga) var(--p,0%),var(--paper-2) var(--p,0%));outline:none;min-height:8px}
+.range-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.range-wrap input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.range-ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px}
+/* Enlace a aliados */
+.ally-teaser{background:var(--night);color:#fff;border-top:1px solid var(--line-d)}
+.ally-teaser .wrap{display:grid;gap:26px}
+.teaser-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.teaser-stats div{background:var(--night-2);border:1px solid var(--line-d);border-radius:var(--r-md);padding:16px 12px;display:grid;gap:4px}
+.teaser-stats b{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,6vw,2.2rem);color:var(--gold-2);line-height:1.1}
+.teaser-stats span{font-size:.8rem;color:var(--muted-d);line-height:1.3}
+.ally-teaser .btn{justify-self:start}
+@media(max-width:559px){.ally-teaser .btn{justify-self:stretch}}
+@media(min-width:980px){.ally-teaser .wrap{grid-template-columns:1.1fr 1fr;align-items:center}.ally-teaser .btn{grid-column:1}}
 </style>
 </head>
 <body>
@@ -475,7 +590,7 @@ body.panel-mode{padding-bottom:0}
       <a href="#ley">La ley explicada</a>
       <a href="#evaluador">Test gratuito</a>
       <a href="#planes">Planes</a>
-      <a href="#aliados">Aliados</a>
+      <a href="aliados.html" data-cfg-href="aliadosUrl">Aliados</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#evaluador" class="btn btn-gold">Hacer el test gratis</a>
     </nav>
@@ -487,7 +602,7 @@ body.panel-mode{padding-bottom:0}
   <a href="#evaluador">Test financiero gratuito</a>
   <a href="#planes">Planes y formas de pago</a>
   <a href="#agenda">Agendar con especialista</a>
-  <a href="#aliados">Programa de aliados</a>
+  <a href="aliados.html" data-cfg-href="aliadosUrl">Programa de aliados</a>
   <a href="#preguntas">Preguntas frecuentes</a>
   <a href="#evaluador" class="btn btn-gold">Hacer el test gratis</a>
   <a href="#" class="btn btn-ghost" data-cfg-href="mainSite" style="color:#fff">Ir a Servicios Legales CR</a>
@@ -608,78 +723,33 @@ body.panel-mode{padding-bottom:0}
 <section class="dark" id="agenda">
   <div class="wrap agenda-layout">
     <div>
-      <h2>Conozca sus opciones con una especialista</h2>
-      <p class="lead" style="margin-top:14px">En la evaluación revisamos sus números y documentos, le decimos con honestidad si un proceso concursal tiene sentido en su caso y qué alternativas tiene si no.</p>
+      <h2>Agende su evaluación detallada con nuestro asistente de IA</h2>
+      <p class="lead" style="margin-top:14px">El asistente le hace las preguntas clave, prepara su expediente inicial y le propone fecha y hora. En la evaluación con la especialista revisamos sus números y documentos y le decimos con honestidad si un proceso concursal tiene sentido en su caso.</p>
       <ul class="agenda-points">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Atención por videollamada para todo el país o presencial</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Si ya hizo el test, su diagnóstico llega con usted a la cita</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Plan de trabajo y costos por escrito antes de iniciar</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span id="evalPriceLine"></span></li>
       </ul>
     </div>
-    <form class="form-card" id="bookForm" novalidate>
-      <h3>Agendar evaluación</h3>
-      <div class="field"><label for="bName">Nombre completo</label><input id="bName" autocomplete="name"></div>
-      <div class="two">
-        <div class="field"><label for="bPhone">WhatsApp</label><input id="bPhone" type="tel" inputmode="tel" placeholder="50685263636" autocomplete="tel"></div>
-        <div class="field"><label for="bType">Usted es</label><select id="bType"><option>Persona asalariada</option><option>Trabajador independiente o profesional</option><option>Comerciante</option><option>Empresa</option></select></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="bDate">Fecha preferida</label><input id="bDate" type="date"></div>
-        <div class="field"><label for="bTime">Hora</label><select id="bTime"><option>8:00 a. m.</option><option>9:30 a. m.</option><option>11:00 a. m.</option><option>1:30 p. m.</option><option>3:00 p. m.</option><option>4:30 p. m.</option></select></div>
-      </div>
-      <fieldset class="field"><legend>Modalidad</legend>
-        <div class="mode"><label><input type="radio" name="mode" value="Videollamada" checked> Videollamada</label><label><input type="radio" name="mode" value="Presencial"> Presencial</label></div>
-      </fieldset>
-      <p class="err" id="bErr" role="alert"></p>
-      <button class="btn btn-gold btn-block" type="submit">Solicitar mi evaluación</button>
-      <p class="hint" id="bHint"></p>
-    </form>
+    <div class="agent" id="agendaAgent" aria-label="Asistente de agenda con IA">
+      <div class="ag-head"><span class="ag-av">IA</span><div class="grow"><b>Asistente de agenda</b><small>Agenda su evaluación detallada en 2 minutos</small></div><button type="button" class="ag-reset" data-ag-reset>Reiniciar</button></div>
+      <div class="ag-body" aria-live="polite"></div>
+      <div class="ag-chips"></div>
+      <form class="ag-input"><label class="sr" for="agText">Escriba su respuesta</label><textarea id="agText" rows="1" maxlength="600"></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.6 21 12 3.4 3.4 3.3 10l12.4 2-12.4 2z"/></svg></button></form>
+    </div>
   </div>
 </section>
 
-<!-- ===================== ALIADOS ===================== -->
-<section id="aliados">
+<!-- ===================== ALIADOS (enlace) ===================== -->
+<section class="ally-teaser">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Programa de aliados: crezca con nosotros</h2>
-      <p class="lead">Buscamos asesores comerciales independientes, referidores y aliados estratégicos en todo el país. Usted conecta a las personas con la ayuda que necesitan; el análisis y la atención legal los hace el equipo de la Licenciada.</p>
+    <div>
+      <h2>¿Conoce personas con deudas que ya no pueden pagar?</h2>
+      <p class="lead" style="margin-top:12px">Únase a nuestra red de aliados y gane comisiones de hasta 35%, ingresos mensuales recurrentes por cada cliente activo y bonos por crecimiento.</p>
     </div>
-    <div class="allies-grid" id="allies"></div>
-    <div class="ally-tools">
-      <div class="earn">
-        <h3>Calcule sus ingresos estimados</h3>
-        <label for="eRef">Clientes referidos que contratan al mes <b id="eRefV">4</b></label>
-        <input type="range" id="eRef" min="1" max="30" value="4">
-        <label for="eTicket">Honorario promedio por cliente <b id="eTicketV"></b></label>
-        <input type="range" id="eTicket" min="50000" max="1500000" step="25000" value="350000">
-        <label for="eType">Tipo de aliado <b id="eTypeV"></b></label>
-        <input type="range" id="eType" min="0" max="2" step="1" value="1">
-        <div><span class="hint">Comisión estimada al mes</span><div class="big" id="eTotal">₡0</div></div>
-        <p class="hint">Estimación referencial. Las comisiones se pagan sobre honorarios efectivamente cobrados y según el contrato de aliado.</p>
-      </div>
-      <form class="form-card" id="allyForm" novalidate style="border:1px solid var(--line)">
-        <h3>Quiero ser aliado</h3>
-        <div class="field"><label for="aName">Nombre completo</label><input id="aName" autocomplete="name"></div>
-        <div class="two">
-          <div class="field"><label for="aPhone">WhatsApp</label><input id="aPhone" type="tel" inputmode="tel" placeholder="50685263636"></div>
-          <div class="field"><label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email"></div>
-        </div>
-        <div class="two">
-          <div class="field"><label for="aType">Tipo de aliado</label><select id="aType"></select></div>
-          <div class="field"><label for="aProv">Provincia</label><select id="aProv"></select></div>
-        </div>
-        <div class="field"><label for="aJob">Profesión o actividad</label><input id="aJob" placeholder="Ej.: contador, asesor financiero, vendedor"></div>
-        <label class="check"><input type="checkbox" id="aOk"> Entiendo que como aliado no brindo asesoría legal y que las condiciones se rigen por un contrato.</label>
-        <p class="err" id="aErr" role="alert"></p>
-        <button class="btn btn-primary btn-block" type="submit">Enviar mi solicitud</button>
-        <div class="ref-box" id="refBox">
-          <b>Su enlace de referido provisional</b>
-          <code id="refLink"></code>
-          <div class="cta-actions"><button type="button" class="btn btn-ghost" id="refCopy">Copiar enlace</button><a class="btn btn-wa" id="refShare" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
-          <span class="hint">Se activa cuando el equipo apruebe su solicitud y firme el contrato de aliado.</span>
-        </div>
-      </form>
-    </div>
+    <div class="teaser-stats"><div><b>35%</b><span>comisión máxima recurrente</span></div><div><b data-teaser-eval></b><span>por cada evaluación pagada</span></div><div><b>Hasta 12</b><span>meses de comisión por cliente</span></div></div>
+    <a class="btn btn-gold" data-cfg-href="aliadosUrl" href="aliados.html">Conocer el programa de aliados</a>
   </div>
 </section>
 
@@ -704,7 +774,7 @@ body.panel-mode{padding-bottom:0}
     </div>
     <div>
       <h4>Plataforma</h4>
-      <ul><li><a href="#ley">La ley explicada</a></li><li><a href="#evaluador">Test financiero</a></li><li><a href="#planes">Planes</a></li><li><a href="#aliados">Programa de aliados</a></li><li><a href="#panel">Acceso del equipo</a></li></ul>
+      <ul><li><a href="#ley">La ley explicada</a></li><li><a href="#evaluador">Test financiero</a></li><li><a href="#planes">Planes</a></li><li><a href="aliados.html" data-cfg-href="aliadosUrl">Programa de aliados</a></li><li><a href="#panel">Acceso del equipo</a></li></ul>
     </div>
     <div>
       <h4>Contacto</h4>
@@ -753,27 +823,22 @@ const CONFIG = {
   sinpeName: "Nombre del titular",
   tiktok: "https://www.tiktok.com/@servicioslegalescr",
   mainSite: "plataforma-cobros-judiciales.html",
+  aliadosUrl: "aliados.html",
   photo: "foto-licenciada.jpg",
   paymentLink: "",            // enlace de pago con tarjeta (Tilopay, Onvo, PayPal…). Vacío = se coordina por WhatsApp
   apiEndpoint: "",            // URL del Web App de Apps Script (Code-concursal.gs). Vacío = modo demostración
   // Segmentación por monto de deuda (filtro de prospectos)
   segmentos: [
-    {id:"S1", max:3000000,  nombre:"Hasta ₡3 millones"},
-    {id:"S2", max:15000000, nombre:"₡3 a ₡15 millones"},
-    {id:"S3", max:50000000, nombre:"₡15 a ₡50 millones"},
-    {id:"S4", max:Infinity, nombre:"Más de ₡50 millones"}
-  ],
-  // Comisiones referenciales — validar contrato y normas deontológicas antes de publicar
-  aliados: [
-    {id:"referidor", nombre:"Referidor", pct:0.08, d:"Recomienda personas de su círculo y comparte su enlace. Sin metas ni horarios."},
-    {id:"asesor", nombre:"Asesor comercial independiente", pct:0.12, d:"Da seguimiento comercial a prospectos, explica los planes y acompaña hasta la contratación."},
-    {id:"estrategico", nombre:"Aliado estratégico", pct:0.15, d:"Contadores, asesores financieros, cámaras y organizaciones con flujo constante de casos."}
+    {id:"S1", max:3000000,   nombre:"Hasta ₡3 millones"},
+    {id:"S2", max:15000000,  nombre:"₡3 a ₡15 millones"},
+    {id:"S3", max:50000000,  nombre:"₡15 a ₡50 millones"},
+    {id:"S4", max:100000000, nombre:"₡50 a ₡100 millones"},
+    {id:"S5", max:Infinity,  nombre:"Más de ₡100 millones"}
   ],
   // Precios referenciales — validar con la Licenciada
   planes: [
-    {id:"orientacion", t:"Revisión de su diagnóstico", for:"Una persona del equipo revisa su test y le explica sus opciones por WhatsApp.", price:0, unit:"gratis", f:["Disponible al completar el test","Respuesta en 48 horas hábiles","Sin compromiso"], cta:"Solicitar revisión gratis"},
-    {id:"evaluacion", t:"Evaluación con especialista", for:"Análisis de sus números y documentos para decidir el mejor camino.", price:19900, unit:"pago único", alt:"100% abonable a cualquier plan", f:["Videollamada de 45 minutos","Revisión de deudas, cobros y embargos","Recomendación por escrito","Se abona completa si continúa"], cta:"Reservar evaluación", rib:"Para empezar"},
-    {id:"acompanamiento", t:"Acompañamiento concursal", for:"Preparación y seguimiento de su proceso o de la alternativa que mejor le convenga.", price:35000, unit:"al mes", alt:"Cuotas sin intereses, o 10% de descuento de contado", f:["Estrategia y preparación de la solicitud","Inventario de deudas y documentos","Acompañamiento ante acreedores y el juzgado","Seguimiento mensual del caso"], cta:"Quiero este plan", star:true, rib:"El más elegido"},
+    {id:"evaluacion", t:"Evaluación con especialista", for:"Análisis detallado de sus números, deudas y documentos para decidir el mejor camino.", price:35000, unit:"pago único", alt:"100% abonable al acompañamiento", f:["Sesión de 45 a 60 minutos","Revisión de deudas, cobros, embargos y garantías","Recomendación por escrito","Se abona completa si continúa"], cta:"Agendar evaluación", rib:"Para empezar"},
+    {id:"acompanamiento", t:"Acompañamiento concursal", for:"Preparación y seguimiento de su proceso o de la alternativa que mejor le convenga.", price:99000, unit:"al mes", alt:"o solicite un presupuesto cerrado para su caso", f:["Estrategia y preparación de la solicitud","Inventario de deudas y documentos","Acompañamiento ante acreedores y el juzgado","Seguimiento mensual del caso"], cta:"Quiero este plan", star:true, rib:"El más elegido"},
     {id:"empresa", t:"Empresas y comerciantes", for:"Para negocios que necesitan reorganizarse con sus acreedores.", price:null, unit:"a la medida", alt:"Plan de pagos según el tamaño del caso", f:["Diagnóstico financiero y legal","Propuesta de acuerdo con acreedores","Coordinación con su contador","Atención directa de la Licenciada"], cta:"Solicitar propuesta"}
   ]
 };
@@ -830,8 +895,9 @@ const CANTONES = {
    UTILIDADES
    ========================================================= */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const evalPrice=()=>(CONFIG.planes.find(p=>p.id==="evaluacion")||{price:0}).price;
 const fmt=n=>"₡"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const fmtM=n=>Math.abs(n)>=1e6?"₡"+(n/1e6).toFixed(1).replace(".",",")+" M":fmt(n);
+const fmtM=n=>Math.abs(n)>=1e6?"₡"+(n/1e6).toFixed(n%1e6?1:0).replace(".",",")+" M":Math.abs(n)>=1e3?"₡"+Math.round(n/1e3)+" mil":fmt(n);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waLink=m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -857,10 +923,6 @@ $("#plans").innerHTML=CONFIG.planes.map(p=>`<article class="plan ${p.star?"star"
   <div class="price">${p.price===null?"A la medida":p.price===0?"Gratis":fmt(p.price)} ${p.price?`<small>${p.unit}</small>`:""}</div>${p.alt?`<p class="price-alt">${p.alt}</p>`:""}
   <ul>${p.f.map(x=>`<li>${CHECK}<span>${x}</span></li>`).join("")}</ul>
   <button class="btn ${p.star?"btn-gold":p.price===0?"btn-ghost":"btn-primary"} btn-block" data-plan="${p.id}">${p.cta}</button></article>`).join("");
-$("#allies").innerHTML=CONFIG.aliados.map(a=>`<article class="ally"><h3>${a.nombre}</h3><div class="pct">${Math.round(a.pct*100)}% <small>de los honorarios cobrados</small></div><p>${a.d}</p></article>`).join("");
-$("#aType").innerHTML=CONFIG.aliados.map(a=>`<option value="${a.id}">${a.nombre}</option>`).join("");
-$("#aProv").innerHTML=Object.keys(CANTONES).map(p=>`<option>${p}</option>`).join("");
-const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);$("#bDate").min=tomorrow.toISOString().split("T")[0];
 
 /* Menú */
 const burger=$("#burger"),drawer=$("#drawer");
@@ -878,18 +940,18 @@ const Q=[
     ?[["operando","La empresa sigue operando"],["reducida","Opera con ventas muy reducidas"],["paralizada","Está paralizada temporalmente"]]
     :[["asalariado","Asalariado"],["independiente","Trabajador independiente o profesional liberal"],["comerciante","Comerciante con negocio propio"],["pensionado","Pensionado"],["desempleado","Sin trabajo actualmente"]]},
   {g:"Perfil",id:"trabajadores",show:a=>a.persona==="juridica"||a.laboral==="comerciante",type:"stepper",min:0,max:200,title:"¿Cuántas personas trabajan en el negocio?",help:"Este dato ayuda a ubicar el tipo de proceso que un profesional analizaría."},
-  {g:"Números",id:"ingresos",type:"money",title:a=>a.persona==="juridica"?"¿Cuánto ingresa la empresa al mes, en promedio?":"¿Cuánto recibe al mes, en promedio?",help:"Ingreso neto: lo que le queda después de cargas sociales e impuestos.",quick:[300000,500000,800000,1200000,2000000]},
-  {g:"Números",id:"gastos",type:"money",title:"¿Cuánto gasta al mes en lo esencial?",help:a=>a.persona==="juridica"?"Planilla, alquiler, servicios e insumos indispensables para operar. Sin contar cuotas de deudas.":"Vivienda, comida, servicios, transporte, salud y educación. Sin contar cuotas de deudas.",quick:[200000,350000,500000,750000,1000000]},
-  {g:"Deudas",id:"deuda",type:"money",title:"¿Cuánto debe en total, aproximadamente?",help:"Sume todas las deudas: saldos de tarjetas, préstamos, créditos de comercio y cualquier otra.",quick:[2000000,5000000,10000000,25000000,60000000]},
+  {g:"Números",id:"ingresos",type:"money",min:100000,max:100000000,title:a=>a.persona==="juridica"?"¿Cuánto ingresa la empresa al mes, en promedio?":"¿Cuánto recibe al mes, en promedio?",help:"Ingreso neto: lo que le queda después de cargas sociales e impuestos.",quick:[500000,1000000,3000000,10000000,50000000,100000000]},
+  {g:"Números",id:"gastos",type:"money",min:0,max:80000000,title:"¿Cuánto gasta al mes en lo esencial?",help:a=>a.persona==="juridica"?"Planilla, alquiler, servicios e insumos indispensables para operar. Sin contar cuotas de deudas.":"Vivienda, comida, servicios, transporte, salud y educación. Sin contar cuotas de deudas.",quick:[300000,800000,2000000,8000000,40000000,80000000]},
+  {g:"Deudas",id:"deuda",type:"money",min:100000,max:200000000,title:"¿Cuánto debe en total, aproximadamente?",help:"Sume todas las deudas: saldos de tarjetas, préstamos, créditos de comercio y cualquier otra.",quick:[3000000,10000000,25000000,50000000,100000000,200000000]},
   {g:"Deudas",id:"acreedores",type:"stepper",min:1,max:60,def:3,title:"¿A cuántos acreedores distintos les debe?",help:"Cada banco, financiera, tienda o persona cuenta como un acreedor."},
-  {g:"Deudas",id:"cuotas",type:"money",title:"¿Cuánto suman las cuotas mensuales que debería pagar?",help:"Lo que le cobran al mes entre todas las deudas, las pague o no.",quick:[100000,250000,400000,600000,1000000]},
+  {g:"Deudas",id:"cuotas",type:"money",min:0,max:50000000,title:"¿Cuánto suman las cuotas mensuales que debería pagar?",help:"Lo que le cobran al mes entre todas las deudas, las pague o no.",quick:[150000,400000,1000000,3000000,10000000,25000000]},
   {g:"Deudas",id:"tipos",multi:true,title:"¿Qué tipos de deuda tiene?",help:"Marque todas las que apliquen.",opts:[["tarjetas","Tarjetas de crédito"],["personal","Préstamos personales"],["hipoteca","Crédito hipotecario"],["prendario","Crédito de vehículo (prendario)"],["comercio","Tiendas o financieras"],["tributaria","Hacienda, CCSS o municipalidad"],["proveedores","Proveedores del negocio"],["pension","Pensión alimentaria"],["otras","Otras"]]},
   {g:"Situación legal",id:"mora",title:"¿Cómo está con los pagos?",opts:[["aldia","Al día, pero ya no me alcanza"],["1-30","Atrasado hasta 30 días"],["31-90","Atrasado entre 31 y 90 días"],[">90","Atrasado más de 90 días"],["varias","Varias deudas atrasadas con distintos acreedores"]]},
   {g:"Situación legal",id:"cobros",title:"¿Tiene cobros judiciales activos?",opts:[["0","No"],["1","Sí, uno"],["2-3","Sí, entre dos y tres"],["4+","Sí, cuatro o más"],["nose","No estoy seguro"]]},
   {g:"Situación legal",id:"embargos",multi:true,title:"¿Tiene embargos?",opts:[["salario","Sobre el salario o ingresos"],["cuentas","Sobre cuentas bancarias"],["bienes","Sobre vehículo o propiedad"],["ninguno","No tengo embargos"]]},
   {g:"Patrimonio",id:"bienes",multi:true,title:a=>a.persona==="juridica"?"¿Qué bienes tiene registrados la empresa?":"¿Qué bienes tiene registrados a su nombre?",opts:[["vivienda","Vivienda"],["lote","Lote o finca"],["vehiculo","Vehículo"],["acciones","Acciones o participación en empresas"],["equipo","Maquinaria o equipo"],["ninguno","Ninguno"]]},
   {g:"Patrimonio",id:"garantias",multi:true,title:"¿Hay garantías o fiadores de por medio?",opts:[["hipoteca","Deudas con hipoteca"],["prenda","Deudas con prenda"],["fiadores","Tengo fiadores en mis deudas"],["soyfiador","Soy fiador de otras personas"],["ninguno","Ninguno"]]},
-  {g:"Resultado",id:"contacto",type:"contact",title:"¿A nombre de quién preparamos su diagnóstico?",help:"Le mostramos el resultado aquí mismo. Un especialista puede revisarlo con usted sin costo."}
+  {g:"Resultado",id:"contacto",type:"contact",title:"¿A nombre de quién preparamos su diagnóstico?",help:"Le mostramos el resultado aquí mismo y puede guardarlo en PDF."}
 ];
 let A={},step=0,dir="",locked=false;
 const vis=()=>Q.filter(q=>!q.show||q.show(A));
@@ -904,6 +966,7 @@ function renderQ(){
   const pct=Math.round(step/qs.length*100);let body="",needNext=true;
   if(q.type==="money"){
     body=`<div class="field"><label class="sr" for="qIn">Monto</label><div class="money"><span>₡</span><input id="qIn" inputmode="numeric" placeholder="0" value="${dots(A[q.id])}"></div></div>
+    <div class="range-wrap"><input type="range" id="qRange" min="0" max="1000" step="1" aria-label="Deslice para ajustar el monto"><div class="range-ends"><span>${fmtM(q.min||0)}</span><span>${fmtM(q.max)}</span></div></div>
     <div class="quick">${(q.quick||[]).map(v=>`<button type="button" data-q="${v}">${fmtM(v)}</button>`).join("")}</div>`;
   }else if(q.type==="stepper"){
     const v=A[q.id]??q.def??q.min;A[q.id]=v;
@@ -935,12 +998,21 @@ function renderQ(){
     else{if(locked)return;locked=true;A[q.id]=v;wz.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));b.classList.add("pop");setTimeout(next,260);}
   });
   const qi=$("#qIn");
-  if(qi){qi.oninput=()=>{const v=num(qi.value);qi.value=dots(v);};wz.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{qi.value=dots(+b.dataset.q);qi.focus();});qi.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#wzNext").click();}};}
+  const qr=$("#qRange");
+  if(qi&&qr){
+    const lo=Math.max(q.min||0,50000),hi=q.max,toV=t=>{if(t<=0&&!(q.min))return 0;const v=lo*Math.pow(hi/lo,t/1000);const m=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1));return Math.min(hi,Math.round(v/m)*m);},toT=v=>v<=0?0:clamp(Math.round(Math.log(Math.max(v,lo)/lo)/Math.log(hi/lo)*1000),0,1000);
+    const paint=()=>qr.style.setProperty("--p",qr.value/10+"%");
+    qr.value=toT(A[q.id]||0);paint();
+    qr.oninput=()=>{qi.value=dots(toV(+qr.value));paint();};
+    qi.addEventListener("input",()=>{qr.value=toT(num(qi.value));paint();});
+    wz.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{qr.value=toT(+b.dataset.q);paint();}));
+  }
+  if(qi){qi.oninput=()=>{let v=num(qi.value);if(q.max&&v>q.max){v=q.max;toast("El máximo para este dato es "+fmtM(q.max));}qi.value=dots(v);qr&&(qr.value=Math.round(Math.log(Math.max(v,Math.max(q.min||0,50000))/Math.max(q.min||0,50000))/Math.log(q.max/Math.max(q.min||0,50000))*1000),qr.style.setProperty("--p",qr.value/10+"%"));};wz.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{qi.value=dots(+b.dataset.q);qi.focus();});qi.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#wzNext").click();}};}
   wz.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{A[q.id]=clamp((A[q.id]||0)+ +b.dataset.st,q.min,q.max);$("#qOut").textContent=A[q.id];});
   if(q.type==="place"){const fill=()=>{const p=$("#qProv").value;$("#qCant").innerHTML=CANTONES[p].map(c=>`<option ${c===A.canton?"selected":""}>${c}</option>`).join("");};$("#qProv").onchange=()=>{A.canton="";fill();};fill();}
   const nb=$("#wzNext");
   if(nb)nb.onclick=()=>{
-    if(q.type==="money"){const v=num(qi.value);if(q.id==="ingresos"&&!v){toast("Escriba su ingreso mensual aproximado");return;}if(q.id==="deuda"&&!v){toast("Escriba el total aproximado de sus deudas");return;}A[q.id]=v;}
+    if(q.type==="money"){const v=num(qi.value);if(q.id==="ingresos"&&!v){toast("Escriba su ingreso mensual aproximado");return;}if(q.id==="deuda"&&!v){toast("Escriba el total aproximado de sus deudas");return;}if(q.max&&v>q.max){toast("El máximo es "+fmtM(q.max));return;}A[q.id]=v;}
     if(q.type==="place"){A.provincia=$("#qProv").value;A.canton=$("#qCant").value;}
     if(q.multi&&!(A[q.id]||[]).length){toast("Marque al menos una opción");return;}
     if(q.type==="contact"){
@@ -1053,7 +1125,8 @@ function renderDiag(){
     <div><h4 style="font-size:1.2rem;margin-bottom:12px">Señales que un especialista revisaría</h4><div class="signals">${S.map(([c,t,x,r])=>`<div class="signal ${c}"><b>${t}</b>${x}${r?`<span class="ref">Ley 9957, ${r.toLowerCase()}</span>`:""}</div>`).join("")}</div></div>
     <div><h4 style="font-size:1.2rem;margin-bottom:12px">Guía de medidas que puede tomar con nosotros</h4><div class="measures">${M.map(m=>`<div class="measure"><div class="top"><h4>${m.t}</h4>${m.fit}</div><p>${m.d}</p></div>`).join("")}</div></div>
     <div class="cta-box"><h4>Conozca sus opciones con un especialista</h4><p>${d.prioridad.k==="alta"?"Por su nivel de prioridad, le recomendamos agendar su evaluación esta semana.":"Un especialista puede revisar este diagnóstico con usted y confirmar qué camino le conviene."}</p>
-      <div class="cta-actions"><button class="btn btn-gold" data-plan="evaluacion">Reservar evaluación (${fmt(CONFIG.planes[1].price)})</button><a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(waSummary(d))}">Revisión gratis por WhatsApp</a></div></div>
+      <div class="cta-actions"><a class="btn btn-wa btn-cta-wa" target="_blank" rel="noopener" href="${waLink(waSummary(d))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Agendar mi evaluación por WhatsApp</a><button class="btn btn-gold" data-go-agenda>Agendar con el asistente IA</button></div>
+      <p class="cta-note">Evaluación con especialista: ${fmt(evalPrice())}, 100% abonable a cualquier plan. Le enviamos su diagnóstico junto con la solicitud.</p></div>
     <div class="cta-actions no-print"><button class="btn btn-ghost" id="dPrint" style="color:var(--toga)">Guardar en PDF</button><button class="btn btn-ghost" id="dReset" style="color:var(--toga)">Hacer el test de nuevo</button></div>
     <p class="disclaimer">Este diagnóstico es orientativo y se basa solo en la información que usted dio. No determina su elegibilidad jurídica para un proceso concursal: esa decisión corresponde a un profesional autorizado y, en último término, al Juzgado Concursal. Un proceso concursal no elimina las deudas automáticamente.</p>
   </div>`;
@@ -1063,7 +1136,7 @@ function renderDiag(){
   bindTips(wz);
   if(!REDUCE){const g=wz.querySelector(".g-val");if(g){const L=g.getTotalLength();g.style.strokeDasharray=L;g.style.strokeDashoffset=L;g.getBoundingClientRect();g.style.transition="stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) .3s";g.style.strokeDashoffset=0;}}
 }
-function waSummary(d){return `Hola, soy ${A.nombre}. Hice el test financiero de la Ley Concursal.\nUbicación: ${A.canton}, ${A.provincia}\nDeuda total: ${fmt(d.D)} con ${d.N} acreedores\nIngreso: ${fmt(d.I)} · Cuotas: ${fmt(d.C)}\nPresión financiera: ${d.presion}/100 (${d.nivel.label})\nPrioridad: ${d.prioridad.label}\nQuisiera que un especialista revise mi caso.`;}
+function waSummary(d){return `Hola, soy ${A.nombre}. Hice el test financiero de la Ley Concursal.\nUbicación: ${A.canton}, ${A.provincia}\nDeuda total: ${fmt(d.D)} con ${d.N} acreedores\nIngreso: ${fmt(d.I)} · Cuotas: ${fmt(d.C)}\nPresión financiera: ${d.presion}/100 (${d.nivel.label})\nPrioridad: ${d.prioridad.label}\nQuisiera agendar mi evaluación con especialista (${fmt(evalPrice())}). ¿Qué horarios tienen disponibles?`;}
 
 /* Tooltips de los gráficos */
 const tip=$("#tip");
@@ -1084,58 +1157,169 @@ const dlg=$("#payDlg");
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-plan]");if(!b)return;
   const p=CONFIG.planes.find(x=>x.id===b.dataset.plan);
-  if(p.price===0){window.open(waLink(A.nombre?waSummary(compute()):"Hola, quiero la revisión gratuita de mi diagnóstico de la Ley Concursal."),"_blank","noopener");return;}
-  if(p.price===null){$("#bType").value="Empresa";$("#agenda").scrollIntoView();return;}
+  if(p.price===null){goAgenda({perfil:"empresa",perfilLabel:"Empresa"});return;}
+  if(p.id==="evaluacion"){goAgenda();return;}
+  openPay(p);
+});
+function openPay(p){
   $("#payTitle").textContent=p.t;$("#payDesc").textContent=p.for;
   const opts=p.id==="acompanamiento"
-    ?[["cuotas",`Cuotas sin intereses de ${fmt(p.price)} al mes`,"La primera cuota al iniciar"],["contado","Pago de contado con 10% de descuento","Le enviamos el monto exacto según su caso"],["abono",`Abonar mi evaluación de ${fmt(CONFIG.planes[1].price)}`,"Si ya la pagó, se descuenta de la primera cuota"]]
+    ?[["mensual",`${fmt(p.price)} al mes`,"La primera cuota al iniciar el acompañamiento"],["presupuesto","Solicitar un presupuesto cerrado","Le cotizamos el caso completo según su situación"],["abono",`Abonar mi evaluación de ${fmt(evalPrice())}`,"Si ya la pagó, se descuenta de la primera cuota"]]
     :[["sinpe",`${fmt(p.price)} por SINPE Móvil`,"Confirmación inmediata"],["tarjeta",`${fmt(p.price)} con tarjeta`,CONFIG.paymentLink?"Enlace de pago seguro":"Le enviamos el enlace por WhatsApp"]];
   $("#payOpts").innerHTML=opts.map(([v,l,s],i)=>`<label><input type="radio" name="payOpt" value="${v}" ${i===0?"checked":""}><span>${l}<small>${s}</small></span></label>`).join("");
   $("#paySinpe").innerHTML=`SINPE Móvil: <b>${CONFIG.sinpe}</b> a nombre de ${esc(CONFIG.sinpeName)}. En el detalle escriba su nombre y el plan.`;
   const upd=()=>{const v=document.querySelector("[name=payOpt]:checked").value;const label=opts.find(o=>o[0]===v)[1];
     if(v==="tarjeta"&&CONFIG.paymentLink){$("#payWa").href=CONFIG.paymentLink;$("#payWa").textContent="Pagar con tarjeta";}
-    else{$("#payWa").href=waLink(`Hola, quiero el plan "${p.t}" con la opción: ${label}.${A.nombre?" Mi nombre es "+A.nombre+".":""}${REF?" Código de aliado: "+REF:""}`);$("#payWa").textContent="Confirmar por WhatsApp";}};
+    else{$("#payWa").href=waLink(`Hola, quiero ${v==="presupuesto"?"solicitar un presupuesto para":"el plan"} "${p.t}"${v==="presupuesto"?"":" con la opción: "+label}.${A.nombre?" Mi nombre es "+A.nombre+".":""}${REF?" Código de aliado: "+REF:""}`);$("#payWa").textContent="Confirmar por WhatsApp";}};
   $("#payOpts").onchange=upd;upd();
   postApi({action:"interes",plan:p.id,nombre:A.nombre||"",whatsapp:A.tel||"",ref:REF});
   dlg.showModal();
-});
+}
 $("#payClose").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 
 /* =========================================================
-   AGENDA
+   MOTOR DEL AGENTE IA CONVERSACIONAL
+   Guía la conversación paso a paso, valida cada dato y
+   responde preguntas libres (Gemini vía Apps Script si hay
+   apiEndpoint; si no, con su base de conocimiento local).
    ========================================================= */
-$("#bHint").textContent=`Evaluación con especialista: ${fmt(CONFIG.planes[1].price)}, abonable a cualquier plan.`;
-$("#bookForm").addEventListener("submit",e=>{
-  e.preventDefault();const n=$("#bName").value.trim(),p=$("#bPhone").value,dt=$("#bDate").value;
-  if(!n||num(p).toString().length<8||!dt){$("#bErr").textContent="Complete nombre, un WhatsApp de 8 dígitos y la fecha preferida.";return;}
-  $("#bErr").textContent="";const mode=document.querySelector("[name=mode]:checked").value;
-  const data={nombre:n,whatsapp:p,perfil:$("#bType").value,fecha:dt,hora:$("#bTime").value,modalidad:mode,ref:REF};
-  postApi({action:"cita",...data});
-  const d=A.nombre?compute():null;
-  window.open(waLink(`Hola, quiero agendar una evaluación sobre la Ley Concursal con ${CONFIG.name}.\nNombre: ${n}\nPerfil: ${data.perfil}\nFecha: ${dt} a las ${data.hora}\nModalidad: ${mode}${d?`\nYa hice el test: presión ${d.presion}/100, deuda ${fmt(d.D)} con ${d.N} acreedores.`:""}`),"_blank","noopener");
-  toast("Solicitud lista en WhatsApp");
-});
+function Agent(root,opt){
+  const body=root.querySelector(".ag-body"),chips=root.querySelector(".ag-chips"),form=root.querySelector(".ag-input"),input=form.querySelector("textarea"),send=form.querySelector("button");
+  const S={i:-1,data:Object.assign({},opt.data||{}),multi:[],history:[],busy:false,started:false};
+  const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n").map(l=>l.trim()?`<p>${l}</p>`:"").join("");
+  function scroll(){body.scrollTo({top:body.scrollHeight,behavior:REDUCE?"auto":"smooth"});}
+  function msg(who,html,raw){const d=document.createElement("div");d.className="ag-msg "+who;d.innerHTML=raw?html:md(html);body.appendChild(d);scroll();return d;}
+  function typing(){const d=document.createElement("div");d.className="ag-msg bot";d.innerHTML='<span class="ag-typing"><i></i><i></i><i></i></span>';body.appendChild(d);scroll();return d;}
+  const wait=ms=>new Promise(r=>setTimeout(r,REDUCE?0:ms));
+  async function say(t,raw){const ty=typing();await wait(Math.min(450+t.length*6,1100));ty.remove();msg("bot",t,raw);S.history.push({role:"model",text:raw?"":t});}
+  function setChips(list,multi){
+    chips.innerHTML=(list||[]).map(([v,l],i)=>`<button type="button" class="ag-chip${multi&&S.multi.includes(v)?" on":""}" data-v="${esc(v)}" style="--i:${i}">${esc(l)}</button>`).join("")+(multi?`<button type="button" class="ag-chip done" data-done="1">Listo</button>`:"");
+  }
+  const cur=()=>opt.steps[S.i];
+  async function next(){
+    S.i++;
+    while(S.i<opt.steps.length&&opt.steps[S.i].skip&&opt.steps[S.i].skip(S.data))S.i++;
+    const st=cur();if(!st)return;
+    S.multi=[];
+    const q=typeof st.q==="function"?st.q(S.data):st.q;
+    if(st.type==="final"){chips.innerHTML="";form.hidden=true;await say(q);const box=msg("bot",st.render(S.data),true);box.classList.add("card");opt.onDone&&opt.onDone(S.data,box);return;}
+    await say(q);
+    const c=typeof st.chips==="function"?st.chips(S.data):st.chips;
+    setChips(c,st.multi);
+    input.placeholder=st.ph||(c&&c.length?"Elija una opción o escriba…":"Escriba su respuesta…");
+    input.inputMode=st.inputmode||"text";
+    if(matchMedia("(min-width:1000px)").matches&&S.started)input.focus({preventScroll:true});
+  }
+  const isQuestion=t=>/\?$|^¿|^(qu[eé]|c[oó]mo|cu[aá]nto|cu[aá]l|d[oó]nde|por qu[eé]|puedo|es posible)\b/i.test(t.trim());
+  async function answer(t){
+    let r=null;
+    if(CONFIG.apiEndpoint){const ty=typing();const res=await postApi({action:"chat",agent:opt.name,sessionId:SID,messages:S.history.slice(-10)});ty.remove();if(res&&res.reply)r=res.reply;}
+    if(!r){const k=(opt.kb||[]).map(e=>({e,s:e.k.reduce((n,w)=>n+(t.toLowerCase().includes(w)?w.length:0),0)})).sort((a,b)=>b.s-a.s)[0];r=k&&k.s?k.e.a:opt.fallback;await say(r);}
+    else{msg("bot",r);}
+    S.history.push({role:"model",text:r});
+    const st=cur();if(st&&st.type!=="final"){await say(st.back||"Sigamos. "+(typeof st.q==="function"?st.q(S.data):st.q));}
+  }
+  async function handle(raw,label){
+    if(S.busy)return;const st=cur();if(!st||st.type==="final")return;
+    const text=String(raw).trim();if(!text)return;
+    S.busy=true;send.disabled=true;
+    msg("user",label||text);S.history.push({role:"user",text:label||text});
+    chips.innerHTML="";
+    if(!label&&isQuestion(text)&&!st.free){await answer(text);setChips(typeof st.chips==="function"?st.chips(S.data):st.chips,st.multi);S.busy=false;send.disabled=false;return;}
+    let v=text;
+    if(st.parse)v=st.parse(text,S.data);
+    const err=st.validate?st.validate(v,S.data):null;
+    if(err){await say(err);setChips(typeof st.chips==="function"?st.chips(S.data):st.chips,st.multi);S.busy=false;send.disabled=false;return;}
+    S.data[st.id]=v;if(label)S.data[st.id+"Label"]=label;
+    if(st.after)await st.after(v,S.data,say);
+    S.busy=false;send.disabled=false;
+    await next();
+  }
+  chips.addEventListener("click",e=>{
+    const b=e.target.closest(".ag-chip");if(!b||S.busy)return;const st=cur();
+    if(st.multi){
+      if(b.dataset.done){if(!S.multi.length){toast("Elija al menos una opción");return;}const c=(typeof st.chips==="function"?st.chips(S.data):st.chips);handle(S.multi.join(","),S.multi.map(v=>(c.find(x=>x[0]===v)||[,v])[1]).join(", "));return;}
+      const v=b.dataset.v;S.multi=S.multi.includes(v)?S.multi.filter(x=>x!==v):[...S.multi,v];b.classList.toggle("on");return;
+    }
+    handle(b.dataset.v,b.textContent);
+  });
+  form.addEventListener("submit",e=>{e.preventDefault();const v=input.value;input.value="";input.style.height="";handle(v);});
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+  input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,110)+"px";});
+  return {
+    start(extra){if(extra)Object.assign(S.data,extra);if(S.started&&!extra)return;body.innerHTML="";form.hidden=false;S.i=-1;S.history=[];S.started=true;(async()=>{await say(typeof opt.greet==="function"?opt.greet(S.data):opt.greet);await next();})();},
+    restart(extra){S.started=false;S.data=Object.assign({},opt.data||{},extra||{});this.start();},
+    get data(){return S.data;}
+  };
+}
+const SID=Math.random().toString(36).slice(2);
+function nextBusinessDays(n){const out=[],d=new Date();while(out.length<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)out.push(new Date(d));}return out;}
+const fmtDay=d=>d.toLocaleDateString("es-CR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
 
 /* =========================================================
-   ALIADOS
+   AGENDA — AGENTE IA
    ========================================================= */
-const eRef=$("#eRef"),eTicket=$("#eTicket"),eType=$("#eType");
-function earn(){const a=CONFIG.aliados[+eType.value];$("#eRefV").textContent=eRef.value;$("#eTicketV").textContent=fmt(+eTicket.value);$("#eTypeV").textContent=`${a.nombre} (${Math.round(a.pct*100)}%)`;$("#eTotal").textContent=fmt(eRef.value*eTicket.value*a.pct);}
-[eRef,eTicket,eType].forEach(x=>x.addEventListener("input",earn));earn();
-$("#allyForm").addEventListener("submit",async e=>{
-  e.preventDefault();const n=$("#aName").value.trim(),p=$("#aPhone").value,m=$("#aMail").value.trim();
-  if(!n||num(p).toString().length<8){$("#aErr").textContent="Escriba su nombre y un WhatsApp de 8 dígitos.";return;}
-  if(!$("#aOk").checked){$("#aErr").textContent="Marque la casilla para continuar.";return;}
-  $("#aErr").textContent="";const btn=e.submitter||$("#allyForm .btn-primary");btn.classList.add("loading");
-  const res=await postApi({action:"aliado",nombre:n,whatsapp:p,correo:m,tipo:$("#aType").value,provincia:$("#aProv").value,actividad:$("#aJob").value.trim(),referidoPor:REF});
-  const code=(res&&res.codigo)||(n.split(" ")[0].normalize("NFD").replace(/[^A-Za-z]/g,"").toUpperCase().slice(0,6)+"-"+Math.random().toString(36).slice(2,6).toUpperCase());
-  const link=location.origin+location.pathname+"?ref="+code;
-  setTimeout(()=>{btn.classList.remove("loading");$("#refLink").textContent=link;$("#refBox").classList.add("show");
-    $("#refShare").href="https://wa.me/?text="+encodeURIComponent("¿Sus deudas ya no le dejan respirar? Haga este test financiero gratuito sobre la Ley Concursal y conozca sus opciones: "+link);
-    toast("Solicitud enviada");},600);
+const AGENDA_KB=[
+  {k:["cuesta","precio","costo","cuánto","vale","pagar","pago"],a:`La evaluación con especialista cuesta **${fmt(evalPrice())}** y se abona completa al acompañamiento si decide continuar. El acompañamiento concursal es de **${fmt(99000)} al mes**, o puede solicitar un presupuesto cerrado para su caso.`},
+  {k:["borra","elimina","perdon","perdón","condon"],a:"El proceso concursal **no borra deudas automáticamente**: ordena su pago bajo supervisión judicial, con un acuerdo con los acreedores o una liquidación ordenada. En la evaluación le explicamos qué podría pasar en su caso."},
+  {k:["califico","califica","requisito","puedo acogerme","aplica"],a:"La ley exige una **crisis patrimonial general y no transitoria** y **varios acreedores** (arts. 5.1 y 14.5 de la Ley 9957). Eso es justamente lo que analiza la especialista en la evaluación."},
+  {k:["embargo","salario","cuenta"],a:"Si se abre un proceso concursal, se suspenden los cobros y ejecuciones sobre sus bienes y no se decretan nuevos embargos, salvo laborales o alimentarios (art. 18 de la Ley 9957)."},
+  {k:["casa","vivienda","hipoteca","carro","vehículo"],a:"Las garantías como hipotecas y prendas tienen reglas particulares dentro del proceso. Es uno de los puntos que se revisan con más cuidado en la evaluación."},
+  {k:["virtual","zoom","videollamada","presencial","dónde","donde","oficina"],a:"La evaluación puede ser por **videollamada**, para todo el país, o **presencial**. Se lo pregunto en un momento."},
+  {k:["document","papeles","llevar"],a:"Sirven estados de cuenta, notificaciones judiciales, constancia de salario o ingresos y una lista de sus acreedores. Si no los tiene todos, igual puede agendar."}
+];
+const PERFILES=[["asalariado","Persona asalariada"],["independiente","Independiente o profesional"],["comerciante","Comerciante"],["empresa","Empresa"]];
+const agenda=Agent($("#agendaAgent"),{
+  name:"agenda",kb:AGENDA_KB,
+  fallback:"Buena pregunta. La especialista se la responde con detalle en la evaluación. Si quiere, también puede escribirnos por WhatsApp.",
+  greet:d=>`¡Hola! Soy el asistente de agenda de ${CONFIG.name}. Le ayudo a agendar su **evaluación detallada con especialista** (${fmt(evalPrice())}, abonable al acompañamiento). Puede hacerme preguntas en cualquier momento.`,
+  steps:[
+    {id:"nombre",q:"Para empezar, ¿cuál es su nombre completo?",skip:d=>!!d.nombre,validate:v=>v.length<3?"¿Me escribe su nombre completo, por favor?":null,ph:"Su nombre"},
+    {id:"tel",q:d=>`Mucho gusto, ${d.nombre.split(" ")[0]}. ¿A qué número de WhatsApp le confirmamos la cita?`,skip:d=>!!d.tel,inputmode:"tel",ph:"Ej.: 8888 8888",validate:v=>v.replace(/\D/g,"").length<8?"Ese número parece incompleto. Escríbalo con al menos 8 dígitos.":null},
+    {id:"perfil",q:"¿Cuál de estas opciones lo describe mejor?",skip:d=>!!d.perfil,chips:PERFILES,parse:(t)=>{const m=PERFILES.find(p=>t.toLowerCase().includes(p[0].slice(0,6))||p[1].toLowerCase()===t.toLowerCase());return m?m[0]:t;}},
+    {id:"usarTest",q:d=>{const x=testSummary();return `Veo que ya hizo el test financiero: deuda de **${fmt(x.D)}** con **${x.N} acreedores** y presión financiera de **${x.presion}/100**. ¿Adjunto ese diagnóstico a su cita?`;},skip:()=>!A.nombre||!A.deuda,chips:[["si","Sí, adjúntelo"],["no","No, prefiero responder aquí"]]},
+    {id:"deuda",q:"¿Aproximadamente cuánto debe en total?",skip:d=>d.usarTest==="si",chips:[["<3M","Menos de ₡3 M"],["3-15M","₡3 a ₡15 M"],["15-50M","₡15 a ₡50 M"],["50-100M","₡50 a ₡100 M"],["100-200M","₡100 a ₡200 M"],[">200M","Más de ₡200 M"]]},
+    {id:"acreedores",q:"¿A cuántos acreedores distintos les debe?",skip:d=>d.usarTest==="si",chips:[["1","Solo uno"],["2-3","2 o 3"],["4-10","4 a 10"],[">10","Más de 10"]]},
+    {id:"motivo",q:"¿Qué es lo que más le preocupa hoy?",chips:[["cobros","Cobros judiciales o embargos"],["ingreso","El ingreso ya no alcanza"],["califico","Saber si califico para un proceso concursal"],["empresa","Reorganizar mi empresa"],["fiadores","Proteger fiadores o bienes"],["otro","Otro motivo"]]},
+    {id:"urgencia",q:"¿Tiene alguna fecha límite cerca, como una audiencia, un remate o un plazo de un juzgado?",chips:[["remate","Sí, un remate próximo"],["plazo","Sí, un plazo o audiencia"],["no","No por ahora"],["nose","No estoy seguro"]],after:async(v,d,say)=>{if(v==="remate"||v==="plazo")await say("Entendido. Le marcaré **prioridad alta** para buscarle el espacio más cercano.");}},
+    {id:"docs",q:"¿Con cuáles de estos documentos cuenta? Marque los que tenga y toque **Listo**.",multi:true,chips:[["estados","Estados de cuenta"],["notif","Notificaciones judiciales"],["salario","Constancia de ingresos"],["lista","Lista de acreedores"],["escrituras","Escrituras o garantías"],["ninguno","Ninguno todavía"]]},
+    {id:"modalidad",q:"¿Prefiere la evaluación por videollamada o presencial?",chips:[["video","Videollamada"],["presencial","Presencial"]]},
+    {id:"fecha",q:"¿Qué día le queda mejor?",chips:()=>nextBusinessDays(6).map(d=>[d.toISOString().slice(0,10),fmtDay(d)])},
+    {id:"hora",q:"¿Y en qué horario?",chips:[["8:00","8:00 a. m."],["9:30","9:30 a. m."],["11:00","11:00 a. m."],["13:30","1:30 p. m."],["15:00","3:00 p. m."],["16:30","4:30 p. m."]]},
+    {type:"final",q:d=>`Perfecto, ${d.nombre.split(" ")[0]}. Este es el resumen de su solicitud:`,render:d=>{
+      const rows=agendaRows(d);
+      return `<div class="ag-sum">${rows.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
+      <div class="ag-acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(agendaMsg(d))}">Confirmar mi cita por WhatsApp</a><button type="button" class="btn btn-gold" data-plan-pay="evaluacion">Pagar la evaluación (${fmt(evalPrice())})</button></div>
+      <p class="ag-note">El espacio se confirma al recibir el pago. Si su caso es urgente, lo atendemos en el primer horario disponible.</p>`;}}
+  ],
+  onDone:d=>{postApi({action:"cita",source:"agente",ref:REF,...agendaFlat(d)});}
 });
-$("#refCopy").onclick=()=>{navigator.clipboard?.writeText($("#refLink").textContent);toast("Enlace copiado");};
+function testSummary(){const x=compute();return x;}
+function agendaRows(d){
+  const t=d.usarTest==="si"?testSummary():null;
+  return [["Nombre",d.nombre],["WhatsApp",d.tel],["Perfil",d.perfilLabel||(PERFILES.find(p=>p[0]===d.perfil)||[,d.perfil])[1]],
+    t?["Diagnóstico",`Deuda ${fmt(t.D)}, ${t.N} acreedores, presión ${t.presion}/100`]:["Deuda aproximada",d.deudaLabel||""],
+    t?null:["Acreedores",d.acreedoresLabel||""],["Motivo",d.motivoLabel||d.motivo],["Fecha límite",d.urgenciaLabel||""],["Documentos",d.docsLabel||""],
+    ["Modalidad",d.modalidadLabel||""],["Fecha y hora",`${d.fechaLabel||d.fecha}, ${d.horaLabel||d.hora}`],["Evaluación",fmt(evalPrice())]].filter(r=>r&&r[1]);
+}
+function agendaFlat(d){const o={};agendaRows(d).forEach(([k,v])=>o[k]=v);o.prioridad=["remate","plazo"].includes(d.urgencia)?"Alta":"Normal";if(d.usarTest==="si")o.indicadores=compute().ind;return o;}
+function agendaMsg(d){return `Hola, quiero confirmar mi evaluación sobre la Ley Concursal con ${CONFIG.name}.\n`+agendaRows(d).map(([k,v])=>`${k}: ${v}`).join("\n")+(["remate","plazo"].includes(d.urgencia)?"\nPRIORIDAD ALTA: tengo una fecha límite cercana.":"")+(REF?`\nCódigo de aliado: ${REF}`:"");}
+function goAgenda(extra){
+  $("#agenda").scrollIntoView();
+  const pre=Object.assign({},A.nombre?{nombre:A.nombre,tel:A.tel}:{},extra||{});
+  if(A.persona==="juridica"&&!pre.perfil){pre.perfil="empresa";pre.perfilLabel="Empresa";}
+  setTimeout(()=>agenda.restart(pre),REDUCE?0:450);
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-go-agenda]"))goAgenda();
+  if(e.target.closest("[data-ag-reset]"))agenda.restart();
+  const pp=e.target.closest("[data-plan-pay]");if(pp)openPay(CONFIG.planes.find(x=>x.id===pp.dataset.planPay));
+});
+const agObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){agenda.start();agObs.disconnect();}},{threshold:.3});agObs.observe($("#agendaAgent"));
+$("#evalPriceLine").textContent=`Evaluación con especialista: ${fmt(evalPrice())}, abonable al acompañamiento`;
+$$("[data-teaser-eval]").forEach(el=>el.textContent=fmt(10000));
+
 
 /* =========================================================
    PANEL ADMINISTRATIVO (#panel)
@@ -1186,7 +1370,7 @@ addEventListener("hashchange",route);route();
 /* =========================================================
    MOVIMIENTO
    ========================================================= */
-const revealSel=".sec-head h2,.sec-head .lead,.who-card,.effect,.myth,.plan,.pay-item,.ally,.earn,#allyForm,.faq-list details,.eval-side li,.honest .wrap>*";
+const revealSel=".sec-head h2,.sec-head .lead,.who-card,.effect,.myth,.plan,.pay-item,.teaser-stats>div,.faq-list details,.eval-side li,.honest .wrap>*";
 const cnt=new Map();
 $$(revealSel).forEach(el=>{const p=el.parentElement,i=cnt.get(p)||0;cnt.set(p,i+1);el.setAttribute("data-reveal","");el.style.setProperty("--d",Math.min(i,6)*.08+"s");});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.removeAttribute("data-reveal");t.style.removeProperty("--d");},1500);}),{rootMargin:"0px 0px -8% 0px",threshold:.1});
@@ -1199,7 +1383,7 @@ let tick=false;
 function frame(){tick=false;const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
   bar.style.transform=`scaleX(${max>0?y/max:0})`;
   if(tl){const r=tl.getBoundingClientRect(),p=clamp((vh*.7-r.top)/r.height,0,1);fillEl.style.height=(p*(r.height-16))+"px";tl.querySelectorAll("li").forEach((li,i,a)=>li.classList.toggle("on",p>=i/a.length+.02));}
-  if(!REDUCE&&photo&&y<vh*1.5)photo.parentElement.style.setProperty("--iy",clamp(y*-.06,-36,0)+"px");}
+  if(!REDUCE&&y<vh*1.5)$("#heroPhoto").style.setProperty("--iy",clamp(y*-.06,-36,0)+"px");}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});addEventListener("resize",frame);frame();
 document.addEventListener("pointerdown",e=>{if(REDUCE)return;const el=e.target.closest(".btn,.opt,.mbar a,.quick button,.stepper button");if(!el||el.classList.contains("loading"))return;
   const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
