@@ -620,7 +620,7 @@ body.panel-mode{padding-bottom:0}
       <h3>Agendar evaluación</h3>
       <div class="field"><label for="bName">Nombre completo</label><input id="bName" autocomplete="name"></div>
       <div class="two">
-        <div class="field"><label for="bPhone">WhatsApp</label><input id="bPhone" type="tel" inputmode="tel" placeholder="8888 8888" autocomplete="tel"></div>
+        <div class="field"><label for="bPhone">WhatsApp</label><input id="bPhone" type="tel" inputmode="tel" placeholder="50685263636" autocomplete="tel"></div>
         <div class="field"><label for="bType">Usted es</label><select id="bType"><option>Persona asalariada</option><option>Trabajador independiente o profesional</option><option>Comerciante</option><option>Empresa</option></select></div>
       </div>
       <div class="two">
@@ -661,7 +661,7 @@ body.panel-mode{padding-bottom:0}
         <h3>Quiero ser aliado</h3>
         <div class="field"><label for="aName">Nombre completo</label><input id="aName" autocomplete="name"></div>
         <div class="two">
-          <div class="field"><label for="aPhone">WhatsApp</label><input id="aPhone" type="tel" inputmode="tel" placeholder="8888 8888"></div>
+          <div class="field"><label for="aPhone">WhatsApp</label><input id="aPhone" type="tel" inputmode="tel" placeholder="50685263636"></div>
           <div class="field"><label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email"></div>
         </div>
         <div class="two">
@@ -748,8 +748,8 @@ const CONFIG = {
   initials: "RC",
   brandSub: "Lic. Rocío Córdoba",
   carne: "00000",
-  whatsapp: "50688888888",
-  sinpe: "8888-8888",
+  whatsapp: "50685263636",
+  sinpe: "85263636",
   sinpeName: "Nombre del titular",
   tiktok: "https://www.tiktok.com/@servicioslegalescr",
   mainSite: "plataforma-cobros-judiciales.html",
@@ -914,7 +914,7 @@ function renderQ(){
       <div class="field"><label for="qCant">Cantón</label><select id="qCant"></select></div></div>`;
   }else if(q.type==="contact"){
     body=`<div style="display:grid;gap:14px"><div class="field"><label for="gName">Nombre</label><input id="gName" autocomplete="given-name" value="${esc(A.nombre)}"></div>
-      <div class="two"><div class="field"><label for="gPhone">WhatsApp</label><input id="gPhone" type="tel" inputmode="tel" placeholder="8888 8888" value="${esc(A.tel)}"></div>
+      <div class="two"><div class="field"><label for="gPhone">WhatsApp</label><input id="gPhone" type="tel" inputmode="tel" placeholder="50685263636" value="${esc(A.tel)}"></div>
       <div class="field"><label for="gMail">Correo (opcional)</label><input id="gMail" type="email" autocomplete="email" value="${esc(A.mail)}"></div></div>
       <label class="check"><input type="checkbox" id="gOk" ${A.ok?"checked":""}> Acepto que el equipo de ${esc(CONFIG.name)} me contacte sobre mi caso y que mis datos se traten de forma confidencial.</label>
       <p class="err" id="gErr" role="alert"></p></div>`;
