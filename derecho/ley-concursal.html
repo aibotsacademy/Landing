@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1F19">
+<title>Ley Concursal 9957 | Evaluación financiera gratuita y acompañamiento legal | Lic. Rocío Córdoba</title>
+<meta name="description" content="Plataforma especializada en la Ley Concursal de Costa Rica (Ley 9957) para personas, profesionales, comerciantes y empresas con dificultades financieras. Test financiero gratuito, explicación en lenguaje sencillo y acompañamiento legal.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS — misma familia visual que la plataforma principal,
+   en versión "premium": base tinta, acentos oro.
+   ========================================================= */
+:root{
+  --night:#0E1F19; --night-2:#16302A; --night-3:#1F3D35;
+  --paper:#F1F3EF; --paper-2:#E3E9E3; --white:#FBFCFA;
+  --toga:#0F3D2E; --toga-2:#185A44; --toga-soft:#E3ECE6;
+  --ink:#15201B; --muted:#4F5E56; --muted-d:#A9BBB1; --line:#CCD6CE; --line-d:rgba(255,255,255,.12);
+  --gold:#C9A227; --gold-2:#E2C25A; --gold-soft:#F5EDCF;
+  --stamp:#B3261E; --stamp-soft:#F6E3E1;
+  /* Paleta de datos validada (categorical, light): gastos, cuotas, disponible */
+  --d-gastos:#5470C0; --d-cuotas:#C47F12; --d-disp:#279D73; --d-deficit:#B3261E;
+  --serif:"Young Serif", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, sans-serif;
+  --r-sm:8px; --r-md:14px; --r-lg:24px;
+  --pad:20px; --bar-h:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:var(--bar-h)}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,6vw,3rem);max-width:22ch}
+h3{font-size:1.25rem}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch}
+.dark .lead,.dark p{color:var(--muted-d)}
+section{padding:64px 0;scroll-margin-top:64px}
+.sec-head{display:grid;gap:14px;margin-bottom:36px}
+.hint{font-size:.88rem;color:var(--muted)}
+.dark{background:var(--night);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ref{font-size:.8rem;font-weight:600;color:var(--toga-2)}
+.dark .ref{color:var(--gold-2)}
+@media(min-width:760px){:root{--pad:32px}body{font-size:17px}section{padding:96px 0}.sec-head{grid-template-columns:1fr 1fr;align-items:end;gap:32px;margin-bottom:52px}}
+
+/* Botones */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:600;font-size:1rem;line-height:1.2;min-height:50px;padding:12px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;text-align:center;transition:background .2s,color .2s,border-color .2s,box-shadow .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.btn:active{transform:scale(.96);box-shadow:none;transition-duration:.08s}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-primary{background:var(--toga);color:#fff}
+.btn-primary:hover{background:var(--toga-2)}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-wa{background:#1F8F4E;color:#fff}
+.btn-block{width:100%}
+.btn-gold::before,.btn-primary::before,.btn-wa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s ease}
+.btn-gold:hover::before,.btn-primary:hover::before,.btn-wa:hover::before{transform:translateX(130%)}
+.btn.loading{color:transparent!important;pointer-events:none}
+.btn.loading::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(0,0,0,.2);border-top-color:currentColor;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.linkbtn{background:none;border:0;font-weight:600;color:var(--toga-2);cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* Barra superior */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,31,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d);color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.seal{width:40px;height:40px;flex:none;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-family:var(--serif);font-size:.98rem}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.02rem;display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted-d);font-size:.76rem;display:block;white-space:nowrap}
+.nav{display:none}
+.burger{width:48px;height:48px;border-radius:12px;border:1px solid var(--line-d);background:var(--night-2);display:grid;place-items:center;cursor:pointer;flex:none;color:#fff}
+.bars{display:grid;gap:5px;width:22px}
+.bars i{display:block;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.burger[aria-expanded="true"] .bars i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] .bars i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] .bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.drawer{position:fixed;inset:64px 0 0 0;z-index:39;background:var(--night);color:#fff;padding:20px var(--pad) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;overflow-y:auto}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer a:not(.btn){font-family:var(--serif);font-size:1.4rem;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line-d)}
+.drawer .btn{margin-top:14px}
+@media(min-width:1040px){
+  .burger,.drawer{display:none}
+  .topbar .wrap{height:72px}
+  .nav{display:flex;gap:24px;align-items:center}
+  .nav a{text-decoration:none;font-weight:500;font-size:.93rem;color:#DCE6E0}
+  .nav a:not(.btn):hover{color:var(--gold-2)}
+  .nav .btn{min-height:44px;padding:10px 18px;font-size:.9rem;color:var(--night)}
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{background:var(--night);color:#fff;padding:44px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-30vw;top:-20vw;width:80vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 62%);pointer-events:none}
+.hero .wrap{display:grid;gap:44px;position:relative}
+.law-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,162,39,.45);color:var(--gold-2);border-radius:999px;padding:6px 14px 6px 6px;font-size:.85rem;font-weight:600;margin-bottom:22px}
+.law-tag span{background:var(--gold);color:var(--night);border-radius:999px;padding:3px 10px}
+.hero h1{font-size:clamp(2.2rem,8.5vw,4.4rem);max-width:15ch;margin-bottom:20px}
+.hero .lead{color:#C9D6CE;margin-bottom:28px}
+.hero-ctas{display:grid;gap:10px;margin-bottom:28px}
+.hero-ctas .btn-ghost{color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;color:#C9D6CE;font-size:.9rem}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--gold)}
+@media(min-width:560px){.hero-ctas{display:flex;flex-wrap:wrap}}
+@media(min-width:980px){.hero{padding:80px 0 110px}.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}}
+
+/* Visual del hero: balanza ingreso / deuda que se ordena */
+.hero-visual{position:relative;max-width:480px;width:100%;justify-self:center}
+.photo-card{position:relative;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:linear-gradient(165deg,var(--night-3),var(--toga) 55%,var(--night));border:1px solid rgba(201,162,39,.35)}
+.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .6s;transform:translate3d(0,var(--iy,0px),0) scale(1.1)}
+.has-photo img{opacity:1}
+.photo-fallback{position:absolute;inset:0;display:grid;place-content:start center;padding-top:22%;justify-items:center;gap:8px;color:var(--gold);text-align:center}
+.photo-fallback .mono{font-family:var(--serif);font-size:clamp(4.5rem,20vw,7rem);line-height:1}
+.photo-fallback small{color:var(--muted-d);font-size:.85rem}
+.has-photo .photo-fallback{display:none}
+.photo-card figcaption{position:absolute;left:14px;top:auto;bottom:14px;background:rgba(14,31,25,.85);backdrop-filter:blur(6px);border:1px solid var(--line-d);border-radius:14px;padding:9px 14px;line-height:1.25}
+.photo-card figcaption b{display:block;font-family:var(--serif);font-weight:400}
+.photo-card figcaption span{font-size:.8rem;color:var(--gold-2)}
+.meter-card{position:absolute;right:-6px;bottom:-34px;width:min(62%,270px);background:var(--white);color:var(--ink);border-radius:var(--r-md);padding:16px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);transform:rotate(2deg)}
+.meter-card .t{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.mini-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-bottom:8px}
+.mini-bar i{display:block;height:100%;transition:flex-grow 1.2s cubic-bezier(.2,.7,.2,1)}
+.mini-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted)}
+.mini-legend span{display:flex;align-items:center;gap:5px}
+.mini-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.meter-card .res{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px}
+.pill.alta{background:var(--stamp-soft);color:var(--stamp)}
+.pill.media{background:var(--gold-soft);color:#7a5f00}
+.pill.baja{background:var(--toga-soft);color:var(--toga)}
+@media(min-width:980px){.meter-card{right:-40px;bottom:60px}}
+
+/* Franja de honestidad */
+.honest{background:var(--gold-soft);border-bottom:1px solid #E7D9A6}
+.honest .wrap{display:grid;gap:14px;padding-block:28px}
+.honest b{font-family:var(--serif);font-weight:400;font-size:1.3rem;display:block}
+.honest p{color:#5c4a08;max-width:80ch}
+@media(min-width:860px){.honest .wrap{grid-template-columns:auto 1fr;gap:36px;align-items:center}}
+
+/* =========================================================
+   PARA QUIÉN
+   ========================================================= */
+.who{display:grid;gap:12px}
+.who-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:grid;gap:8px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.who-card:hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgba(21,32,27,.45)}
+.who-card .ico{width:46px;height:46px;border-radius:12px;background:var(--night);color:var(--gold);display:grid;place-items:center}
+.who-card .ico svg{width:24px;height:24px}
+.who-card p{color:var(--muted);font-size:.95rem}
+@media(min-width:640px){.who{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.who{grid-template-columns:repeat(4,1fr)}}
+
+/* =========================================================
+   LA LEY EN LENGUAJE SENCILLO
+   ========================================================= */
+.law .wrap>.grid{display:grid;gap:40px}
+.timeline{list-style:none;position:relative;display:grid;gap:0}
+.timeline::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line-d)}
+.timeline .fill{position:absolute;left:19px;top:8px;width:2px;background:var(--gold);height:0;transition:height .2s linear}
+.timeline li{position:relative;padding:0 0 30px 58px}
+.timeline li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--night-2);border:2px solid var(--line-d);font-family:var(--serif);color:var(--muted-d);transition:background .4s,color .4s,border-color .4s}
+.timeline li.on::before{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.timeline{counter-reset:t}
+.timeline h3{font-size:1.2rem;margin-bottom:6px;color:#fff}
+.timeline p{font-size:.96rem}
+.effects{display:grid;gap:12px}
+.effect{background:var(--night-2);border:1px solid var(--line-d);border-radius:var(--r-md);padding:18px 20px}
+.effect b{display:block;color:#fff;margin-bottom:4px}
+.effect p{font-size:.93rem;margin-bottom:6px}
+.myths{margin-top:56px;display:grid;gap:12px}
+.myth{border-radius:var(--r-md);padding:20px;background:var(--white);color:var(--ink)}
+.myth .q{font-family:var(--serif);font-size:1.15rem;margin-bottom:6px}
+.myth .a{color:var(--muted);font-size:.95rem}
+.myth .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;margin-bottom:10px;background:var(--stamp-soft);color:var(--stamp)}
+.myth .tag.ok{background:var(--toga-soft);color:var(--toga)}
+@media(min-width:900px){.law .wrap>.grid{grid-template-columns:1fr 1fr;gap:64px}.myths{grid-template-columns:repeat(3,1fr)}}
+
+/* =========================================================
+   EVALUADOR FINANCIERO
+   ========================================================= */
+.eval-sec{background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%)}
+.eval-layout{display:grid;gap:28px}
+.eval-side ul{list-style:none;display:grid;gap:12px;margin-top:20px}
+.eval-side li{display:flex;gap:12px;color:var(--muted)}
+.eval-side li svg{flex:none;width:22px;height:22px;color:var(--toga-2);margin-top:2px}
+.wizard{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;min-height:500px;display:flex;flex-direction:column;box-shadow:0 30px 60px -40px rgba(21,32,27,.5)}
+.wz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:.85rem;color:var(--muted)}
+.wz-group{font-weight:700;color:var(--toga-2)}
+.progress{height:6px;background:var(--paper-2);border-radius:99px;margin-bottom:22px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);transition:width .35s ease}
+.q-title{font-family:var(--serif);font-size:1.4rem;line-height:1.25;margin-bottom:8px}
+.q-help{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opts.cols{grid-template-columns:1fr 1fr}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;text-align:left;font-weight:500;font-size:1rem;background:var(--paper);border:2px solid transparent;border-radius:var(--r-md);padding:14px 16px;min-height:54px;cursor:pointer;color:var(--ink);width:100%;transition:transform .3s cubic-bezier(.3,1.6,.5,1),border-color .2s,background .2s}
+.opt:hover{border-color:var(--toga-2);transform:translateX(3px)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{border-color:var(--toga);background:var(--toga-soft)}
+.opt.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{50%{transform:scale(1.03)}}
+.opt .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;background:#fff}
+.opt[aria-pressed="true"] .box{background:var(--toga);border-color:var(--toga)}
+.opt[aria-pressed="true"] .box::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.wz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:22px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-weight:600;font-size:.92rem}
+.field input,.field select,.field textarea{min-width:0;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;min-height:50px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--toga);background:#fff}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600}
+.money input{padding-left:30px;font-size:1.25rem;font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px;transition:border-color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.quick button:hover{border-color:var(--toga)}
+.quick button:active{transform:scale(.95)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;border-radius:50%;border:2px solid var(--toga);background:#fff;color:var(--toga);font-size:1.6rem;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.stepper button:active{transform:scale(.9)}
+.stepper output{font-family:var(--serif);font-size:3rem;min-width:2.5ch;text-align:center;color:var(--toga)}
+.two{display:grid;gap:14px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--toga);margin-top:1px}
+.err{color:var(--stamp);font-size:.9rem;min-height:1.3em}
+.wizard.fwd>*{animation:inR .4s cubic-bezier(.2,.7,.2,1) both}
+.wizard.back>*{animation:inL .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inR{from{opacity:0;transform:translateX(24px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
+@media(min-width:760px){.wizard{padding:34px}}
+@media(min-width:1000px){.eval-layout{grid-template-columns:.7fr 1.3fr;gap:56px;align-items:start}.eval-side{position:sticky;top:110px}}
+
+/* Diagnóstico */
+.diag{display:grid;gap:24px}
+.diag>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.diag>*:nth-child(2){animation-delay:.08s}.diag>*:nth-child(3){animation-delay:.16s}.diag>*:nth-child(4){animation-delay:.24s}.diag>*:nth-child(n+5){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.diag-head{display:grid;gap:10px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.diag-head h3{font-size:1.55rem}
+.diag-head .meta{display:flex;flex-wrap:wrap;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--paper);border-radius:var(--r-md);padding:14px;display:grid;gap:2px;align-content:start}
+.kpi .l{font-size:.8rem;color:var(--muted);line-height:1.3}
+.kpi .v{font-family:var(--serif);font-size:1.45rem;line-height:1.15;color:var(--ink)}
+.kpi .s{font-size:.78rem;color:var(--muted)}
+.kpi.neg .v{color:var(--stamp)}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.chart-card{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;background:#fff}
+.chart-card h4{font-size:1.1rem;margin-bottom:4px}
+.chart-card .sub{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--ink);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.stack{position:relative;display:flex;gap:2px;height:44px}
+.seg{position:relative;height:100%;border-radius:4px;min-width:6px;cursor:default;transition:filter .2s}
+.seg:hover,.seg:focus{filter:brightness(1.08);outline:none}
+.stack .over{position:absolute;top:-5px;bottom:-5px;right:0;border:2px dashed var(--d-deficit);border-radius:6px;background:repeating-linear-gradient(45deg,rgba(179,38,30,.35) 0 4px,transparent 4px 9px)}
+.seg-labels{display:flex;gap:2px;margin-top:6px;font-size:.78rem;color:var(--ink);font-weight:600}
+.seg-labels span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scale100{position:relative;height:16px;margin-top:2px;font-size:.72rem;color:var(--muted)}
+.scale100 span{position:absolute;transform:translateX(-50%)}
+.tip{position:fixed;z-index:95;pointer-events:none;background:var(--ink);color:#fff;font-size:.84rem;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .15s;max-width:240px}
+.tip.show{opacity:1}
+.gauge-wrap{display:grid;gap:14px;align-items:center}
+.gauge svg{width:100%;max-width:300px;display:block;margin:auto}
+.gauge .val{font-family:var(--serif);font-size:44px;fill:var(--ink)}
+.gauge .cap{font-size:13px;fill:var(--muted);font-family:var(--sans)}
+.gauge-note{font-size:.92rem;color:var(--muted)}
+@media(min-width:700px){.gauge-wrap{grid-template-columns:300px 1fr}}
+.table-view{margin-top:10px;font-size:.88rem}
+.table-view summary{cursor:pointer;color:var(--toga-2);font-weight:600;padding:6px 0}
+.table-view table{width:100%;border-collapse:collapse;margin-top:6px}
+.table-view td,.table-view th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.table-view td:last-child,.table-view th:last-child{text-align:right}
+.signals{display:grid;gap:10px}
+.signal{border-left:4px solid var(--toga);background:var(--paper);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:12px 14px}
+.signal.warn{border-color:var(--stamp);background:var(--stamp-soft)}
+.signal.gold{border-color:var(--gold);background:var(--gold-soft)}
+.signal b{display:block;margin-bottom:2px}
+.signal .ref{display:block;margin-top:4px}
+.measures{display:grid;gap:12px}
+.measure{border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:grid;gap:6px;background:#fff}
+.measure .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.measure h4{font-size:1.12rem}
+.measure p{color:var(--muted);font-size:.94rem}
+.fit{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--toga-soft);color:var(--toga);white-space:nowrap}
+.fit.hi{background:var(--night);color:var(--gold-2)}
+@media(min-width:760px){.measures{grid-template-columns:1fr 1fr}}
+.cta-box{background:var(--night);color:#fff;border-radius:var(--r-lg);padding:24px;display:grid;gap:12px}
+.cta-box h4{font-size:1.5rem}
+.cta-box p{color:var(--muted-d)}
+.cta-actions{display:grid;gap:10px}
+@media(min-width:560px){.cta-actions{grid-template-columns:1fr 1fr}}
+.disclaimer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media print{body *{visibility:hidden}#wizard,#wizard *{visibility:visible}#wizard{position:absolute;inset:0 0 auto 0;border:0;box-shadow:none}.no-print{display:none!important}}
+
+/* =========================================================
+   PLANES Y PAGOS
+   ========================================================= */
+.plans{display:grid;gap:16px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:26px 22px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(21,32,27,.45)}
+.plan .ribbon{align-self:flex-start;font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:99px;margin-bottom:12px;background:var(--toga);color:#fff}
+.plan h3{margin-bottom:6px}
+.plan .for{color:var(--muted);font-size:.95rem}
+.price{font-family:var(--serif);font-size:2.3rem;color:var(--toga);margin:16px 0 0;line-height:1.1}
+.price small{font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.price-alt{font-size:.85rem;color:var(--muted);margin-top:4px}
+.plan ul{list-style:none;margin:16px 0 24px;display:grid;gap:9px;font-size:.95rem;flex:1}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:none;width:18px;height:18px;color:var(--toga-2);margin-top:4px}
+.plan.star{background:var(--night);color:#fff;border-color:var(--night);border-radius:var(--r-lg)}
+.plan.star .for,.plan.star .price small,.plan.star .price-alt{color:var(--muted-d)}
+.plan.star .price{color:var(--gold-2)}
+.plan.star li svg{color:var(--gold)}
+.plan.star .ribbon{background:var(--gold);color:var(--night)}
+@media(min-width:1000px){.plans{grid-template-columns:repeat(4,1fr)}}
+.pay-strip{margin-top:28px;display:grid;gap:12px}
+.pay-item{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.pay-item svg{flex:none;width:26px;height:26px;color:var(--toga-2)}
+.pay-item b{display:block}
+.pay-item span{font-size:.9rem;color:var(--muted)}
+@media(min-width:760px){.pay-strip{grid-template-columns:repeat(4,1fr)}}
+.cost-note{margin-top:20px;font-size:.9rem;color:var(--muted);max-width:90ch}
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+.agenda-layout{display:grid;gap:32px}
+.form-card{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:22px;display:grid;gap:14px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500;min-height:50px}
+.mode input{accent-color:var(--toga);width:18px;height:18px}
+.mode label:has(input:checked){border-color:var(--toga);background:var(--toga-soft)}
+fieldset{border:0}
+.agenda-points{list-style:none;display:grid;gap:14px;margin-top:22px}
+.agenda-points li{display:flex;gap:12px}
+.agenda-points svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+@media(min-width:900px){.agenda-layout{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.form-card{padding:34px}}
+
+/* =========================================================
+   ALIADOS
+   ========================================================= */
+.allies-grid{display:grid;gap:14px}
+.ally{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:grid;gap:8px;align-content:start}
+.ally .pct{font-family:var(--serif);font-size:2.2rem;color:var(--toga);line-height:1}
+.ally .pct small{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.ally p{color:var(--muted);font-size:.94rem}
+@media(min-width:900px){.allies-grid{grid-template-columns:repeat(3,1fr)}}
+.ally-tools{margin-top:28px;display:grid;gap:20px}
+.earn{background:var(--night);color:#fff;border-radius:var(--r-lg);padding:24px;display:grid;gap:16px}
+.earn label{font-size:.9rem;color:var(--muted-d);display:flex;justify-content:space-between;gap:10px}
+.earn label b{color:#fff}
+.earn input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.earn .big{font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.2rem);color:var(--gold-2);line-height:1}
+.earn .hint{color:var(--muted-d)}
+.ref-box{display:none;background:var(--gold-soft);border-radius:var(--r-md);padding:16px;gap:10px}
+.ref-box.show{display:grid}
+.ref-box code{font-size:.9rem;word-break:break-all;background:#fff;padding:10px;border-radius:8px;display:block}
+@media(min-width:900px){.ally-tools{grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
+
+/* FAQ */
+.faq-list{max-width:860px;border-top:1px solid var(--line)}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.12rem;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--sans);font-size:1.6rem;line-height:1;color:var(--toga);transition:transform .2s;flex:none}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin:-4px 0 18px;color:var(--muted);max-width:70ch}
+details.faq .ref{display:block;margin-top:6px}
+
+/* Footer */
+footer{background:var(--night);color:var(--muted-d);padding:48px 0 40px;font-size:.92rem}
+footer .wrap{display:grid;gap:26px}
+footer h4{color:#fff;font-size:1.08rem;margin-bottom:8px}
+footer ul{list-style:none;display:grid;gap:4px}
+footer a{text-decoration:none;display:inline-block;padding:4px 0}
+footer a:hover{color:var(--gold-2)}
+.legal{border-top:1px solid var(--line-d);padding-top:18px;font-size:.82rem}
+@media(min-width:760px){footer .wrap{grid-template-columns:1.4fr 1fr 1fr}.legal{grid-column:1/-1}}
+
+/* Barra móvil */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;background:var(--night);border-top:1px solid var(--line-d);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.mbar a{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;color:#DCE6E0;font-size:.74rem;font-weight:600;text-decoration:none;border-radius:12px;transition:transform .25s}
+.mbar a:active{transform:scale(.95)}
+.mbar svg{width:22px;height:22px}
+.mbar .main{background:var(--gold);color:var(--night)}
+@media(max-width:1039px){:root{--bar-h:72px}}
+@media(min-width:1040px){.mbar{display:none}}
+
+/* Modal de pago */
+dialog{border:0;border-radius:var(--r-lg);padding:0;max-width:500px;width:calc(100vw - 32px);background:var(--white);color:var(--ink);max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(14,31,25,.7)}
+.dlg{padding:26px 22px;position:relative;display:grid;gap:10px}
+.dlg h3{font-size:1.4rem;padding-right:44px}
+.dlg .amt{font-family:var(--serif);font-size:2rem;color:var(--toga)}
+.pay-opts{display:grid;gap:8px}
+.pay-opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;font-weight:600;min-height:50px}
+.pay-opts label small{display:block;font-weight:400;color:var(--muted)}
+.pay-opts input{accent-color:var(--toga);width:18px;height:18px;flex:none}
+.pay-opts label:has(input:checked){border-color:var(--toga);background:var(--toga-soft)}
+.sinpe{background:var(--paper);border-radius:var(--r-md);padding:14px;font-size:.95rem}
+.x{position:absolute;top:14px;right:14px;background:var(--paper);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.4rem}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 20px);transform:translate(-50%,30px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;z-index:96;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .25s,visibility .25s;font-size:.95rem;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* =========================================================
+   PANEL ADMINISTRATIVO (#panel)
+   ========================================================= */
+#panelView{display:none;min-height:100vh;background:var(--paper)}
+body.panel-mode #site,body.panel-mode .mbar,body.panel-mode .topbar,body.panel-mode .drawer,body.panel-mode footer{display:none}
+body.panel-mode #panelView{display:block}
+body.panel-mode{padding-bottom:0}
+.p-top{background:var(--night);color:#fff}
+.p-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:10px}
+.p-top b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.demo-flag{background:var(--gold);color:var(--night);font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px}
+.p-tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.p-tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.p-tabs button[aria-selected="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+.p-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.p-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.p-kpi .l{font-size:.8rem;color:var(--muted)}
+.p-kpi .v{font-family:var(--serif);font-size:1.7rem}
+@media(min-width:900px){.p-kpis{grid-template-columns:repeat(5,1fr)}}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:var(--paper-2);border-radius:var(--r-md);padding:10px;display:grid;gap:8px;align-content:start;min-height:200px}
+.col h4{font-family:var(--sans);font-weight:700;font-size:.88rem;display:flex;justify-content:space-between;padding:4px 4px 6px}
+.lead-card{background:#fff;border-radius:10px;padding:12px;border:1px solid var(--line);display:grid;gap:4px;font-size:.86rem}
+.lead-card b{font-size:.95rem}
+.lead-card .row{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.lead-card select{font-size:.85rem;padding:6px;border-radius:8px;border:1px solid var(--line);margin-top:4px}
+.p-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r-md);overflow:hidden;font-size:.9rem}
+.p-table th,.p-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.p-table th{background:var(--paper-2);font-size:.8rem}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+.p-login{max-width:420px;margin:60px auto;background:#fff;border-radius:var(--r-lg);padding:28px;display:grid;gap:14px;border:1px solid var(--line)}
+
+/* Revelado con scroll */
+.js [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .hero h1,.js .hero .lead,.js .hero-ctas,.js .trust,.js .law-tag{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .lead{animation-delay:.12s}.js .hero-ctas{animation-delay:.22s}.js .trust{animation-delay:.32s}
+.js .photo-card{animation:arch 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+.js .meter-card{animation:rise .8s cubic-bezier(.2,.7,.2,1) .8s both}
+@keyframes arch{from{clip-path:inset(100% 0 0 0 round 999px 999px 24px 24px)}to{clip-path:inset(0 0 0 0 round 999px 999px 24px 24px)}}
+@media(prefers-reduced-motion:reduce){
+  .js [data-reveal]{opacity:1!important;transform:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ripple,.btn::before{display:none}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Ir al inicio">
+      <span class="seal" data-cfg="initials">RC</span>
+      <span style="min-width:0"><b>Ley Concursal 9957</b><small data-cfg="brandSub">Lic. Rocío Córdoba</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#ley">La ley explicada</a>
+      <a href="#evaluador">Test gratuito</a>
+      <a href="#planes">Planes</a>
+      <a href="#aliados">Aliados</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#evaluador" class="btn btn-gold">Hacer el test gratis</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span class="bars"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menú móvil">
+  <a href="#ley">La ley explicada</a>
+  <a href="#evaluador">Test financiero gratuito</a>
+  <a href="#planes">Planes y formas de pago</a>
+  <a href="#agenda">Agendar con especialista</a>
+  <a href="#aliados">Programa de aliados</a>
+  <a href="#preguntas">Preguntas frecuentes</a>
+  <a href="#evaluador" class="btn btn-gold">Hacer el test gratis</a>
+  <a href="#" class="btn btn-ghost" data-cfg-href="mainSite" style="color:#fff">Ir a Servicios Legales CR</a>
+</nav>
+
+<div id="site">
+<main id="inicio">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="law-tag"><span>Ley N.º 9957</span>Ley Concursal de Costa Rica</span>
+      <h1>Cuando las deudas ya no caben en su ingreso, la ley ofrece un camino ordenado.</h1>
+      <p class="lead">Para personas asalariadas, trabajadores independientes, profesionales, comerciantes y empresas con dificultades financieras. Conozca sus opciones legales con una especialista en procesos concursales, empezando por un diagnóstico gratuito.</p>
+      <div class="hero-ctas">
+        <a href="#evaluador" class="btn btn-gold">Hacer mi test financiero gratis</a>
+        <a href="#ley" class="btn btn-ghost">Entender la ley en 3 minutos</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Información confidencial</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Test de 4 minutos</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Sin dar su cédula</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="photo-card" id="heroPhoto">
+        <img class="lawyer-photo" alt="" decoding="async">
+        <div class="photo-fallback"><span class="mono" data-cfg="initials">RC</span><small>Foto de la Licenciada</small></div>
+        <figcaption><b data-cfg="name">Lic. Rocío Córdoba</b><span>Especialista en procesos concursales</span></figcaption>
+      </figure>
+      <div class="meter-card" aria-hidden="true">
+        <p class="t">Ejemplo de diagnóstico: ¿a dónde va el ingreso?</p>
+        <div class="mini-bar" id="miniBar"><i style="background:var(--d-gastos);flex-grow:0"></i><i style="background:var(--d-cuotas);flex-grow:0"></i><i style="background:var(--d-disp);flex-grow:0"></i></div>
+        <div class="mini-legend"><span><i style="background:var(--d-gastos)"></i>Gastos</span><span><i style="background:var(--d-cuotas)"></i>Cuotas</span><span><i style="background:var(--d-disp)"></i>Disponible</span></div>
+        <div class="res"><span>Presión financiera</span><span class="pill alta">Alta</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HONESTIDAD ===================== -->
+<div class="honest">
+  <div class="wrap">
+    <b>No es una solución milagro.</b>
+    <p>Un proceso concursal no borra deudas automáticamente: ordena su pago bajo supervisión judicial y exige demostrar una crisis patrimonial real y no transitoria. No todas las personas sobreendeudadas califican. Por eso empezamos con un diagnóstico honesto y, si el proceso no le conviene, le decimos qué otras medidas tiene.</p>
+  </div>
+</div>
+
+<!-- ===================== PARA QUIÉN ===================== -->
+<section id="para-quien">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Para quién es esta plataforma</h2>
+      <p class="lead">La Ley Concursal aplica a los deudores privados: personas y empresas. Cada perfil tiene consideraciones distintas que revisamos en su caso.</p>
+    </div>
+    <div class="who" id="whoList"></div>
+  </div>
+</section>
+
+<!-- ===================== LA LEY ===================== -->
+<section class="law dark" id="ley">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La Ley Concursal, en palabras sencillas</h2>
+      <p class="lead">Desde el 1 de diciembre de 2021, la Ley 9957 reemplazó la quiebra y la insolvencia por un único proceso concursal, con dos salidas posibles: llegar a un acuerdo con sus acreedores o liquidar ordenadamente los bienes.</p>
+    </div>
+    <div class="grid">
+      <div>
+        <h3 style="color:#fff;margin-bottom:22px">Cómo avanza un proceso</h3>
+        <ol class="timeline" id="timeline"><span class="fill" aria-hidden="true"></span></ol>
+      </div>
+      <div>
+        <h3 style="color:#fff;margin-bottom:22px">Qué pasa con sus deudas al abrirse el proceso</h3>
+        <div class="effects" id="effects"></div>
+      </div>
+    </div>
+    <div class="myths" id="myths"></div>
+  </div>
+</section>
+
+<!-- ===================== EVALUADOR ===================== -->
+<section class="eval-sec" id="evaluador">
+  <div class="wrap eval-layout">
+    <div class="eval-side">
+      <h2>Evaluador financiero inteligente</h2>
+      <p class="lead" style="margin-top:14px">Responda en unos 4 minutos y reciba un diagnóstico financiero preliminar con indicadores, gráficos y una guía de las medidas que puede tomar con nosotros.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>Relación deuda-ingresos, capacidad de pago y presión financiera</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>Señales que un especialista revisaría según la Ley 9957</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>Guía de medidas posibles, de la más simple a la más completa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg>El resultado es orientativo: la elegibilidad para un proceso concursal la determina un profesional autorizado</li>
+      </ul>
+    </div>
+    <div class="wizard" id="wizard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== PLANES ===================== -->
+<section id="planes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Acompañamiento legal que sí cabe en su presupuesto</h2>
+      <p class="lead">Sabemos que si busca este servicio es porque el dinero está apretado. Por eso puede empezar con muy poco, pagar en cuotas sin intereses y abonar lo que ya pagó al siguiente paso.</p>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="pay-strip">
+      <div class="pay-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>SINPE Móvil</b><span>Inmediato, desde su celular</span></div></div>
+      <div class="pay-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><div><b>Tarjeta o transferencia</b><span>Con enlace de pago seguro</span></div></div>
+      <div class="pay-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h2M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><div><b>Cuotas sin intereses</b><span>Directamente con nosotros, sin bancos</span></div></div>
+      <div class="pay-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><div><b>Todo es abonable</b><span>Lo pagado se descuenta del siguiente plan</span></div></div>
+    </div>
+    <p class="cost-note">Importante: si se abre un proceso concursal, la ley prevé costos propios del proceso, como la remuneración del interventor o administrador concursal, que se paga con cargo a la masa según el arancel de la Corte Suprema de Justicia (art. 26.5). Se los explicamos con números antes de que tome cualquier decisión.</p>
+  </div>
+</section>
+
+<!-- ===================== AGENDA ===================== -->
+<section class="dark" id="agenda">
+  <div class="wrap agenda-layout">
+    <div>
+      <h2>Conozca sus opciones con una especialista</h2>
+      <p class="lead" style="margin-top:14px">En la evaluación revisamos sus números y documentos, le decimos con honestidad si un proceso concursal tiene sentido en su caso y qué alternativas tiene si no.</p>
+      <ul class="agenda-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Atención por videollamada para todo el país o presencial</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Si ya hizo el test, su diagnóstico llega con usted a la cita</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 7"/></svg><span>Plan de trabajo y costos por escrito antes de iniciar</span></li>
+      </ul>
+    </div>
+    <form class="form-card" id="bookForm" novalidate>
+      <h3>Agendar evaluación</h3>
+      <div class="field"><label for="bName">Nombre completo</label><input id="bName" autocomplete="name"></div>
+      <div class="two">
+        <div class="field"><label for="bPhone">WhatsApp</label><input id="bPhone" type="tel" inputmode="tel" placeholder="8888 8888" autocomplete="tel"></div>
+        <div class="field"><label for="bType">Usted es</label><select id="bType"><option>Persona asalariada</option><option>Trabajador independiente o profesional</option><option>Comerciante</option><option>Empresa</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="bDate">Fecha preferida</label><input id="bDate" type="date"></div>
+        <div class="field"><label for="bTime">Hora</label><select id="bTime"><option>8:00 a. m.</option><option>9:30 a. m.</option><option>11:00 a. m.</option><option>1:30 p. m.</option><option>3:00 p. m.</option><option>4:30 p. m.</option></select></div>
+      </div>
+      <fieldset class="field"><legend>Modalidad</legend>
+        <div class="mode"><label><input type="radio" name="mode" value="Videollamada" checked> Videollamada</label><label><input type="radio" name="mode" value="Presencial"> Presencial</label></div>
+      </fieldset>
+      <p class="err" id="bErr" role="alert"></p>
+      <button class="btn btn-gold btn-block" type="submit">Solicitar mi evaluación</button>
+      <p class="hint" id="bHint"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== ALIADOS ===================== -->
+<section id="aliados">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Programa de aliados: crezca con nosotros</h2>
+      <p class="lead">Buscamos asesores comerciales independientes, referidores y aliados estratégicos en todo el país. Usted conecta a las personas con la ayuda que necesitan; el análisis y la atención legal los hace el equipo de la Licenciada.</p>
+    </div>
+    <div class="allies-grid" id="allies"></div>
+    <div class="ally-tools">
+      <div class="earn">
+        <h3>Calcule sus ingresos estimados</h3>
+        <label for="eRef">Clientes referidos que contratan al mes <b id="eRefV">4</b></label>
+        <input type="range" id="eRef" min="1" max="30" value="4">
+        <label for="eTicket">Honorario promedio por cliente <b id="eTicketV"></b></label>
+        <input type="range" id="eTicket" min="50000" max="1500000" step="25000" value="350000">
+        <label for="eType">Tipo de aliado <b id="eTypeV"></b></label>
+        <input type="range" id="eType" min="0" max="2" step="1" value="1">
+        <div><span class="hint">Comisión estimada al mes</span><div class="big" id="eTotal">₡0</div></div>
+        <p class="hint">Estimación referencial. Las comisiones se pagan sobre honorarios efectivamente cobrados y según el contrato de aliado.</p>
+      </div>
+      <form class="form-card" id="allyForm" novalidate style="border:1px solid var(--line)">
+        <h3>Quiero ser aliado</h3>
+        <div class="field"><label for="aName">Nombre completo</label><input id="aName" autocomplete="name"></div>
+        <div class="two">
+          <div class="field"><label for="aPhone">WhatsApp</label><input id="aPhone" type="tel" inputmode="tel" placeholder="8888 8888"></div>
+          <div class="field"><label for="aMail">Correo</label><input id="aMail" type="email" autocomplete="email"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="aType">Tipo de aliado</label><select id="aType"></select></div>
+          <div class="field"><label for="aProv">Provincia</label><select id="aProv"></select></div>
+        </div>
+        <div class="field"><label for="aJob">Profesión o actividad</label><input id="aJob" placeholder="Ej.: contador, asesor financiero, vendedor"></div>
+        <label class="check"><input type="checkbox" id="aOk"> Entiendo que como aliado no brindo asesoría legal y que las condiciones se rigen por un contrato.</label>
+        <p class="err" id="aErr" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Enviar mi solicitud</button>
+        <div class="ref-box" id="refBox">
+          <b>Su enlace de referido provisional</b>
+          <code id="refLink"></code>
+          <div class="cta-actions"><button type="button" class="btn btn-ghost" id="refCopy">Copiar enlace</button><a class="btn btn-wa" id="refShare" target="_blank" rel="noopener">Compartir por WhatsApp</a></div>
+          <span class="hint">Se activa cuando el equipo apruebe su solicitud y firme el contrato de aliado.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="preguntas" style="background:var(--white);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px">Preguntas frecuentes sobre la Ley Concursal</h2>
+    <div class="faq-list" id="faq"></div>
+    <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px">
+      <a href="#evaluador" class="btn btn-primary">Hacer mi test gratis</a>
+      <a href="#" class="btn btn-wa" data-wa="Hola, tengo una consulta sobre la Ley Concursal.">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4 data-cfg="name">Lic. Rocío Córdoba</h4>
+      <p>Especialista en procesos concursales bajo la Ley N.º 9957. Atención a personas, profesionales, comerciantes y empresas en todo Costa Rica.</p>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <ul><li><a href="#ley">La ley explicada</a></li><li><a href="#evaluador">Test financiero</a></li><li><a href="#planes">Planes</a></li><li><a href="#aliados">Programa de aliados</a></li><li><a href="#panel">Acceso del equipo</a></li></ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul><li><a href="#" data-wa="Hola, quisiera información sobre la Ley Concursal.">WhatsApp</a></li><li><a href="#" data-cfg-href="tiktok" target="_blank" rel="noopener">TikTok @servicioslegalescr</a></li><li><a href="#" data-cfg-href="mainSite">Servicios Legales CR</a></li></ul>
+    </div>
+    <p class="legal">El test financiero y los contenidos de esta plataforma son orientativos y no constituyen asesoría legal ni determinan la elegibilidad para un proceso concursal, que corresponde a un profesional autorizado y, en último término, al Juzgado Concursal. Un proceso concursal no elimina las deudas automáticamente. Carné del Colegio de Abogados y Abogadas de Costa Rica: <span data-cfg="carne">00000</span>.</p>
+  </div>
+</footer>
+</div>
+
+<!-- Barra móvil -->
+<nav class="mbar" aria-label="Accesos rápidos">
+  <a href="#ley"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>La ley</a>
+  <a href="#evaluador" class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Test gratis</a>
+  <a href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
+</nav>
+
+<!-- Panel administrativo -->
+<div id="panelView" aria-live="polite"></div>
+
+<!-- Pago -->
+<dialog id="payDlg" aria-labelledby="payTitle">
+  <div class="dlg">
+    <button class="x" id="payClose" aria-label="Cerrar">×</button>
+    <h3 id="payTitle"></h3>
+    <p class="hint" id="payDesc"></p>
+    <div class="pay-opts" id="payOpts"></div>
+    <div class="sinpe" id="paySinpe"></div>
+    <a href="#" class="btn btn-wa" id="payWa" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  </div>
+</dialog>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — edite aquí
+   ========================================================= */
+const CONFIG = {
+  name: "Lic. Rocío Córdoba",
+  initials: "RC",
+  brandSub: "Lic. Rocío Córdoba",
+  carne: "00000",
+  whatsapp: "50688888888",
+  sinpe: "8888-8888",
+  sinpeName: "Nombre del titular",
+  tiktok: "https://www.tiktok.com/@servicioslegalescr",
+  mainSite: "plataforma-cobros-judiciales.html",
+  photo: "foto-licenciada.jpg",
+  paymentLink: "",            // enlace de pago con tarjeta (Tilopay, Onvo, PayPal…). Vacío = se coordina por WhatsApp
+  apiEndpoint: "",            // URL del Web App de Apps Script (Code-concursal.gs). Vacío = modo demostración
+  // Segmentación por monto de deuda (filtro de prospectos)
+  segmentos: [
+    {id:"S1", max:3000000,  nombre:"Hasta ₡3 millones"},
+    {id:"S2", max:15000000, nombre:"₡3 a ₡15 millones"},
+    {id:"S3", max:50000000, nombre:"₡15 a ₡50 millones"},
+    {id:"S4", max:Infinity, nombre:"Más de ₡50 millones"}
+  ],
+  // Comisiones referenciales — validar contrato y normas deontológicas antes de publicar
+  aliados: [
+    {id:"referidor", nombre:"Referidor", pct:0.08, d:"Recomienda personas de su círculo y comparte su enlace. Sin metas ni horarios."},
+    {id:"asesor", nombre:"Asesor comercial independiente", pct:0.12, d:"Da seguimiento comercial a prospectos, explica los planes y acompaña hasta la contratación."},
+    {id:"estrategico", nombre:"Aliado estratégico", pct:0.15, d:"Contadores, asesores financieros, cámaras y organizaciones con flujo constante de casos."}
+  ],
+  // Precios referenciales — validar con la Licenciada
+  planes: [
+    {id:"orientacion", t:"Revisión de su diagnóstico", for:"Una persona del equipo revisa su test y le explica sus opciones por WhatsApp.", price:0, unit:"gratis", f:["Disponible al completar el test","Respuesta en 48 horas hábiles","Sin compromiso"], cta:"Solicitar revisión gratis"},
+    {id:"evaluacion", t:"Evaluación con especialista", for:"Análisis de sus números y documentos para decidir el mejor camino.", price:19900, unit:"pago único", alt:"100% abonable a cualquier plan", f:["Videollamada de 45 minutos","Revisión de deudas, cobros y embargos","Recomendación por escrito","Se abona completa si continúa"], cta:"Reservar evaluación", rib:"Para empezar"},
+    {id:"acompanamiento", t:"Acompañamiento concursal", for:"Preparación y seguimiento de su proceso o de la alternativa que mejor le convenga.", price:35000, unit:"al mes", alt:"Cuotas sin intereses, o 10% de descuento de contado", f:["Estrategia y preparación de la solicitud","Inventario de deudas y documentos","Acompañamiento ante acreedores y el juzgado","Seguimiento mensual del caso"], cta:"Quiero este plan", star:true, rib:"El más elegido"},
+    {id:"empresa", t:"Empresas y comerciantes", for:"Para negocios que necesitan reorganizarse con sus acreedores.", price:null, unit:"a la medida", alt:"Plan de pagos según el tamaño del caso", f:["Diagnóstico financiero y legal","Propuesta de acuerdo con acreedores","Coordinación con su contador","Atención directa de la Licenciada"], cta:"Solicitar propuesta"}
+  ]
+};
+
+/* =========================================================
+   CONTENIDO LEGAL — Ley N.º 9957 (verificar con la Licenciada)
+   ========================================================= */
+const WHO = [
+  {t:"Personas asalariadas",d:"Cuando el salario ya no alcanza para los gastos básicos y las cuotas, y los cobros se acumulan.",i:'<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/>'},
+  {t:"Independientes y profesionales",d:"Ingresos variables, deudas personales y del trabajo mezcladas, y meses difíciles que se volvieron permanentes.",i:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'},
+  {t:"Comerciantes",d:"Proveedores, préstamos y tarjetas del negocio que ya no se pueden cubrir con las ventas.",i:'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/>'},
+  {t:"Empresas",d:"Sociedades con varios acreedores que necesitan reorganizarse para seguir operando o cerrar de forma ordenada.",i:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/>'}
+];
+const TIMELINE = [
+  ["Solicitud","Usted (o un acreedor) presenta la solicitud ante el Juzgado Concursal con el detalle de sus deudas, bienes y acreedores.","Art. 12"],
+  ["Apertura","Si se cumplen los requisitos, el juzgado abre el proceso y se publica para que los acreedores se presenten.","Arts. 14 y 15"],
+  ["Protección y orden","Se suspenden los cobros y ejecuciones sobre sus bienes y se detienen los intereses. Usted normalmente conserva la administración, supervisada por un interventor.","Arts. 17, 18, 19 y 23"],
+  ["Propuesta","Se presenta una propuesta de acuerdo a los acreedores: plazos, rebajas o una forma de pago realista.","Art. 13"],
+  ["Acuerdo o liquidación","Si se aprueba y el juzgado lo homologa, el acuerdo obliga a todos los acreedores del concurso. Si no hay acuerdo viable, se liquidan ordenadamente los bienes.","Arts. 13 y 25"]
+];
+const EFFECTS = [
+  ["Se suspenden los cobros y ejecuciones","Los cobros judiciales y ejecuciones anteriores se suspenden en cuanto persigan sus bienes, con algunas excepciones.","Art. 18.2"],
+  ["No se decretan nuevos embargos","Después de la apertura, solo pueden decretarse nuevos embargos en procesos laborales o alimentarios.","Art. 18.3"],
+  ["Se detienen los intereses","Se suspende el cobro de intereses sobre las deudas del concurso, y las cláusulas penales y multas dejan de ser exigibles.","Arts. 19.2 y 19.6"],
+  ["Usted sigue administrando, con control","La persona concursada conserva la administración de sus bienes, pero ciertos actos requieren la intervención del interventor.","Arts. 17.2 y 23"],
+  ["Su manutención está considerada","Si sus bienes inembargables e ingresos no alcanzan para su manutención y la de su familia dependiente, puede recibir alimentos a cargo de la masa.","Art. 17.7"]
+];
+const MYTHS = [
+  {q:"¿El proceso borra mis deudas?",a:"No automáticamente. Ordena el pago conforme a la ley, mediante un acuerdo con los acreedores o la liquidación de bienes.",ok:false},
+  {q:"¿Cualquier persona endeudada puede acogerse?",a:"No. Hay que demostrar una crisis patrimonial general y no transitoria, y tener varias obligaciones con distintos acreedores.",ok:false,ref:"Arts. 5.1 y 14.5"},
+  {q:"¿Existe un proceso más simple para personas?",a:"Sí. El pequeño concurso aplica a personas físicas no empresarias y a empresarios con no más de diez trabajadores ni más de diez acreedores.",ok:true,ref:"Art. 61"}
+];
+const FAQ = [
+  ["¿Qué es la Ley Concursal?","Es la Ley N.º 9957, vigente desde el 1 de diciembre de 2021. Unificó en un solo proceso concursal la quiebra, la insolvencia y otros procesos anteriores, para ordenar las situaciones de crisis patrimonial de personas y empresas.","Ley 9957, art. 2"],
+  ["¿Cuándo se considera que una persona está en situación concursal?","Cuando tiene una crisis patrimonial general y no transitoria que le impide pagar sus obligaciones en dinero, o cuando esa situación es inminente. La ley presume esa situación, por ejemplo, si se dejaron de pagar dos o más obligaciones vencidas con acreedores distintos.","Arts. 5.1 y 5.2"],
+  ["¿Necesito tener varios acreedores?","Sí. La ley exige pluralidad de obligaciones con distintos acreedores. Con un solo acreedor, la vía suele ser otra: negociación, readecuación o defensa en el cobro.","Art. 14.5"],
+  ["¿Qué pasa con los embargos que ya tengo?","Al abrirse el proceso se suspenden los cobros y ejecuciones que persigan sus bienes, con excepciones como algunos remates ya notificados. Los embargos por pensión alimentaria y laborales siguen sus propias reglas.","Arts. 18.2 y 18.3"],
+  ["¿Pierdo el control de mis bienes?","Por lo general no: en muchos casos la persona conserva la administración, supervisada por un interventor. En otros, el juzgado nombra un administrador. Depende de cada caso.","Arts. 17.2, 23 y 24"],
+  ["¿Cuánto cuesta el proceso además de los honorarios?","El interventor o administrador concursal tiene derecho a una remuneración que se paga con cargo a la masa, según el arancel que fija la Corte Suprema de Justicia. Se lo explicamos con números antes de decidir.","Art. 26.5"],
+  ["¿Qué pasa con mis fiadores y garantías?","Las garantías (hipotecas, prendas) y la situación de los fiadores tienen reglas particulares dentro del proceso. Es uno de los puntos que revisamos con más cuidado antes de recomendarle cualquier camino.",""],
+  ["¿El test gratuito me dice si califico?","No. El test calcula indicadores orientativos y le muestra señales que un especialista revisaría. La elegibilidad la determina un profesional autorizado y, en último término, el Juzgado Concursal.",""]
+];
+const CANTONES = {
+  "San José":["San José","Escazú","Desamparados","Puriscal","Tarrazú","Aserrí","Mora","Goicoechea","Santa Ana","Alajuelita","Vázquez de Coronado","Acosta","Tibás","Moravia","Montes de Oca","Turrubares","Dota","Curridabat","Pérez Zeledón","León Cortés Castro"],
+  "Alajuela":["Alajuela","San Ramón","Grecia","San Mateo","Atenas","Naranjo","Palmares","Poás","Orotina","San Carlos","Zarcero","Sarchí","Upala","Los Chiles","Guatuso","Río Cuarto"],
+  "Cartago":["Cartago","Paraíso","La Unión","Jiménez","Turrialba","Alvarado","Oreamuno","El Guarco"],
+  "Heredia":["Heredia","Barva","Santo Domingo","Santa Bárbara","San Rafael","San Isidro","Belén","Flores","San Pablo","Sarapiquí"],
+  "Guanacaste":["Liberia","Nicoya","Santa Cruz","Bagaces","Carrillo","Cañas","Abangares","Tilarán","Nandayure","La Cruz","Hojancha"],
+  "Puntarenas":["Puntarenas","Esparza","Buenos Aires","Montes de Oro","Osa","Quepos","Golfito","Coto Brus","Parrita","Corredores","Garabito","Monteverde","Puerto Jiménez"],
+  "Limón":["Limón","Pococí","Siquirres","Talamanca","Matina","Guácimo"]
+};
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>"₡"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const fmtM=n=>Math.abs(n)>=1e6?"₡"+(n/1e6).toFixed(1).replace(".",",")+" M":fmt(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink=m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>';
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600);}
+function postApi(p){if(!CONFIG.apiEndpoint)return Promise.resolve(null);return fetch(CONFIG.apiEndpoint,{method:"POST",body:JSON.stringify(p)}).then(r=>r.json()).catch(()=>null);}
+const REF=(()=>{try{const u=new URLSearchParams(location.search).get("ref");if(u)localStorage.setItem("ref",u);return u||localStorage.getItem("ref")||"";}catch(e){return "";}})();
+
+/* Datos de configuración en la página */
+$$("[data-cfg]").forEach(el=>{if(CONFIG[el.dataset.cfg])el.textContent=CONFIG[el.dataset.cfg];});
+$$("[data-cfg-href]").forEach(el=>el.href=CONFIG[el.dataset.cfgHref]);
+$$("[data-wa]").forEach(el=>{el.href=waLink(el.dataset.wa);el.target="_blank";el.rel="noopener";});
+$$(".lawyer-photo").forEach(img=>{const box=img.closest(".photo-card");img.alt="Foto de "+CONFIG.name;if(!CONFIG.photo){img.remove();return;}img.onload=()=>box.classList.add("has-photo");img.onerror=()=>img.remove();img.src=CONFIG.photo;});
+
+/* Contenido */
+$("#whoList").innerHTML=WHO.map(w=>`<article class="who-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${w.i}</svg></span><h3>${w.t}</h3><p>${w.d}</p></article>`).join("");
+$("#timeline").insertAdjacentHTML("beforeend",TIMELINE.map(([t,d,r])=>`<li><h3>${t}</h3><p>${d}</p><span class="ref">${r}</span></li>`).join(""));
+$("#effects").innerHTML=EFFECTS.map(([t,d,r])=>`<div class="effect"><b>${t}</b><p>${d}</p><span class="ref">Ley 9957, ${r.toLowerCase()}</span></div>`).join("");
+$("#myths").innerHTML=MYTHS.map(m=>`<div class="myth"><span class="tag ${m.ok?"ok":""}">${m.ok?"Cierto":"Mito"}</span><p class="q">${m.q}</p><p class="a">${m.a}</p>${m.ref?`<span class="ref">Ley 9957, ${m.ref.toLowerCase()}</span>`:""}</div>`).join("");
+$("#faq").innerHTML=FAQ.map(([q,a,r])=>`<details class="faq"><summary>${q}</summary><p>${a}${r?`<span class="ref">${r}</span>`:""}</p></details>`).join("");
+$("#plans").innerHTML=CONFIG.planes.map(p=>`<article class="plan ${p.star?"star":""}">${p.rib?`<span class="ribbon">${p.rib}</span>`:""}<h3>${p.t}</h3><p class="for">${p.for}</p>
+  <div class="price">${p.price===null?"A la medida":p.price===0?"Gratis":fmt(p.price)} ${p.price?`<small>${p.unit}</small>`:""}</div>${p.alt?`<p class="price-alt">${p.alt}</p>`:""}
+  <ul>${p.f.map(x=>`<li>${CHECK}<span>${x}</span></li>`).join("")}</ul>
+  <button class="btn ${p.star?"btn-gold":p.price===0?"btn-ghost":"btn-primary"} btn-block" data-plan="${p.id}">${p.cta}</button></article>`).join("");
+$("#allies").innerHTML=CONFIG.aliados.map(a=>`<article class="ally"><h3>${a.nombre}</h3><div class="pct">${Math.round(a.pct*100)}% <small>de los honorarios cobrados</small></div><p>${a.d}</p></article>`).join("");
+$("#aType").innerHTML=CONFIG.aliados.map(a=>`<option value="${a.id}">${a.nombre}</option>`).join("");
+$("#aProv").innerHTML=Object.keys(CANTONES).map(p=>`<option>${p}</option>`).join("");
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);$("#bDate").min=tomorrow.toISOString().split("T")[0];
+
+/* Menú */
+const burger=$("#burger"),drawer=$("#drawer");
+function setDrawer(o){drawer.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);}
+burger.onclick=()=>setDrawer(!drawer.classList.contains("open"));
+drawer.addEventListener("click",e=>{if(e.target.closest("a"))setDrawer(false);});
+
+/* =========================================================
+   EVALUADOR FINANCIERO
+   ========================================================= */
+const Q=[
+  {g:"Perfil",id:"persona",title:"¿El test es para una persona o para una empresa?",opts:[["fisica","Persona física","Asalariada, independiente, profesional o comerciante"],["juridica","Persona jurídica","Sociedad o empresa"]]},
+  {g:"Perfil",id:"ubicacion",type:"place",title:"¿Dónde vive o tiene su domicilio?"},
+  {g:"Perfil",id:"laboral",title:"¿Cuál es su situación laboral actual?",opts:a=>a.persona==="juridica"
+    ?[["operando","La empresa sigue operando"],["reducida","Opera con ventas muy reducidas"],["paralizada","Está paralizada temporalmente"]]
+    :[["asalariado","Asalariado"],["independiente","Trabajador independiente o profesional liberal"],["comerciante","Comerciante con negocio propio"],["pensionado","Pensionado"],["desempleado","Sin trabajo actualmente"]]},
+  {g:"Perfil",id:"trabajadores",show:a=>a.persona==="juridica"||a.laboral==="comerciante",type:"stepper",min:0,max:200,title:"¿Cuántas personas trabajan en el negocio?",help:"Este dato ayuda a ubicar el tipo de proceso que un profesional analizaría."},
+  {g:"Números",id:"ingresos",type:"money",title:a=>a.persona==="juridica"?"¿Cuánto ingresa la empresa al mes, en promedio?":"¿Cuánto recibe al mes, en promedio?",help:"Ingreso neto: lo que le queda después de cargas sociales e impuestos.",quick:[300000,500000,800000,1200000,2000000]},
+  {g:"Números",id:"gastos",type:"money",title:"¿Cuánto gasta al mes en lo esencial?",help:a=>a.persona==="juridica"?"Planilla, alquiler, servicios e insumos indispensables para operar. Sin contar cuotas de deudas.":"Vivienda, comida, servicios, transporte, salud y educación. Sin contar cuotas de deudas.",quick:[200000,350000,500000,750000,1000000]},
+  {g:"Deudas",id:"deuda",type:"money",title:"¿Cuánto debe en total, aproximadamente?",help:"Sume todas las deudas: saldos de tarjetas, préstamos, créditos de comercio y cualquier otra.",quick:[2000000,5000000,10000000,25000000,60000000]},
+  {g:"Deudas",id:"acreedores",type:"stepper",min:1,max:60,def:3,title:"¿A cuántos acreedores distintos les debe?",help:"Cada banco, financiera, tienda o persona cuenta como un acreedor."},
+  {g:"Deudas",id:"cuotas",type:"money",title:"¿Cuánto suman las cuotas mensuales que debería pagar?",help:"Lo que le cobran al mes entre todas las deudas, las pague o no.",quick:[100000,250000,400000,600000,1000000]},
+  {g:"Deudas",id:"tipos",multi:true,title:"¿Qué tipos de deuda tiene?",help:"Marque todas las que apliquen.",opts:[["tarjetas","Tarjetas de crédito"],["personal","Préstamos personales"],["hipoteca","Crédito hipotecario"],["prendario","Crédito de vehículo (prendario)"],["comercio","Tiendas o financieras"],["tributaria","Hacienda, CCSS o municipalidad"],["proveedores","Proveedores del negocio"],["pension","Pensión alimentaria"],["otras","Otras"]]},
+  {g:"Situación legal",id:"mora",title:"¿Cómo está con los pagos?",opts:[["aldia","Al día, pero ya no me alcanza"],["1-30","Atrasado hasta 30 días"],["31-90","Atrasado entre 31 y 90 días"],[">90","Atrasado más de 90 días"],["varias","Varias deudas atrasadas con distintos acreedores"]]},
+  {g:"Situación legal",id:"cobros",title:"¿Tiene cobros judiciales activos?",opts:[["0","No"],["1","Sí, uno"],["2-3","Sí, entre dos y tres"],["4+","Sí, cuatro o más"],["nose","No estoy seguro"]]},
+  {g:"Situación legal",id:"embargos",multi:true,title:"¿Tiene embargos?",opts:[["salario","Sobre el salario o ingresos"],["cuentas","Sobre cuentas bancarias"],["bienes","Sobre vehículo o propiedad"],["ninguno","No tengo embargos"]]},
+  {g:"Patrimonio",id:"bienes",multi:true,title:a=>a.persona==="juridica"?"¿Qué bienes tiene registrados la empresa?":"¿Qué bienes tiene registrados a su nombre?",opts:[["vivienda","Vivienda"],["lote","Lote o finca"],["vehiculo","Vehículo"],["acciones","Acciones o participación en empresas"],["equipo","Maquinaria o equipo"],["ninguno","Ninguno"]]},
+  {g:"Patrimonio",id:"garantias",multi:true,title:"¿Hay garantías o fiadores de por medio?",opts:[["hipoteca","Deudas con hipoteca"],["prenda","Deudas con prenda"],["fiadores","Tengo fiadores en mis deudas"],["soyfiador","Soy fiador de otras personas"],["ninguno","Ninguno"]]},
+  {g:"Resultado",id:"contacto",type:"contact",title:"¿A nombre de quién preparamos su diagnóstico?",help:"Le mostramos el resultado aquí mismo. Un especialista puede revisarlo con usted sin costo."}
+];
+let A={},step=0,dir="",locked=false;
+const vis=()=>Q.filter(q=>!q.show||q.show(A));
+const val=(x)=>typeof x==="function"?x(A):x;
+const num=s=>parseInt(String(s||"").replace(/\D/g,""))||0;
+const dots=n=>n?n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."):"";
+
+function renderQ(){
+  const qs=vis(),q=qs[step],wz=$("#wizard");
+  wz.classList.remove("fwd","back");if(dir){void wz.offsetWidth;wz.classList.add(dir);}locked=false;
+  if(!q)return renderDiag();
+  const pct=Math.round(step/qs.length*100);let body="",needNext=true;
+  if(q.type==="money"){
+    body=`<div class="field"><label class="sr" for="qIn">Monto</label><div class="money"><span>₡</span><input id="qIn" inputmode="numeric" placeholder="0" value="${dots(A[q.id])}"></div></div>
+    <div class="quick">${(q.quick||[]).map(v=>`<button type="button" data-q="${v}">${fmtM(v)}</button>`).join("")}</div>`;
+  }else if(q.type==="stepper"){
+    const v=A[q.id]??q.def??q.min;A[q.id]=v;
+    body=`<div class="stepper"><button type="button" data-st="-1" aria-label="Menos">−</button><output id="qOut" aria-live="polite">${v}</output><button type="button" data-st="1" aria-label="Más">+</button></div>`;
+  }else if(q.type==="place"){
+    const p=A.provincia||"San José";
+    body=`<div class="two"><div class="field"><label for="qProv">Provincia</label><select id="qProv">${Object.keys(CANTONES).map(x=>`<option ${x===p?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div class="field"><label for="qCant">Cantón</label><select id="qCant"></select></div></div>`;
+  }else if(q.type==="contact"){
+    body=`<div style="display:grid;gap:14px"><div class="field"><label for="gName">Nombre</label><input id="gName" autocomplete="given-name" value="${esc(A.nombre)}"></div>
+      <div class="two"><div class="field"><label for="gPhone">WhatsApp</label><input id="gPhone" type="tel" inputmode="tel" placeholder="8888 8888" value="${esc(A.tel)}"></div>
+      <div class="field"><label for="gMail">Correo (opcional)</label><input id="gMail" type="email" autocomplete="email" value="${esc(A.mail)}"></div></div>
+      <label class="check"><input type="checkbox" id="gOk" ${A.ok?"checked":""}> Acepto que el equipo de ${esc(CONFIG.name)} me contacte sobre mi caso y que mis datos se traten de forma confidencial.</label>
+      <p class="err" id="gErr" role="alert"></p></div>`;
+  }else{
+    const sel=q.multi?(A[q.id]||[]):[A[q.id]];needNext=!!q.multi;
+    const o=val(q.opts);
+    body=`<div class="opts ${o.length>6?"cols":""}">${o.map(([v,l,s])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${sel.includes(v)}">${q.multi?'<span class="box"></span>':''}<span>${l}${s?`<small>${s}</small>`:""}</span></button>`).join("")}</div>`;
+  }
+  wz.innerHTML=`<div class="wz-top"><span class="wz-group">${q.g}</span><span>Paso ${step+1} de ${qs.length}</span></div>
+   <div class="progress"><span style="width:${pct}%"></span></div>
+   <h3 class="q-title" id="qTitle" tabindex="-1">${val(q.title)}</h3>${q.help?`<p class="q-help">${val(q.help)}</p>`:""}
+   ${body}
+   <div class="wz-nav">${step>0?'<button type="button" class="linkbtn" id="wzBack">Volver</button>':"<span></span>"}${needNext?`<button type="button" class="btn btn-primary" id="wzNext">${q.type==="contact"?"Ver mi diagnóstico":"Continuar"}</button>`:""}</div>`;
+
+  wz.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(q.multi){let arr=A[q.id]||[];if(v==="ninguno")arr=arr.includes(v)?[]:[v];else{arr=arr.filter(x=>x!=="ninguno");arr=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];}A[q.id]=arr;b.setAttribute("aria-pressed",arr.includes(v));wz.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",arr.includes(o.dataset.v)));}
+    else{if(locked)return;locked=true;A[q.id]=v;wz.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));b.classList.add("pop");setTimeout(next,260);}
+  });
+  const qi=$("#qIn");
+  if(qi){qi.oninput=()=>{const v=num(qi.value);qi.value=dots(v);};wz.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{qi.value=dots(+b.dataset.q);qi.focus();});qi.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#wzNext").click();}};}
+  wz.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{A[q.id]=clamp((A[q.id]||0)+ +b.dataset.st,q.min,q.max);$("#qOut").textContent=A[q.id];});
+  if(q.type==="place"){const fill=()=>{const p=$("#qProv").value;$("#qCant").innerHTML=CANTONES[p].map(c=>`<option ${c===A.canton?"selected":""}>${c}</option>`).join("");};$("#qProv").onchange=()=>{A.canton="";fill();};fill();}
+  const nb=$("#wzNext");
+  if(nb)nb.onclick=()=>{
+    if(q.type==="money"){const v=num(qi.value);if(q.id==="ingresos"&&!v){toast("Escriba su ingreso mensual aproximado");return;}if(q.id==="deuda"&&!v){toast("Escriba el total aproximado de sus deudas");return;}A[q.id]=v;}
+    if(q.type==="place"){A.provincia=$("#qProv").value;A.canton=$("#qCant").value;}
+    if(q.multi&&!(A[q.id]||[]).length){toast("Marque al menos una opción");return;}
+    if(q.type==="contact"){
+      const n=$("#gName").value.trim(),t=$("#gPhone").value;
+      if(!n||num(t).toString().length<8){$("#gErr").textContent="Escriba su nombre y un WhatsApp de 8 dígitos.";return;}
+      if(!$("#gOk").checked){$("#gErr").textContent="Marque la casilla para continuar.";return;}
+      A.nombre=n;A.tel=t;A.mail=$("#gMail").value.trim();A.ok=true;
+      nb.classList.add("loading");
+      const d=compute();
+      postApi({action:"lead",source:"evaluador",ref:REF,nombre:n,whatsapp:t,correo:A.mail,provincia:A.provincia,canton:A.canton,segmento:d.seg.id,prioridad:d.prioridad.label,presion:d.presion,respuestas:A,indicadores:d.ind});
+      setTimeout(next,900);return;
+    }
+    next();
+  };
+  const bb=$("#wzBack");if(bb)bb.onclick=()=>{dir="back";step--;renderQ();};
+  if(dir)$("#qTitle").focus({preventScroll:true});
+}
+function next(){dir="fwd";step++;renderQ();}
+
+/* Cálculo de indicadores orientativos */
+function compute(){
+  const I=A.ingresos||0,G=A.gastos||0,D=A.deuda||0,C=A.cuotas||0,N=A.acreedores||1;
+  const capacidad=I-G, disponible=I-G-C;
+  const carga=I?C/I:1, mesesIngreso=I?D/I:Infinity, dti=I?D/(I*12):Infinity;
+  const emb=(A.embargos||[]).filter(x=>x!=="ninguno"), cob=A.cobros||"0";
+  let presion=I?((G+C)/I)*70:100;
+  if([">90","varias"].includes(A.mora))presion+=12;else if(A.mora==="31-90")presion+=7;
+  if(["2-3","4+"].includes(cob))presion+=10;else if(cob==="1")presion+=5;
+  if(emb.length)presion+=8;
+  presion=Math.round(clamp(presion,0,100));
+  const nivel=presion>=70?{k:"alta",label:"Alta"}:presion>=40?{k:"media",label:"Media"}:{k:"baja",label:"Baja"};
+  let pr=presion; if(cob==="4+"||emb.length>1)pr+=10; if(D>=15e6)pr+=8; if(N>=4)pr+=5;
+  const prioridad=pr>=80?{k:"alta",label:"Alta"}:pr>=50?{k:"media",label:"Media"}:{k:"baja",label:"Baja"};
+  const seg=CONFIG.segmentos.find(s=>D<=s.max);
+  const ind={ingresos:I,gastos:G,cuotas:C,deuda:D,acreedores:N,capacidad,disponible,carga,mesesIngreso,dti,presion};
+  return {I,G,D,C,N,capacidad,disponible,carga,mesesIngreso,dti,presion,nivel,prioridad,seg,emb,cob,ind};
+}
+
+/* Señales y medidas */
+function analyze(d){
+  const S=[],M=[];const fis=A.persona==="fisica",tipos=A.tipos||[],gar=(A.garantias||[]).filter(x=>x!=="ninguno"),bienes=(A.bienes||[]).filter(x=>x!=="ninguno");
+  if(d.N>=2) S.push(["","Tiene varios acreedores","La ley exige pluralidad de obligaciones con distintos acreedores para abrir un proceso concursal. Usted indicó "+d.N+".","Art. 14.5"]);
+  else S.push(["warn","Un solo acreedor","Con un solo acreedor, el proceso concursal normalmente no es la vía. Hay otras medidas más directas.","Art. 14.5"]);
+  if(A.mora==="varias"||(d.N>=2&&[">90","31-90"].includes(A.mora))) S.push(["gold","Atrasos con distintos acreedores","Dejar de pagar dos o más obligaciones vencidas con acreedores distintos es uno de los supuestos en que la ley presume la situación concursal.","Art. 5.2"]);
+  if(d.disponible<0) S.push(["warn","Su ingreso no cubre gastos y cuotas","Le faltan "+fmt(-d.disponible)+" al mes. Si esta situación no es pasajera, un especialista valoraría si existe una crisis patrimonial general y no transitoria.","Art. 5.1"]);
+  else if(d.carga>0.4) S.push(["gold","Cuotas muy altas para su ingreso","Las cuotas consumen el "+Math.round(d.carga*100)+"% de su ingreso. Aunque hoy alcance, el margen es muy estrecho.",""]);
+  if(d.emb.length||["1","2-3","4+"].includes(d.cob)) S.push(["","Cobros y embargos en curso","Si se abriera un proceso concursal, los cobros y ejecuciones sobre sus bienes se suspenderían y no se podrían decretar nuevos embargos, salvo laborales o alimentarios.","Arts. 18.2 y 18.3"]);
+  if(tipos.includes("pension")) S.push(["gold","Pensión alimentaria","Las obligaciones alimentarias tienen un tratamiento especial: los embargos alimentarios pueden decretarse aun dentro del proceso.","Art. 18.3"]);
+  const pequeno = fis&&A.laboral!=="comerciante" ? true : ((A.trabajadores||0)<=10&&d.N<=10);
+  if(d.N>=2) S.push(["","Tipo de proceso que se analizaría",pequeno?"Por su perfil, si un profesional determina que procede, el caso podría tramitarse como pequeño concurso, un régimen pensado para personas no empresarias y negocios pequeños.":"Por el número de trabajadores o acreedores, el caso se analizaría como un concurso ordinario.","Art. 61"]);
+  if(gar.length) S.push(["gold","Garantías y fiadores","Hipotecas, prendas y fiadores tienen reglas particulares. Es un punto clave que se revisa antes de recomendar cualquier camino.",""]);
+  // Medidas
+  const fit=(hi)=>hi?'<span class="fit hi">Muy recomendada</span>':'<span class="fit">Recomendada</span>';
+  M.push(["Plan de orden financiero","Priorizar pagos, proteger lo esencial y dejar de tomar deuda nueva para cubrir deuda vieja.",d.disponible<0||d.carga>0.4]);
+  if(d.N>=1&&d.capacidad>0) M.push(["Negociación y readecuación con acreedores","Proponer plazos y cuotas que sí pueda pagar, antes de llegar a un proceso judicial.",d.N<=3&&d.disponible>=-d.I*0.15]);
+  if(d.emb.length||["1","2-3","4+","nose"].includes(d.cob)) M.push(["Defensa en cobros judiciales y embargos","Revisar plazos, montos, prescripción y límites de embargo de cada cobro.",["2-3","4+"].includes(d.cob)||d.emb.length>0]);
+  if(d.N>=2&&(d.disponible<0||d.nivel.k==="alta")) M.push(["Evaluación para proceso concursal (Ley 9957)","Analizar con una especialista si su caso cumple los requisitos y si el proceso le conviene frente a las alternativas.",true]);
+  if(gar.length||bienes.includes("vivienda")) M.push(["Revisión de garantías, bienes y fiadores","Entender qué pasa con su vivienda, vehículo o fiadores en cada alternativa.",gar.includes("hipoteca")||gar.includes("fiadores")]);
+  if(!fis||A.laboral==="comerciante") M.push(["Reorganización del negocio","Propuesta de acuerdo con acreedores para que el negocio siga operando, o un cierre ordenado si no es viable.",true]);
+  return {S,M:M.map(([t,d,h])=>({t,d,h,fit:fit(h)}))};
+}
+
+/* Gráficos */
+function stackChart(d){
+  const I=Math.max(d.I,1),parts=[["Gastos esenciales",d.G,"var(--d-gastos)"],["Cuotas de deudas",d.C,"var(--d-cuotas)"]];
+  const disp=d.disponible;if(disp>0)parts.push(["Disponible",disp,"var(--d-disp)"]);
+  const total=d.G+d.C+Math.max(disp,0), over=Math.max(0,d.G+d.C-I), base=Math.max(total,I);
+  const segs=parts.map(([l,v,c])=>({l,v,c,w:v/base*100}));
+  const html=`<div class="stack" role="img" aria-label="Distribución del ingreso mensual">${segs.map(s=>`<div class="seg" tabindex="0" style="flex:${s.w} 0 0;background:${s.c}" data-tip="${s.l}: ${fmt(s.v)} (${Math.round(s.v/I*100)}% del ingreso)"></div>`).join("")}${over>0?`<div class="over" style="left:${I/base*100}%" data-tip="Déficit: faltan ${fmt(over)} al mes"></div>`:""}</div>
+    <div class="seg-labels">${segs.map(s=>`<span style="flex:${s.w} 0 0">${s.w>14?Math.round(s.v/I*100)+"%":""}</span>`).join("")}</div>
+    ${over>0?`<div class="scale100"><span style="left:${I/base*100}%">▲ su ingreso</span></div>`:""}`;
+  const leg=`<div class="legend">${parts.map(([l,,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}${over>0?`<span><i style="background:repeating-linear-gradient(45deg,var(--d-deficit) 0 3px,#d4564f 3px 5px)"></i>Déficit: ${fmt(over)}</span>`:""}</div>`;
+  const table=`<details class="table-view"><summary>Ver como tabla</summary><table><tr><th>Concepto</th><th>Monto mensual</th></tr><tr><td>Ingreso</td><td>${fmt(d.I)}</td></tr><tr><td>Gastos esenciales</td><td>${fmt(d.G)}</td></tr><tr><td>Cuotas de deudas</td><td>${fmt(d.C)}</td></tr><tr><td>${disp>=0?"Disponible":"Déficit"}</td><td>${fmt(Math.abs(disp))}</td></tr></table></details>`;
+  return html+leg+table;
+}
+function gauge(p,nivel){
+  const R=110,cx=150,cy=140,a=x=>Math.PI*(1-x/100);
+  const arc=(f,t)=>{const x1=cx+R*Math.cos(a(f)),y1=cy-R*Math.sin(a(f)),x2=cx+R*Math.cos(a(t)),y2=cy-R*Math.sin(a(t));return `M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2}`;};
+  const nx=cx+(R-6)*Math.cos(a(p)),ny=cy-(R-6)*Math.sin(a(p));
+  return `<svg viewBox="0 0 300 175" role="img" aria-label="Presión financiera ${p} de 100, nivel ${nivel.label}">
+    <path d="${arc(0,39.3)}" stroke="#CFE3D8" stroke-width="22" fill="none"/>
+    <path d="${arc(40.7,69.3)}" stroke="#F2E2AE" stroke-width="22" fill="none"/>
+    <path d="${arc(70.7,100)}" stroke="#F1CFCB" stroke-width="22" fill="none"/>
+    <path class="g-val" d="${arc(0,Math.max(p,0.5))}" stroke="${nivel.k==="alta"?"var(--stamp)":nivel.k==="media"?"#9A7300":"var(--toga-2)"}" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="${nx}" cy="${ny}" r="9" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+    <text x="${cx}" y="${cy-18}" text-anchor="middle" class="val">${p}</text>
+    <text x="${cx}" y="${cy+8}" text-anchor="middle" class="cap">de 100</text>
+    <text x="34" y="168" class="cap">Baja</text><text x="266" y="168" text-anchor="end" class="cap">Alta</text>
+  </svg>`;
+}
+
+function renderDiag(){
+  const wz=$("#wizard"),d=compute(),{S,M}=analyze(d);wz.classList.remove("fwd","back");
+  const pctTxt=x=>isFinite(x)?Math.round(x*100)+"%":"—";
+  const today=new Date().toLocaleDateString("es-CR",{day:"numeric",month:"long",year:"numeric"});
+  wz.innerHTML=`<div class="diag" id="diag">
+    <div class="diag-head"><span class="hint">Diagnóstico financiero preliminar · ${today}</span>
+      <h3>${esc(A.nombre)}, este es el panorama de sus finanzas</h3>
+      <div class="meta"><span class="pill ${d.prioridad.k}">Prioridad de atención ${d.prioridad.label.toLowerCase()}</span><span class="pill baja">${d.seg.nombre}</span><span class="pill baja">${esc(A.canton)}, ${esc(A.provincia)}</span></div></div>
+    <div class="kpis">
+      <div class="kpi"><span class="l">Relación deuda-ingresos</span><span class="v">${pctTxt(d.dti)}</span><span class="s">de su ingreso anual · ${isFinite(d.mesesIngreso)?d.mesesIngreso.toFixed(1).replace(".",","):"—"} meses de ingreso</span></div>
+      <div class="kpi ${d.capacidad<0?"neg":""}"><span class="l">Capacidad mensual de pago</span><span class="v">${fmt(d.capacidad)}</span><span class="s">ingreso menos gastos esenciales</span></div>
+      <div class="kpi ${d.disponible<0?"neg":""}"><span class="l">Disponibilidad económica</span><span class="v">${d.disponible<0?"−":""}${fmt(Math.abs(d.disponible))}</span><span class="s">${d.disponible<0?"faltante al mes":"sobrante al mes"} después de cuotas</span></div>
+      <div class="kpi"><span class="l">Carga de cuotas</span><span class="v">${pctTxt(d.carga)}</span><span class="s">del ingreso se va en cuotas</span></div>
+    </div>
+    <div class="chart-card"><h4>¿A dónde va su ingreso cada mes?</h4><p class="sub">Comparado con su ingreso de ${fmt(d.I)}. Pase el dedo o el cursor por cada parte.</p>${stackChart(d)}</div>
+    <div class="chart-card"><h4>Nivel de presión financiera</h4><p class="sub">Índice orientativo de 0 a 100 que combina su carga de gastos y cuotas, atrasos, cobros y embargos.</p>
+      <div class="gauge-wrap"><div class="gauge">${gauge(d.presion,d.nivel)}</div>
+      <div class="gauge-note"><span class="pill ${d.nivel.k}">Presión ${d.nivel.label.toLowerCase()}</span><p style="margin-top:10px">${d.nivel.k==="alta"?"Su situación necesita atención pronto. Cuanto antes se ordene, más opciones tendrá.":d.nivel.k==="media"?"Hay señales de tensión. Es buen momento para actuar antes de que se agraven.":"Su situación es manejable. Con orden y algunas medidas puede evitar que empeore."}</p></div></div></div>
+    <div><h4 style="font-size:1.2rem;margin-bottom:12px">Señales que un especialista revisaría</h4><div class="signals">${S.map(([c,t,x,r])=>`<div class="signal ${c}"><b>${t}</b>${x}${r?`<span class="ref">Ley 9957, ${r.toLowerCase()}</span>`:""}</div>`).join("")}</div></div>
+    <div><h4 style="font-size:1.2rem;margin-bottom:12px">Guía de medidas que puede tomar con nosotros</h4><div class="measures">${M.map(m=>`<div class="measure"><div class="top"><h4>${m.t}</h4>${m.fit}</div><p>${m.d}</p></div>`).join("")}</div></div>
+    <div class="cta-box"><h4>Conozca sus opciones con un especialista</h4><p>${d.prioridad.k==="alta"?"Por su nivel de prioridad, le recomendamos agendar su evaluación esta semana.":"Un especialista puede revisar este diagnóstico con usted y confirmar qué camino le conviene."}</p>
+      <div class="cta-actions"><button class="btn btn-gold" data-plan="evaluacion">Reservar evaluación (${fmt(CONFIG.planes[1].price)})</button><a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(waSummary(d))}">Revisión gratis por WhatsApp</a></div></div>
+    <div class="cta-actions no-print"><button class="btn btn-ghost" id="dPrint" style="color:var(--toga)">Guardar en PDF</button><button class="btn btn-ghost" id="dReset" style="color:var(--toga)">Hacer el test de nuevo</button></div>
+    <p class="disclaimer">Este diagnóstico es orientativo y se basa solo en la información que usted dio. No determina su elegibilidad jurídica para un proceso concursal: esa decisión corresponde a un profesional autorizado y, en último término, al Juzgado Concursal. Un proceso concursal no elimina las deudas automáticamente.</p>
+  </div>`;
+  $("#dPrint").onclick=()=>window.print();
+  $("#dReset").onclick=()=>{A={};step=0;dir="";renderQ();$("#evaluador").scrollIntoView();};
+  $("#evaluador").scrollIntoView();
+  bindTips(wz);
+  if(!REDUCE){const g=wz.querySelector(".g-val");if(g){const L=g.getTotalLength();g.style.strokeDasharray=L;g.style.strokeDashoffset=L;g.getBoundingClientRect();g.style.transition="stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) .3s";g.style.strokeDashoffset=0;}}
+}
+function waSummary(d){return `Hola, soy ${A.nombre}. Hice el test financiero de la Ley Concursal.\nUbicación: ${A.canton}, ${A.provincia}\nDeuda total: ${fmt(d.D)} con ${d.N} acreedores\nIngreso: ${fmt(d.I)} · Cuotas: ${fmt(d.C)}\nPresión financiera: ${d.presion}/100 (${d.nivel.label})\nPrioridad: ${d.prioridad.label}\nQuisiera que un especialista revise mi caso.`;}
+
+/* Tooltips de los gráficos */
+const tip=$("#tip");
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el=>{
+    const show=e=>{tip.textContent=el.dataset.tip;tip.classList.add("show");const r=el.getBoundingClientRect();const x=e&&e.clientX?e.clientX:r.left+r.width/2;tip.style.left=clamp(x-tip.offsetWidth/2,8,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(r.top-tip.offsetHeight-10)+"px";};
+    el.addEventListener("pointermove",show);el.addEventListener("pointerdown",show);el.addEventListener("focus",()=>show());
+    el.addEventListener("pointerleave",()=>tip.classList.remove("show"));el.addEventListener("blur",()=>tip.classList.remove("show"));
+  });
+}
+addEventListener("scroll",()=>tip.classList.remove("show"),{passive:true});
+renderQ();
+
+/* =========================================================
+   PLANES Y PAGO
+   ========================================================= */
+const dlg=$("#payDlg");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-plan]");if(!b)return;
+  const p=CONFIG.planes.find(x=>x.id===b.dataset.plan);
+  if(p.price===0){window.open(waLink(A.nombre?waSummary(compute()):"Hola, quiero la revisión gratuita de mi diagnóstico de la Ley Concursal."),"_blank","noopener");return;}
+  if(p.price===null){$("#bType").value="Empresa";$("#agenda").scrollIntoView();return;}
+  $("#payTitle").textContent=p.t;$("#payDesc").textContent=p.for;
+  const opts=p.id==="acompanamiento"
+    ?[["cuotas",`Cuotas sin intereses de ${fmt(p.price)} al mes`,"La primera cuota al iniciar"],["contado","Pago de contado con 10% de descuento","Le enviamos el monto exacto según su caso"],["abono",`Abonar mi evaluación de ${fmt(CONFIG.planes[1].price)}`,"Si ya la pagó, se descuenta de la primera cuota"]]
+    :[["sinpe",`${fmt(p.price)} por SINPE Móvil`,"Confirmación inmediata"],["tarjeta",`${fmt(p.price)} con tarjeta`,CONFIG.paymentLink?"Enlace de pago seguro":"Le enviamos el enlace por WhatsApp"]];
+  $("#payOpts").innerHTML=opts.map(([v,l,s],i)=>`<label><input type="radio" name="payOpt" value="${v}" ${i===0?"checked":""}><span>${l}<small>${s}</small></span></label>`).join("");
+  $("#paySinpe").innerHTML=`SINPE Móvil: <b>${CONFIG.sinpe}</b> a nombre de ${esc(CONFIG.sinpeName)}. En el detalle escriba su nombre y el plan.`;
+  const upd=()=>{const v=document.querySelector("[name=payOpt]:checked").value;const label=opts.find(o=>o[0]===v)[1];
+    if(v==="tarjeta"&&CONFIG.paymentLink){$("#payWa").href=CONFIG.paymentLink;$("#payWa").textContent="Pagar con tarjeta";}
+    else{$("#payWa").href=waLink(`Hola, quiero el plan "${p.t}" con la opción: ${label}.${A.nombre?" Mi nombre es "+A.nombre+".":""}${REF?" Código de aliado: "+REF:""}`);$("#payWa").textContent="Confirmar por WhatsApp";}};
+  $("#payOpts").onchange=upd;upd();
+  postApi({action:"interes",plan:p.id,nombre:A.nombre||"",whatsapp:A.tel||"",ref:REF});
+  dlg.showModal();
+});
+$("#payClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+$("#bHint").textContent=`Evaluación con especialista: ${fmt(CONFIG.planes[1].price)}, abonable a cualquier plan.`;
+$("#bookForm").addEventListener("submit",e=>{
+  e.preventDefault();const n=$("#bName").value.trim(),p=$("#bPhone").value,dt=$("#bDate").value;
+  if(!n||num(p).toString().length<8||!dt){$("#bErr").textContent="Complete nombre, un WhatsApp de 8 dígitos y la fecha preferida.";return;}
+  $("#bErr").textContent="";const mode=document.querySelector("[name=mode]:checked").value;
+  const data={nombre:n,whatsapp:p,perfil:$("#bType").value,fecha:dt,hora:$("#bTime").value,modalidad:mode,ref:REF};
+  postApi({action:"cita",...data});
+  const d=A.nombre?compute():null;
+  window.open(waLink(`Hola, quiero agendar una evaluación sobre la Ley Concursal con ${CONFIG.name}.\nNombre: ${n}\nPerfil: ${data.perfil}\nFecha: ${dt} a las ${data.hora}\nModalidad: ${mode}${d?`\nYa hice el test: presión ${d.presion}/100, deuda ${fmt(d.D)} con ${d.N} acreedores.`:""}`),"_blank","noopener");
+  toast("Solicitud lista en WhatsApp");
+});
+
+/* =========================================================
+   ALIADOS
+   ========================================================= */
+const eRef=$("#eRef"),eTicket=$("#eTicket"),eType=$("#eType");
+function earn(){const a=CONFIG.aliados[+eType.value];$("#eRefV").textContent=eRef.value;$("#eTicketV").textContent=fmt(+eTicket.value);$("#eTypeV").textContent=`${a.nombre} (${Math.round(a.pct*100)}%)`;$("#eTotal").textContent=fmt(eRef.value*eTicket.value*a.pct);}
+[eRef,eTicket,eType].forEach(x=>x.addEventListener("input",earn));earn();
+$("#allyForm").addEventListener("submit",async e=>{
+  e.preventDefault();const n=$("#aName").value.trim(),p=$("#aPhone").value,m=$("#aMail").value.trim();
+  if(!n||num(p).toString().length<8){$("#aErr").textContent="Escriba su nombre y un WhatsApp de 8 dígitos.";return;}
+  if(!$("#aOk").checked){$("#aErr").textContent="Marque la casilla para continuar.";return;}
+  $("#aErr").textContent="";const btn=e.submitter||$("#allyForm .btn-primary");btn.classList.add("loading");
+  const res=await postApi({action:"aliado",nombre:n,whatsapp:p,correo:m,tipo:$("#aType").value,provincia:$("#aProv").value,actividad:$("#aJob").value.trim(),referidoPor:REF});
+  const code=(res&&res.codigo)||(n.split(" ")[0].normalize("NFD").replace(/[^A-Za-z]/g,"").toUpperCase().slice(0,6)+"-"+Math.random().toString(36).slice(2,6).toUpperCase());
+  const link=location.origin+location.pathname+"?ref="+code;
+  setTimeout(()=>{btn.classList.remove("loading");$("#refLink").textContent=link;$("#refBox").classList.add("show");
+    $("#refShare").href="https://wa.me/?text="+encodeURIComponent("¿Sus deudas ya no le dejan respirar? Haga este test financiero gratuito sobre la Ley Concursal y conozca sus opciones: "+link);
+    toast("Solicitud enviada");},600);
+});
+$("#refCopy").onclick=()=>{navigator.clipboard?.writeText($("#refLink").textContent);toast("Enlace copiado");};
+
+/* =========================================================
+   PANEL ADMINISTRATIVO (#panel)
+   Con apiEndpoint: datos reales de Google Sheets protegidos por token.
+   Sin apiEndpoint: datos de demostración claramente marcados.
+   ========================================================= */
+const STAGES=["Nuevo","Contactado","Evaluación agendada","Propuesta enviada","Cliente","Expediente abierto","Cerrado"];
+let PANEL=null,pTab="pipeline";
+function demoData(){
+  const names=["Ana M.","Carlos R.","Distribuidora Sol S.A.","Laura V.","José P.","Marta C.","Taller El Roble","Diego S.","Patricia L.","Andrés Q.","Sofía G.","Repuestos del Valle"];
+  const provs=Object.keys(CANTONES),ref=["ANA-7KQ2","LUIS-3MX8","","CONTA-9PL1",""];
+  const leads=names.map((n,i)=>({id:"L"+(101+i),fecha:new Date(Date.now()-i*86400000*1.7).toISOString().slice(0,10),nombre:n,provincia:provs[i%7],segmento:["S1","S2","S3","S4"][i%4],prioridad:["Alta","Media","Alta","Baja"][i%4],presion:[82,58,91,35,77,64,88,41,73,55,95,69][i],etapa:STAGES[[0,1,2,0,3,4,5,1,2,0,4,3][i]],ref:ref[i%5]}));
+  const aliados=[{codigo:"ANA-7KQ2",nombre:"Ana Morales",tipo:"Referidor",provincia:"Heredia",leads:9,clientes:3,comision:84000,estado:"Activo"},{codigo:"LUIS-3MX8",nombre:"Luis Vega",tipo:"Asesor comercial independiente",provincia:"Alajuela",leads:14,clientes:5,comision:210000,estado:"Activo"},{codigo:"CONTA-9PL1",nombre:"Contadores Asociados",tipo:"Aliado estratégico",provincia:"San José",leads:6,clientes:2,comision:157500,estado:"Por aprobar"}];
+  const comisiones=[{fecha:"2026-11-28",aliado:"LUIS-3MX8",cliente:"Taller El Roble",base:420000,pct:"12%",monto:50400,estado:"Pendiente"},{fecha:"2026-11-20",aliado:"ANA-7KQ2",cliente:"Marta C.",base:350000,pct:"8%",monto:28000,estado:"Pagada"},{fecha:"2026-11-12",aliado:"CONTA-9PL1",cliente:"Distribuidora Sol S.A.",base:1050000,pct:"15%",monto:157500,estado:"Pendiente"}];
+  const expedientes=[{numero:"Por asignar",cliente:"Taller El Roble",tipo:"Pequeño concurso",estado:"Preparando solicitud",proximo:"Reunir estados de cuenta"},{numero:"Por asignar",cliente:"Marta C.",tipo:"Negociación con acreedores",estado:"Propuestas enviadas",proximo:"Respuesta de 2 acreedores"},{numero:"Por asignar",cliente:"Repuestos del Valle",tipo:"Evaluación concursal",estado:"Análisis financiero",proximo:"Reunión con contador"}];
+  return {demo:true,leads,aliados,comisiones,expedientes};
+}
+async function openPanel(){
+  document.body.classList.add("panel-mode");scrollTo(0,0);
+  const v=$("#panelView");
+  if(CONFIG.apiEndpoint&&!PANEL){
+    v.innerHTML=`<form class="p-login" id="pLogin"><h3>Acceso del equipo</h3><div class="field"><label for="pTok">Clave de acceso</label><input id="pTok" type="password" autocomplete="current-password"></div><p class="err" id="pErr"></p><button class="btn btn-primary">Entrar</button><a href="#inicio" class="linkbtn">Volver a la plataforma</a></form>`;
+    $("#pLogin").onsubmit=async e=>{e.preventDefault();const tok=$("#pTok").value;const r=await postApi({action:"panel",token:tok});if(!r||r.error){$("#pErr").textContent="Clave incorrecta o servidor no disponible.";return;}PANEL={...r,token:tok};renderPanel();};
+    return;
+  }
+  if(!PANEL)PANEL=demoData();renderPanel();
+}
+function renderPanel(){
+  const P=PANEL,v=$("#panelView"),L=P.leads||[];
+  const k=[["Prospectos",L.length],["Prioridad alta",L.filter(x=>x.prioridad==="Alta").length],["Evaluaciones",L.filter(x=>x.etapa==="Evaluación agendada").length],["Clientes",L.filter(x=>["Cliente","Expediente abierto"].includes(x.etapa)).length],["Comisiones pendientes",fmt((P.comisiones||[]).filter(c=>c.estado==="Pendiente").reduce((s,c)=>s+c.monto,0))]];
+  const tabs=[["pipeline","Oportunidades"],["leads","Prospectos"],["aliados","Aliados"],["comisiones","Comisiones"],["expedientes","Expedientes"]];
+  let body="";
+  if(pTab==="pipeline") body=`<div class="kanban">${STAGES.map(s=>{const it=L.filter(x=>x.etapa===s);return `<div class="col"><h4>${s}<span>${it.length}</span></h4>${it.map(x=>`<div class="lead-card"><b>${esc(x.nombre)}</b><div class="row"><span>${esc(x.provincia)}</span><span class="pill ${x.prioridad==="Alta"?"alta":x.prioridad==="Media"?"media":"baja"}">${x.prioridad}</span></div><div class="row"><span>${(CONFIG.segmentos.find(g=>g.id===x.segmento)||{}).nombre||""}</span><span>Presión ${x.presion}</span></div>${x.ref?`<div class="row"><span>Aliado: ${esc(x.ref)}</span></div>`:""}<select data-lead="${x.id}" aria-label="Cambiar etapa">${STAGES.map(t=>`<option ${t===x.etapa?"selected":""}>${t}</option>`).join("")}</select></div>`).join("")}</div>`;}).join("")}</div>`;
+  const table=(cols,rows)=>`<div class="table-scroll"><table class="p-table"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${typeof r[c[0]]==="number"&&c[2]?fmt(r[c[0]]):esc(r[c[0]])}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  if(pTab==="leads") body=table([["fecha","Fecha"],["nombre","Nombre"],["provincia","Provincia"],["segmento","Segmento"],["prioridad","Prioridad"],["presion","Presión"],["etapa","Etapa"],["ref","Aliado"]],L);
+  if(pTab==="aliados") body=table([["codigo","Código"],["nombre","Nombre"],["tipo","Tipo"],["provincia","Provincia"],["leads","Prospectos"],["clientes","Clientes"],["comision","Comisión acumulada",1],["estado","Estado"]],P.aliados||[]);
+  if(pTab==="comisiones") body=table([["fecha","Fecha"],["aliado","Aliado"],["cliente","Cliente"],["base","Honorario cobrado",1],["pct","%"],["monto","Comisión",1],["estado","Estado"]],P.comisiones||[]);
+  if(pTab==="expedientes") body=table([["numero","Expediente"],["cliente","Cliente"],["tipo","Tipo"],["estado","Estado"],["proximo","Próximo paso"]],P.expedientes||[]);
+  v.innerHTML=`<div class="p-top"><div class="wrap"><b>Panel de gestión · Ley Concursal</b>${P.demo?'<span class="demo-flag">Datos de demostración</span>':""}<a href="#inicio" class="btn btn-gold" style="min-height:40px;padding:8px 16px">Salir del panel</a></div></div>
+   <div class="wrap" style="padding-block:20px 60px"><div class="p-kpis">${k.map(([l,x])=>`<div class="p-kpi"><div class="l">${l}</div><div class="v">${x}</div></div>`).join("")}</div>
+   <div class="p-tabs" role="tablist">${tabs.map(([id,t])=>`<button role="tab" aria-selected="${pTab===id}" data-ptab="${id}">${t}</button>`).join("")}</div>${body}</div>`;
+  v.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{pTab=b.dataset.ptab;renderPanel();});
+  v.querySelectorAll("[data-lead]").forEach(s=>s.onchange=()=>{const l=L.find(x=>x.id===s.dataset.lead);l.etapa=s.value;postApi({action:"etapa",token:P.token,id:l.id,etapa:s.value});toast("Etapa actualizada");renderPanel();});
+}
+function route(){if(location.hash==="#panel")openPanel();else if(document.body.classList.contains("panel-mode")){document.body.classList.remove("panel-mode");}}
+addEventListener("hashchange",route);route();
+
+/* =========================================================
+   MOVIMIENTO
+   ========================================================= */
+const revealSel=".sec-head h2,.sec-head .lead,.who-card,.effect,.myth,.plan,.pay-item,.ally,.earn,#allyForm,.faq-list details,.eval-side li,.honest .wrap>*";
+const cnt=new Map();
+$$(revealSel).forEach(el=>{const p=el.parentElement,i=cnt.get(p)||0;cnt.set(p,i+1);el.setAttribute("data-reveal","");el.style.setProperty("--d",Math.min(i,6)*.08+"s");});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.removeAttribute("data-reveal");t.style.removeProperty("--d");},1500);}),{rootMargin:"0px 0px -8% 0px",threshold:.1});
+$$("[data-reveal]").forEach(el=>io.observe(el));
+/* Mini gráfico del hero */
+setTimeout(()=>{const s=$$("#miniBar i");[42,38,20].forEach((v,i)=>s[i].style.flexGrow=v);},REDUCE?0:900);
+/* Scroll: barra de progreso, línea del proceso y foto */
+const bar=$(".scroll-progress"),tl=$("#timeline"),fillEl=$(".timeline .fill"),photo=$("#heroPhoto img");
+let tick=false;
+function frame(){tick=false;const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+  bar.style.transform=`scaleX(${max>0?y/max:0})`;
+  if(tl){const r=tl.getBoundingClientRect(),p=clamp((vh*.7-r.top)/r.height,0,1);fillEl.style.height=(p*(r.height-16))+"px";tl.querySelectorAll("li").forEach((li,i,a)=>li.classList.toggle("on",p>=i/a.length+.02));}
+  if(!REDUCE&&photo&&y<vh*1.5)photo.parentElement.style.setProperty("--iy",clamp(y*-.06,-36,0)+"px");}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(frame);}},{passive:true});addEventListener("resize",frame);frame();
+document.addEventListener("pointerdown",e=>{if(REDUCE)return;const el=e.target.closest(".btn,.opt,.mbar a,.quick button,.stepper button");if(!el||el.classList.contains("loading"))return;
+  const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  if(getComputedStyle(el).position==="static")el.style.position="relative";el.style.overflow="hidden";el.appendChild(sp);setTimeout(()=>sp.remove(),700);});
+</script>
+</body>
+</html>
