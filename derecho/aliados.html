@@ -251,6 +251,29 @@ footer a{color:#DCE6E0}
 .ag-note{font-size:.8rem;color:var(--muted);margin-top:8px}
 @media(max-width:560px){.agent{height:calc(100dvh - 140px);min-height:440px;border-radius:var(--r-md)}.ag-msg{max-width:92%}}
 
+
+/* Agente en celular: pantalla completa ajustada al teclado */
+.agent-slot{position:relative}
+.ag-close{display:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;place-items:center;cursor:pointer;flex:none}
+.ag-close svg{width:22px;height:22px}
+.ag-tap{display:none}
+@media(max-width:899px){
+  .agent{height:540px;min-height:0}
+  .ag-tap{display:block;position:absolute;left:12px;right:12px;bottom:74px;text-align:center;font-size:.8rem;font-weight:600;color:var(--toga);background:var(--gold-soft);border-radius:999px;padding:6px 10px;pointer-events:none;z-index:2}
+  .agent.ag-full .ag-tap{display:none}
+  .agent.ag-full{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);z-index:300;border-radius:0;border:0;box-shadow:none;margin:0;min-height:0;animation:agUp .25s ease both}
+  .agent.ag-full .ag-close{display:grid}
+  .agent.ag-full .ag-head{padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+  .agent.ag-full .ag-head small{display:none}
+  .agent.ag-full .ag-av{width:38px;height:38px}
+  .agent.ag-full .ag-chips{max-height:34vh}
+  html.ag-lock .agent.ag-full .ag-input{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  html.ag-kb .agent.ag-full .ag-input{padding-bottom:8px}
+  html.ag-kb .agent.ag-full .ag-chips{max-height:22vh}
+}
+@keyframes agUp{from{opacity:.6;transform:translateY(16px)}}
+html.ag-lock,html.ag-lock body{overflow:hidden;overscroll-behavior:none}
+html.ag-lock .mbar,html.ag-lock .toast{display:none}
 </style>
 </head>
 <body>
@@ -355,7 +378,7 @@ footer a{color:#DCE6E0}
       </ul>
     </div>
     <div class="agent" id="allyAgent" aria-label="Asistente de registro de aliados">
-      <div class="ag-head"><span class="ag-av">IA</span><div class="grow"><b>Asistente de aliados</b><small>Registro en unos 3 minutos</small></div><button type="button" class="ag-reset" data-ag-reset>Reiniciar</button></div>
+      <div class="ag-head"><span class="ag-av">IA</span><div class="grow"><b>Asistente de aliados</b><small>Registro en unos 3 minutos</small></div><button type="button" class="ag-reset" data-ag-reset>Reiniciar</button><button type="button" class="ag-close" data-ag-close aria-label="Cerrar conversación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="ag-body" aria-live="polite"></div>
       <div class="ag-chips"></div>
       <form class="ag-input"><label class="sr" for="agText">Escriba su respuesta</label><textarea id="agText" rows="1" maxlength="600"></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.6 21 12 3.4 3.4 3.3 10l12.4 2-12.4 2z"/></svg></button></form>
@@ -510,6 +533,22 @@ $("#heroBig").textContent=fmt(simulate(0,8,8,0)[11].inc);
    ========================================================= */
 function Agent(root,opt){
   const body=root.querySelector(".ag-body"),chips=root.querySelector(".ag-chips"),form=root.querySelector(".ag-input"),input=form.querySelector("textarea"),send=form.querySelector("button");
+  /* --- Pantalla completa en celular, ajustada al área visible sobre el teclado --- */
+  const MQ=matchMedia("(max-width:899px)"),VV=window.visualViewport;
+  const slot=document.createElement("div");slot.className="agent-slot";root.before(slot);slot.appendChild(root);
+  root.insertAdjacentHTML("beforeend",'<span class="ag-tap" aria-hidden="true">Toque para conversar</span>');
+  function fit(){const h=VV?VV.height:innerHeight,t=VV?VV.offsetTop:0;root.style.setProperty("--vvh",h+"px");root.style.setProperty("--vvt",t+"px");document.documentElement.classList.toggle("ag-kb",VV?innerHeight-h>120:false);requestAnimationFrame(()=>{body.scrollTop=body.scrollHeight;});}
+  function full(on){
+    const isOn=root.classList.contains("ag-full");
+    if(on&&(!MQ.matches||isOn))return; if(!on&&!isOn)return;
+    if(on){slot.style.height=root.offsetHeight+"px";root.classList.add("ag-full");document.documentElement.classList.add("ag-lock");fit();[60,250,500,900].forEach(ms=>setTimeout(fit,ms));}
+    else{input.blur();root.classList.remove("ag-full");document.documentElement.classList.remove("ag-lock","ag-kb");slot.style.height="";root.style.removeProperty("--vvh");root.style.removeProperty("--vvt");slot.scrollIntoView({block:"center"});}
+  }
+  if(VV){VV.addEventListener("resize",()=>{if(root.classList.contains("ag-full"))fit();});VV.addEventListener("scroll",()=>{if(root.classList.contains("ag-full"))fit();});}
+  MQ.addEventListener?MQ.addEventListener("change",()=>{if(!MQ.matches)full(false);}):0;
+  root.querySelector("[data-ag-close]").addEventListener("click",e=>{e.stopPropagation();full(false);});
+  root.addEventListener("click",e=>{if(e.target.closest("[data-ag-close],[data-ag-reset],a,.btn"))return;full(true);});
+  input.addEventListener("focus",()=>full(true));
   const S={i:-1,data:Object.assign({},opt.data||{}),multi:[],history:[],busy:false,started:false};
   const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n").map(l=>l.trim()?`<p>${l}</p>`:"").join("");
   function scroll(){body.scrollTo({top:body.scrollHeight,behavior:REDUCE?"auto":"smooth"});}
@@ -574,6 +613,7 @@ function Agent(root,opt){
   return {
     start(extra){if(extra)Object.assign(S.data,extra);if(S.started&&!extra)return;body.innerHTML="";form.hidden=false;S.i=-1;S.history=[];S.started=true;(async()=>{await say(typeof opt.greet==="function"?opt.greet(S.data):opt.greet);await next();})();},
     restart(extra){S.started=false;S.data=Object.assign({},opt.data||{},extra||{});this.start();},
+    open(){this.start();full(true);},
     get data(){return S.data;}
   };
 }
@@ -629,6 +669,8 @@ const allyAgent=Agent($("#allyAgent"),{
   onDone:async d=>{const r=await postApi({action:"aliado",nombre:d.nombre,whatsapp:d.tel,correo:d.correo,provincia:d.provincia,canton:d.canton,actividad:d.actividadLabel,tipo:d.tipoLabel,experiencia:d.experienciaLabel,alcance:d.alcanceLabel,canales:d.canalesLabel,horas:d.horasLabel,meta:d.metaLabel,referidoPor:d.invito||REF,codigo:d.codigo});if(r&&r.codigo&&r.codigo!==d.codigo)toast("Código confirmado: "+r.codigo);}
 });
 document.addEventListener("click",e=>{
+  const ma=e.target.closest('.mbar a[href="#registro"],.top-cta,.hero-ctas a[href="#registro"]');
+  if(ma&&matchMedia("(max-width:899px)").matches){e.preventDefault();allyAgent.open();return;}
   const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy);toast("Enlace copiado");}
   if(e.target.closest("[data-ag-reset]"))allyAgent.restart();
 });
